@@ -53,5 +53,14 @@
       }
     }
   },
-  "video_dna_registry": {}
+  "video_dna_registry": {
+    "KNQSXF9r9rE": {
+      "slug": "v12_f22_vapor_cloud_myth",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 35.47,
+      "scheduled_utc": "2026-12-07T19:30:00Z"
+    }
+  }
 }
