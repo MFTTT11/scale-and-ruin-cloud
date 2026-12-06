@@ -1,0 +1,63 @@
+name: Scale & Ruin — Daily V12 Viral Sniper Factory
+
+on:
+  schedule:
+    - cron: "0 13 * * *"  # 16:00 Europe/Istanbul -> schedules for 19:30 UTC (22:30 TR US Prime)
+  workflow_dispatch:
+    inputs:
+      force_slug:
+        description: "Optional specific episode slug to produce immediately"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: scale-and-ruin-state
+  cancel-in-progress: false
+
+jobs:
+  produce-and-schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install V12 Engine dependencies
+        run: pip install -r requirements.txt
+
+      - name: Evolve DNA, Render V12 Short & Schedule to YouTube
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "${{ inputs.force_slug }}" ]; then
+            python -u scripts/cloud_daily_producer.py --slug "${{ inputs.force_slug }}"
+          else
+            python -u scripts/cloud_daily_producer.py
+          fi
+
+      - name: Commit updated V12 evolution state & scoreboard
+        run: |
+          git config user.name "scale-and-ruin-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add V12_CONTENT_BANK.json CLOUD_EVOLUTION_STATE.json EVOLUTION_SCOREBOARD.md FIRST_COMMENTS.json
+          if ! git diff --cached --quiet; then
+            git pull --rebase origin main
+            git commit -m "feat(v12): evolve bandit DNA & schedule daily Sniper Short [skip ci]"
+            git push origin main
+          fi

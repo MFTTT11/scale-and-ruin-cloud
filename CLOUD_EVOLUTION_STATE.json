@@ -1,0 +1,57 @@
+{
+  "updated_utc": "2026-12-06T19:22:38+00:00",
+  "channel_summary": {
+    "subscribers": 24,
+    "total_views": 26228,
+    "last_choice": {
+      "voice_persona": "andrew_warm",
+      "hook_mode": "pure_cinema_action",
+      "preferred_niche": "naval_nuclear"
+    }
+  },
+  "dna_arms": {
+    "voice_persona": {
+      "andrew_warm": {
+        "trials": 1,
+        "avg_viral_index": 145.0
+      },
+      "brian_crisp": {
+        "trials": 1,
+        "avg_viral_index": 140.0
+      },
+      "christopher_deep": {
+        "trials": 1,
+        "avg_viral_index": 135.0
+      }
+    },
+    "hook_mode": {
+      "pure_cinema_action": {
+        "trials": 2,
+        "avg_viral_index": 152.0
+      },
+      "minimal_1line_hook": {
+        "trials": 1,
+        "avg_viral_index": 138.0
+      }
+    },
+    "sub_niche": {
+      "supersonic_aerospace": {
+        "trials": 17,
+        "avg_viral_index": 156.4
+      },
+      "naval_nuclear": {
+        "trials": 4,
+        "avg_viral_index": 181.1
+      },
+      "chip_megamachines": {
+        "trials": 5,
+        "avg_viral_index": 159.2
+      },
+      "extreme_civil": {
+        "trials": 10,
+        "avg_viral_index": 145.5
+      }
+    }
+  },
+  "video_dna_registry": {}
+}

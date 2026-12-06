@@ -1,0 +1,1217 @@
+[
+  {
+    "slug": "v12_f22_vapor_cloud_myth",
+    "sub_niche": "supersonic_aerospace",
+    "title": "That White Cloud Around Fighter Jets Isn't the Sound Barrier #shorts",
+    "hook_badge": "NOT THE SOUND BARRIER",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "Everyone thinks this white explosion around a fighter jet is the exact moment it breaks the sound barrier. Wrong—it happens before the jet even goes supersonic. As a fighter approaches Mach one, air rushing over the curved canopy accelerates faster than the jet itself. That sudden speed spike creates an extreme pressure drop behind the cockpit—chilling the surrounding air below its dew point in milliseconds. Invisible ocean moisture condenses instantly into a cone-shaped cloud locked right onto the shockwave, then vanishes the split-second pressure recovers—which is the exact reason",
+    "reveal_keyword": "drop",
+    "power_words": [
+      "EXPLODES",
+      "WRONG",
+      "FREEZES",
+      "INSTANTLY",
+      "SHOCKWAVE",
+      "VAPOR",
+      "SUBSONIC"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/F-22_Raptor_Aerial_Demonstration_Team_performs_at_the_Avalon_Australia_International_Air_Show_2025-_Reel_1_%28993018%29.webm",
+        "filename": "v12_f22_vapor_cloud_myth_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/2023_Scott_AFB_Airshow_%26_STEM_Expo_%287830216%29.jpg/1920px-2023_Scott_AFB_Airshow_%26_STEM_Expo_%287830216%29.jpg",
+        "filename": "v12_f22_vapor_cloud_myth_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/AirBOS4_%28ACD21-0016-001_F3_P3_Knife_red_planedrop_12Hprint%29.jpg/1920px-AirBOS4_%28ACD21-0016-001_F3_P3_Knife_red_planedrop_12Hprint%29.jpg",
+        "filename": "v12_f22_vapor_cloud_myth_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/F-22_Raptor_Captivates_Crowds_at_Cold_Lake_Airshow_%289876716%29.jpg/1920px-F-22_Raptor_Captivates_Crowds_at_Cold_Lake_Airshow_%289876716%29.jpg",
+        "filename": "v12_f22_vapor_cloud_myth_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "cyan",
+      "tag": "TRANSONIC SHOCK PHYSICS",
+      "title_before": "EXTREME PRESSURE DROP CHILLS AIR",
+      "title_after": "MOISTURE FLASHES INTO VAPOR CONE",
+      "metric_label": "LOCAL AIR PRESSURE",
+      "start_val": 101,
+      "end_val": 42,
+      "unit": "KPA",
+      "core_label": "CANOPY",
+      "footer": "INSTANT FLASH CONDENSATION AT MACH 0.96"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 31.8
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 22.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 26.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 33.8
+      }
+    ],
+    "description": "Why does a dramatic cone-shaped white vapor cloud suddenly appear around fighter jets near the speed of sound? Known as a Prandtl-Glauert vapor cone, extreme transonic low-pressure zones chill humid air below its dew point in milliseconds.\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "vapor cone",
+      "sound barrier myth",
+      "fighter jet sonic boom",
+      "F-22 Raptor",
+      "supersonic physics",
+      "aviation engineering",
+      "Prandtl Glauert singularity",
+      "aerospace",
+      "US Navy jet",
+      "impossible machines",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Wildest part: humid ocean air around Navy aircraft carriers makes these vapor cones 10x thicker than over dry desert bases! Have you ever heard a sonic boom in person?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_submarine_boils_ocean",
+    "sub_niche": "naval_nuclear",
+    "title": "Why Submarine Propellers Boil Freezing Ocean Water Without Heat #shorts",
+    "hook_badge": "FREEZING WATER BOILS",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "Spin a submarine propeller just slightly too fast underwater, and freezing ocean water literally starts boiling—with zero heat. Most people think boiling requires fire. Wrong—water also boils whenever pressure drops low enough. As massive bronze blades whip through the sea, water pressure behind each blade plunges into a near-vacuum, flashing cold seawater into millions of tiny vapor bubbles. Milliseconds later, crushing ocean pressure slams those bubbles shut—firing micro-shockwaves strong enough to chew holes in solid metal and scream across enemy sonar—which is the exact reason",
+    "reveal_keyword": "vacuum",
+    "power_words": [
+      "BOILS",
+      "FREEZING",
+      "WRONG",
+      "VACUUM",
+      "IMPLODE",
+      "STEEL",
+      "SONAR"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Trident_II_UGM-133A_D5LE_Missile_from_USS_Wyoming%2C_2021.webm",
+        "filename": "v12_submarine_boils_ocean_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Cavitation_Propeller_Damage.JPG/1920px-Cavitation_Propeller_Damage.JPG",
+        "filename": "v12_submarine_boils_ocean_p0.JPG"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/US_Navy_040730-N-1234E-002_PCU_Virginia_%28SSN_774%29_returns_to_the_General_Dynamics_Electric_Boat_shipyard.jpg/1920px-US_Navy_040730-N-1234E-002_PCU_Virginia_%28SSN_774%29_returns_to_the_General_Dynamics_Electric_Boat_shipyard.jpg",
+        "filename": "v12_submarine_boils_ocean_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Istambul_-_Rahmi_M._Ko%C3%A7_Museum_-_Propeller_of_the_Soviet_Whiskey_class_submarine_-_2026-03.jpg/1920px-Istambul_-_Rahmi_M._Ko%C3%A7_Museum_-_Propeller_of_the_Soviet_Whiskey_class_submarine_-_2026-03.jpg",
+        "filename": "v12_submarine_boils_ocean_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "cavitation_vortex",
+      "accent": "cyan",
+      "tag": "CAVITATION HYDRODYNAMICS",
+      "title_before": "LOW PRESSURE BOILS COLD SEAWATER",
+      "title_after": "BUBBLE IMPLOSIONS PUNCH SOLID METAL",
+      "metric_label": "PROPELLER SPEED",
+      "start_val": 90,
+      "end_val": 380,
+      "unit": "RPM",
+      "footer": "COLD CAVITATION · ENEMY SONAR GIVEAWAY"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "How can a submarine propeller boil near-freezing ocean water without generating heat, and why is propeller cavitation every submarine captain's worst nightmare on enemy sonar?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "submarine propeller",
+      "cavitation physics",
+      "nuclear submarine",
+      "why submarine propellers are secret",
+      "naval engineering",
+      "US Navy submarine",
+      "hydrodynamics",
+      "sonar",
+      "impossible machines",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Submarine propeller shapes are literally so classified that Navy crews wrap them in tarps whenever a sub enters dry dock! Which deep-sea machine should we dissect next?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_ejection_seat_rocket_survival",
+    "sub_niche": "supersonic_aerospace",
+    "title": "How Fighter Pilots Survive Ejecting at 600 MPH Without Breaking in Half #shorts",
+    "hook_badge": "600 MPH EJECTION",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "Pulling this yellow handle at 600 miles an hour blasts a pilot into a wall of wind strong enough to rip limbs apart. Most people think an ejection seat is just a giant spring with a parachute. Wrong—it's a computer-guided rocket ship. In less than two tenths of a second, explosive bolts blow the canopy clear while an under-seat rocket motor launches the pilot at 16 Gs. Leg restraints instantly winch the pilot's boots tight, a gyroscope stabilizes tumble, and sensors wait to open the main chute if they're too high to breathe—which is the exact reason",
+    "reveal_keyword": "rocket",
+    "power_words": [
+      "600",
+      "SNAP",
+      "WRONG",
+      "ROCKET",
+      "16",
+      "GYROSCOPE",
+      "HALF"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/F-22_Raptor_Aerial_Demonstration_Team_performs_at_the_Avalon_Australia_International_Air_Show_2025-_Reel_1_%28993018%29.webm",
+        "filename": "v12_f22_vapor_cloud_myth_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/F16_Idaho_airshow.jpg/1920px-F16_Idaho_airshow.jpg",
+        "filename": "v12_ejection_seat_rocket_survival_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Martin-Baker_Type_7A_Ejection_Seat_%283874322836%29.jpg",
+        "filename": "v12_ejection_martin_baker.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Staff_Sgt._Jeffrey_R._Seeley%2C_a_crew_chief_with_the_53rd_Fighter_Squadron%2C_holds_a_helmet_bag_as_the_pilot_of_an_F-15C_Eagle_aircraft_settles_into_the_cockpit_for_a_mission_during_Operation_Deny_Flight_F-3282-SPT-93-000811-XX-0089.jpg",
+        "filename": "v12_ejection_seat_rocket_survival_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "amber",
+      "tag": "0.2-SECOND ROCKET ESCAPE",
+      "title_before": "600 MPH WINDBLAST = 5,000 LBS FORCE",
+      "title_after": "GYRO ROCKET + LEG RESTRAINTS LOCK",
+      "metric_label": "ACCELERATION",
+      "start_val": 1,
+      "end_val": 16,
+      "unit": "G-FORCE",
+      "core_label": "PILOT",
+      "footer": "ZERO-ZERO ROCKET SEAT · SAVES IN 0.2 SECONDS"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 23.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 31.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 31.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 23.0
+      }
+    ],
+    "description": "How does a modern zero-zero fighter jet ejection seat keep a pilot alive when punching out into a 600 mph supersonic windblast?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "ejection seat",
+      "how ejection seats work",
+      "Martin Baker ejection seat",
+      "ACES II",
+      "fighter pilot survival",
+      "aviation engineering",
+      "military jets",
+      "aerospace",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Martin-Baker actually gives every pilot who survives an ejection using their seat an exclusive tie and lifelong membership in the 'Ejection Tie Club'—over 7,700 lives saved!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_shuttle_orange_tank_unpainted",
+    "sub_niche": "supersonic_aerospace",
+    "title": "Why NASA Stopped Painting the Space Shuttle's Giant Fuel Tank White #shorts",
+    "hook_badge": "600 LBS OF PAINT",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "On NASA's very first two Space Shuttle launches, the giant middle fuel tank was gleaming white—then NASA never painted one ever again. Most people think orange was chosen for visibility over the ocean. Wrong—that rusty orange isn't paint at all. It's raw spray-on insulation foam keeping half a million gallons of liquid hydrogen at minus 423 degrees. Engineers realized painting that 15-story tank white did zero extra protection—and stripping the paint saved 600 pounds of dead weight, letting NASA pack 600 extra pounds of satellite cargo into orbit—which is the exact reason",
+    "reveal_keyword": "six",
+    "power_words": [
+      "WHITE",
+      "ORANGE",
+      "WRONG",
+      "SIX",
+      "HUNDRED",
+      "FOAM",
+      "MINUS"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/STS-135_Space_Shuttle_Launch.ogv",
+        "filename": "v12_shuttle_orange_tank_unpainted_v0.ogv"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Space_Shuttle_Columbia_launching.jpg/1920px-Space_Shuttle_Columbia_launching.jpg",
+        "filename": "v12_shuttle_orange_tank_unpainted_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/NASA_Conducts_Latest_RS-25_Engine_Test_in_Support_of_Future_Artemis_Missions_%28latest-rs-25-engine-test-in-support-of-future-artemis-missions_-_4%29.jpg/1920px-NASA_Conducts_Latest_RS-25_Engine_Test_in_Support_of_Future_Artemis_Missions_%28latest-rs-25-engine-test-in-support-of-future-artemis-missions_-_4%29.jpg",
+        "filename": "v12_shuttle_orange_tank_unpainted_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/2017_External_tank_and_boosters_-_Kennedy_Space_Center.jpg/1920px-2017_External_tank_and_boosters_-_Kennedy_Space_Center.jpg",
+        "filename": "v12_shuttle_orange_tank_unpainted_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "scale_race",
+      "accent": "amber",
+      "tag": "ORBITAL PAYLOAD PHYSICS",
+      "title_before": "DEAD PAINT VS ORBITAL CARGO CAPACITY",
+      "bars": [
+        [
+          "STS-1 WHITE LATEX PAINT",
+          600,
+          "600 LBS WASTED WEIGHT",
+          "crimson"
+        ],
+        [
+          "EXTRA ORBITAL PAYLOAD GAINED",
+          600,
+          "+600 LBS PURE SCIENCE CARGO",
+          "emerald"
+        ]
+      ],
+      "footer": "-423°F CRYOGENIC FOAM TURNS ORANGE IN SUNLIGHT"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "Why were the first two Space Shuttle external fuel tanks painted bright white (STS-1 and STS-2), and why did NASA leave every tank raw rust-orange afterward?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "Space Shuttle external tank",
+      "why Space Shuttle tank is orange",
+      "NASA engineering",
+      "STS-1 white tank",
+      "cryogenic rocket fuel",
+      "aerospace history",
+      "rocket physics",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "At roughly $10,000+ per pound to launch cargo on the Space Shuttle, skipping that white paint saved the equivalent of $6 million in payload value on every single mission!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_nuclear_icebreaker_spoon_bow",
+    "sub_niche": "naval_nuclear",
+    "title": "How Nuclear Icebreakers Crush 10-Foot Solid Ice Without Getting Stuck #shorts",
+    "hook_badge": "10-FOOT SOLID ICE",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "Ramming an ordinary steel warship into ten-foot Arctic ice would rip its hull open like a tin can in seconds. Most people think nuclear icebreakers slice through frozen ocean with a razor-sharp bow. Wrong—a sharp blade would wedge stuck instantly. Instead, an icebreaker has a smooth, rounded spoon-shaped bow. Twin nuclear reactors drive the 35,000-ton ship up on top of the ice sheet until pure gravity snaps the slab downward—while underwater vents blast boiling-hot air bubbles along the hull so freezing ice can't grip the steel—which is the exact reason",
+    "reveal_keyword": "slice",
+    "power_words": [
+      "SLICE",
+      "WRONG",
+      "SPOON",
+      "35,000",
+      "CRUSHES",
+      "AIR",
+      "NUCLEAR"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Breaking_the_Ice.ogv",
+        "filename": "v12_breaking_the_ice.ogv"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/USCGC_Polar_Star_%28WAGB_10%29_celebrates_50_years_amid_Operation_Deep_Freeze_2026_9481430.jpg/1920px-USCGC_Polar_Star_%28WAGB_10%29_celebrates_50_years_amid_Operation_Deep_Freeze_2026_9481430.jpg",
+        "filename": "v12_nuclear_icebreaker_spoon_bow_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Russian_Nuclear_Icebreaker_Arktika.jpg/1920px-Russian_Nuclear_Icebreaker_Arktika.jpg",
+        "filename": "v12_nuclear_icebreaker_spoon_bow_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tankers_paths_cross_on_Arctic_Northern_Sea_Route_without_icebreaker_escort_in_January.png/1920px-Tankers_paths_cross_on_Arctic_Northern_Sea_Route_without_icebreaker_escort_in_January.png",
+        "filename": "v12_nuclear_icebreaker_spoon_bow_p2.png"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "cyan",
+      "tag": "GRAVITY ICE-CRUSHING HULL",
+      "title_before": "SHARP BOW WEDGES STUCK IN 10-FT ICE",
+      "title_after": "ROUND SPOON BOW RIDES UP & SNAPS DOWN",
+      "metric_label": "DOWNWARD HULL WEIGHT",
+      "start_val": 500,
+      "end_val": 35000,
+      "unit": "TONS",
+      "core_label": "ICE SLAB",
+      "footer": "TWIN NUCLEAR REACTORS + PNEUMATIC BUBBLE JETS"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "How do 35,000-ton nuclear-powered icebreakers smash continuously through 10-foot-thick Arctic pack ice without tearing their hulls or freezing stuck?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "nuclear icebreaker",
+      "how icebreakers work",
+      "Arktika icebreaker",
+      "Arctic engineering",
+      "ship hull physics",
+      "naval engineering",
+      "USCGC Polar Star",
+      "impossible machines",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Funny detail: nuclear icebreakers literally CANNOT sail through warm tropical oceans because they rely on freezing Arctic seawater to cool their nuclear reactor condensers!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_troll_a_tallest_moved_object",
+    "sub_niche": "extreme_civil",
+    "title": "How Humans Towed a 1,500-Foot Concrete Skyscraper Into the Violent North Sea #shorts",
+    "hook_badge": "1.2 MILLION TONS",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "This concrete monster in the North Sea is taller than the Empire State Building—and engineers towed it upright across open ocean. Most people assume concrete sinks like a stone. Wrong. Norway's Troll A gas platform weighs 1.2 million tons—making it the heaviest object ever moved by humankind. Its four colossal concrete legs were built as hollow air-filled cylinders inside a deep fjord so the entire skyscraper floated. Ten massive tugboats dragged it 170 miles offshore, then flooded the legs to hammer 120 feet into the seabed for a century—which is the exact reason",
+    "reveal_keyword": "hollow",
+    "power_words": [
+      "TALLER",
+      "EIFFEL",
+      "WRONG",
+      "HOLLOW",
+      "TEN",
+      "TUGBOATS",
+      "CENTURY"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Breaking_the_Ice.ogv",
+        "filename": "v12_breaking_the_ice.ogv"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Troll_A%2C_Nordsj%C3%B8en_%2828278695860%29.jpg/1920px-Troll_A%2C_Nordsj%C3%B8en_%2828278695860%29.jpg",
+        "filename": "v12_troll_a_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/North_Sea_Oil_Rig_%287573694644%29.jpg/1920px-North_Sea_Oil_Rig_%287573694644%29.jpg",
+        "filename": "v12_troll_a_tallest_moved_object_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Wind-driven_surface_patterns_in_coastal_waters_of_southern_Italy_%28Copernicus_2026-01-21%29.png/1920px-Wind-driven_surface_patterns_in_coastal_waters_of_southern_Italy_%28Copernicus_2026-01-21%29.png",
+        "filename": "v12_troll_a_tallest_moved_object_p2.png"
+      }
+    ],
+    "physics_sim": {
+      "type": "scale_race",
+      "accent": "emerald",
+      "tag": "HEAVIEST MOVED STRUCTURE ON EARTH",
+      "title_before": "TROLL A VS WORLD LANDMARKS (HEIGHT)",
+      "bars": [
+        [
+          "EIFFEL TOWER (PARIS)",
+          1083,
+          "1,083 FT",
+          "cyan"
+        ],
+        [
+          "EMPIRE STATE BUILDING",
+          1454,
+          "1,454 FT",
+          "amber"
+        ],
+        [
+          "TROLL A GAS PLATFORM",
+          1548,
+          "1,548 FT · 1.2M TONS!",
+          "emerald"
+        ]
+      ],
+      "footer": "HOLLOW BUOYANT CONCRETE LEGS + 10 OCEAN TUGBOATS"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "How did Norwegian engineers float and tow the 1.2-million-ton, 1,548-foot Troll A concrete natural gas platform across the North Sea?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "Troll A platform",
+      "heaviest object ever moved",
+      "North Sea megaproject",
+      "offshore engineering",
+      "impossible machines",
+      "Norway engineering",
+      "civil engineering",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Inside one of Troll A's concrete legs, the elevator ride from the ocean waves down to the seabed takes over NINE minutes—and a concert was once played 994 feet underwater inside it!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_boeing_wing_154_percent_snap",
+    "sub_niche": "supersonic_aerospace",
+    "title": "Why Airplane Wings Bend 25 Feet Upward Without Snapping in Turbulence #shorts",
+    "hook_badge": "25-FOOT WING BEND",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "Look out your window in heavy turbulence and the wing bends so high it looks seconds from snapping off. Most nervous flyers wish airplane wings were stiff, unbending steel. Wrong—a rigid wing would snap clean off on its first storm. Modern airliner wings are woven from hundreds of layers of flexible carbon-fiber composite engineered like a giant shock absorber. Before any new jet can carry passengers, engineers winch its wingtips 25 feet straight toward the factory ceiling—154 percent past the worst hurricane load in history—without failing—which is the exact reason",
+    "reveal_keyword": "rigid",
+    "power_words": [
+      "TWENTY-FIVE",
+      "SNAP",
+      "WRONG",
+      "RIGID",
+      "CARBON",
+      "154",
+      "EXPLODES"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Takeoff_From_Oakland_International_Airport_%28OAK%29.webm",
+        "filename": "v12_boeing_wing_154_percent_snap_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Boeing_787-800_First_Visit_%286834554454%29_%282%29.jpg/1920px-Boeing_787-800_First_Visit_%286834554454%29_%282%29.jpg",
+        "filename": "v12_boeing_wing_154_percent_snap_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Patrouille_de_France_Radom_3_1.JPG/1920px-Patrouille_de_France_Radom_3_1.JPG",
+        "filename": "v12_boeing_wing_154_percent_snap_p1.JPG"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Cabin_window_view_of_Gold_Coast%2C_Queensland.jpg/1920px-Cabin_window_view_of_Gold_Coast%2C_Queensland.jpg",
+        "filename": "v12_boeing_wing_154_percent_snap_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "emerald",
+      "tag": "154% ULTIMATE LOAD TEST",
+      "title_before": "RIGID WING SHATTERS UNDER TURBULENCE",
+      "title_after": "CARBON COMPOSITE FLEXES 25 FEET UPWARD",
+      "metric_label": "STRESS LIMIT TEST",
+      "start_val": 100,
+      "end_val": 154,
+      "unit": "% LOAD",
+      "core_label": "SPAR",
+      "footer": "WING ACTS AS GIANT AERODYNAMIC SHOCK ABSORBER"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 62.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 78.0
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 95.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 110.0
+      }
+    ],
+    "description": "Why do commercial airliner wings like the Boeing 787 Dreamliner flex up to 25 feet upward in flight, and how does FAA 150% ultimate load testing guarantee they never snap in turbulence?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "airplane wing flex",
+      "Boeing 787 wing bend",
+      "154 wing test",
+      "turbulence safety",
+      "aviation engineering",
+      "carbon fiber wing",
+      "how airplanes work",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "During Boeing's famous 777 destructive wing test, the wings bent over 24 feet upward and snapped at the exact millisecond of 154% load with an explosion loud enough to shake the hangar!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_c130_rocket_stadium_rescue",
+    "sub_niche": "supersonic_aerospace",
+    "title": "Why the U.S. Military Strapped 30 Rockets Onto a Giant Cargo Plane #shorts",
+    "hook_badge": "30 SOLID ROCKETS",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "In 1980, the U.S. military bolted thirty solid-fuel rockets onto a giant four-engine cargo plane for the wildest rescue plan ever attempted. They needed to land a massive C-130 Hercules inside a tiny soccer stadium—and launch back out over the bleachers. Normal reverse propellers couldn't stop it in time. So engineers aimed forward-facing rockets out the nose to slam the brakes in mid-air, plus lift and takeoff rockets behind the wings. On a test flight, a pilot fired the brake rockets five feet too high—dropping the plane hard onto the runway and ending Operation Credible Sport forever—which is the exact reason",
+    "reveal_keyword": "soccer",
+    "power_words": [
+      "THIRTY",
+      "ROCKETS",
+      "SOCCER",
+      "WRONG",
+      "BRAKES",
+      "EXPLODED",
+      "SHORTEST"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Fort_Hunter_Liggett_Air_Operations_FCGSYVx_Ods.webm",
+        "filename": "v12_c130_rocket_stadium_rescue_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/C-130_Herculues_with_JATO.jpg/1920px-C-130_Herculues_with_JATO.jpg",
+        "filename": "v12_c130_rocket_stadium_rescue_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Fat_Albert_low_level_pass.jpg/1920px-Fat_Albert_low_level_pass.jpg",
+        "filename": "v12_c130_rocket_stadium_rescue_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/20180512_C-130J_Super_Hercules_Dyess_AFB_Air_Show_2018_1.jpg/1920px-20180512_C-130J_Super_Hercules_Dyess_AFB_Air_Show_2018_1.jpg",
+        "filename": "v12_c130_rocket_stadium_rescue_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "scale_race",
+      "accent": "crimson",
+      "tag": "OPERATION CREDIBLE SPORT",
+      "title_before": "LANDING DISTANCE REQUIRED (C-130)",
+      "bars": [
+        [
+          "NORMAL C-130 CARGO PLANE",
+          3000,
+          "3,000 FEET RUNWAY",
+          "cyan"
+        ],
+        [
+          "30-ROCKET STADIUM MOD",
+          300,
+          "300 FEET · SOCCER FIELD!",
+          "amber"
+        ]
+      ],
+      "footer": "FORWARD ROCKET BRAKES FIRED EARLY ON TEST FLIGHT"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "Why did Lockheed Skunk Works strap 30 solid-propellant rockets onto a YMC-130H Hercules cargo plane for Operation Credible Sport in 1980?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "Credible Sport",
+      "rocket C-130",
+      "JATO takeoff",
+      "Fat Albert rockets",
+      "Lockheed Skunk Works",
+      "military aviation",
+      "impossible aircraft",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Even during the crash test, all crew members walked away unharmed—and Fat Albert of the Blue Angels kept flying JATO rocket takeoffs for decades afterward! Craziest aviation mod ever?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_fusion_100m_degrees_magnet_bottle",
+    "sub_niche": "chip_megamachines",
+    "title": "How Scientists Trap a 100-Million-Degree Star Without Melting Earth #shorts",
+    "hook_badge": "7X HOTTER THAN SUN",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "Inside this metal donut, scientists heat plasma to 180 million degrees—seven times hotter than the core of the Sun—without the walls melting. Every solid material on Earth vaporizes past 7,000 degrees. So how does stainless steel survive? Simple—the plasma is never allowed to touch the wall for even a microsecond. Superconducting magnets chilled near absolute zero—just feet away from the miniature star—twist an invisible magnetic cage 200,000 times stronger than Earth's magnetic field, levitating the plasma in mid-vacuum—which is the exact reason",
+    "reveal_keyword": "touch",
+    "power_words": [
+      "100",
+      "MILLION",
+      "MELTS",
+      "WRONG",
+      "TOUCH",
+      "MAGNETIC",
+      "FREEZING"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/NASA%27s_SDO_Captures_a_February_Solar_Flare_Triple_Play_%28SVS14536%29.webm",
+        "filename": "v12_fusion_100m_degrees_magnet_bottle_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Alcator_C-Mod_Tokamak_Interior.jpg/1920px-Alcator_C-Mod_Tokamak_Interior.jpg",
+        "filename": "v12_fusion_100m_degrees_magnet_bottle_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/ITER_Tokamak_and_Plant_Systems_%282016%29_%2841783636452%29.jpg/1920px-ITER_Tokamak_and_Plant_Systems_%282016%29_%2841783636452%29.jpg",
+        "filename": "v12_fusion_100m_degrees_magnet_bottle_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/U.S._Department_of_Energy_-_Science_-_270_002_007_%289786656654%29.jpg/1920px-U.S._Department_of_Energy_-_Science_-_270_002_007_%289786656654%29.jpg",
+        "filename": "v12_fusion_100m_degrees_magnet_bottle_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "thermal_stress",
+      "accent": "cyan",
+      "tag": "MAGNETIC CONFINEMENT FUSION",
+      "title_before": "180,000,000°F PLASMA CORE (7X SUN)",
+      "title_after": "-452°F MAGNETS LEVITATE PLASMA IN VACUUM",
+      "metric_label": "CORE TEMPERATURE",
+      "start_val": 7000,
+      "end_val": 180000000,
+      "unit": "°F",
+      "hot_zone": "180M °F FLOATING PLASMA RING",
+      "cool_zone": "-452°F SUPERCONDUCTING COILS (6 FT AWAY!)",
+      "footer": "BIGGEST TEMPERATURE GRADIENT IN THE UNIVERSE"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "How does a tokamak nuclear fusion reactor like ITER hold 100-million-degree Celsius plasma without vaporizing its metal vacuum chamber?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "nuclear fusion tokamak",
+      "ITER fusion reactor",
+      "100 million degrees",
+      "magnetic confinement",
+      "superconducting magnets",
+      "impossible machines",
+      "physics",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Six feet inside ITER separates -452°F liquid-helium magnets from 180,000,000°F plasma—literally the steepest temperature cliff anywhere in the known universe!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_chinook_blades_never_collide",
+    "sub_niche": "supersonic_aerospace",
+    "title": "Why Chinook Helicopter Blades Overlap Without Chopping Each Other Off #shorts",
+    "hook_badge": "OVERLAPPING ROTORS",
+    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "script": "Look at a Chinook helicopter from above and its twin sixty-foot rotors overlap directly through each other's path at 225 revolutions per minute. Most people assume a computer keeps the blades from colliding—so one software glitch would shred the aircraft in mid-air. Wrong—there's zero software controlling the gap. Like an old-school kitchen eggbeater, both rotors are physically locked together by a solid steel driveshaft running down the spine of the fuselage—making it mechanically impossible for two blades to ever touch unless the entire helicopter snaps in half—which is the exact reason",
+    "reveal_keyword": "gearbox",
+    "power_words": [
+      "OVERLAP",
+      "SHRED",
+      "WRONG",
+      "STEEL",
+      "GEARBOX",
+      "EGG",
+      "BEATER"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Army_Soldiers_Assemble_CH-47_Chinook_Helicopters_4zqhutI6b8k.webm",
+        "filename": "v12_chinook_blades_never_collide_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/RAF_Chinook_Flys_Low_Over_Royal_Marines_from_40_Cdo_in_Afghanistan_MOD_45154735.jpg/1920px-RAF_Chinook_Flys_Low_Over_Royal_Marines_from_40_Cdo_in_Afghanistan_MOD_45154735.jpg",
+        "filename": "v12_chinook_blades_never_collide_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/A_Chinook_helicopter_and_a_Royal_Marine_rigid-inflatable_boat_%28RIB%29%2C_off_Studland_Bay%2C_Dorset%2C_UK._MOD_45155975.jpg/1920px-A_Chinook_helicopter_and_a_Royal_Marine_rigid-inflatable_boat_%28RIB%29%2C_off_Studland_Bay%2C_Dorset%2C_UK._MOD_45155975.jpg",
+        "filename": "v12_chinook_blades_never_collide_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/U.S._Army_Staff_Sgt._Jeffrey_A._Grahn%2C_assigned_to_Bravo_Troop%2C_1st_Squadron%2C_89th_Cavalry_Regiment%2C_prepares_a_container_for_transport_by_an_Army_CH-47_Chinook_helicopter_at_Khair_Kot_Garrison_in_Paktika_130527-A-NQ567-035.jpg/1920px-thumbnail.jpg",
+        "filename": "v12_chinook_blades_never_collide_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "cavitation_vortex",
+      "accent": "emerald",
+      "tag": "INTERMESHING SYNCHRO-SHAFT",
+      "title_before": "60-FT BLADES INTERLEAVE AT 500 MPH",
+      "title_after": "SOLID STEEL SHAFT LOCKS PHASE FOREVER",
+      "metric_label": "ROTOR SPEED",
+      "start_val": 60,
+      "end_val": 225,
+      "unit": "RPM",
+      "footer": "ZERO SOFTWARE NEEDED · PURE MECHANICAL LOCK"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "Why don't the overlapping 60-foot tandem rotor blades on a Boeing CH-47 Chinook helicopter ever collide in flight?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "CH-47 Chinook",
+      "how Chinook blades dont hit",
+      "tandem rotor helicopter",
+      "military helicopter",
+      "mechanical engineering",
+      "aviation physics",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "And because both rotors spin in opposite directions, they cancel out each other's torque—meaning 100% of the Chinook's 9,500 horsepower goes straight into lifting instead of a tail rotor!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  }
+]

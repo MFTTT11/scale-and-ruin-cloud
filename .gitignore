@@ -1,0 +1,11 @@
+# Never commit OAuth credentials, raw renders, or media caches!
+credentials/
+*.bak
+youtube_token.json
+client_secret.json
+build/
+outputs/
+assets/media_cache/
+__pycache__/
+*.pyc
+.env
