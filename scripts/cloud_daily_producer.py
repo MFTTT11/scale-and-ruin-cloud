@@ -26,11 +26,15 @@ FIRST_COMMENTS_FILE = CLOUD_ROOT / "FIRST_COMMENTS.json"
 STATE_FILE = CLOUD_ROOT / "CLOUD_EVOLUTION_STATE.json"
 
 
-def next_us_prime_slot_utc(now_utc: datetime) -> str:
-    """Schedules for today 19:30 UTC (22:30 TR) if >45m away, else tomorrow 19:30 UTC."""
+def next_us_prime_slot_utc(now_utc: datetime, ahead: list) -> str:
+    """Schedules for next open 19:30 UTC (22:30 TR) day, never double-booking the same day!"""
     slot = now_utc.replace(hour=19, minute=30, second=0, microsecond=0)
     if slot <= now_utc + timedelta(minutes=45):
         slot += timedelta(days=1)
+    if ahead:
+        latest_day = max(dt for dt, _, _ in ahead).replace(hour=19, minute=30, second=0, microsecond=0)
+        if latest_day >= slot:
+            slot = latest_day + timedelta(days=1)
     return slot.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
@@ -101,10 +105,10 @@ async def run_daily(dry_render_only: bool = False, force_slug: str = ""):
     yt, _ = ya.get_services()
     now_utc = datetime.now(timezone.utc)
 
+    ahead = check_scheduled_shorts_ahead(yt, now_utc)
     if not dry_render_only and not force_slug:
-        ahead = check_scheduled_shorts_ahead(yt, now_utc)
-        if ahead and (ahead[0][0] - now_utc).total_seconds() < 22 * 3600:
-            print(f"[DAILY SNIPER] Already scheduled within 22h: {ahead[0][1]} @ {ahead[0][0].isoformat()} — skipping!")
+        if len(ahead) >= 2:
+            print(f"[DAILY SNIPER] Already {len(ahead)} Shorts scheduled ahead ({ahead[0][1]} .. {ahead[-1][1]}) — skipping!")
             return
 
     topgen.replenish_if_low(preferred_niche=chosen_dna["preferred_niche"])
@@ -130,7 +134,7 @@ async def run_daily(dry_render_only: bool = False, force_slug: str = ""):
         print(f"[DRY RENDER OK] {mp4_path} ({dur:.2f}s)")
         return
 
-    pub_iso = next_us_prime_slot_utc(now_utc)
+    pub_iso = next_us_prime_slot_utc(now_utc, ahead)
     vid = upload_v12_to_youtube(yt, mp4_path, target_ep, pub_iso)
     print(f"[UPLOADED V12 SHORT] https://youtu.be/{vid} | {target_ep['title']} | scheduled={pub_iso}")
 
