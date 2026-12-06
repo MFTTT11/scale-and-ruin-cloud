@@ -1,12 +1,12 @@
 {
-  "updated_utc": "2026-12-06T19:22:38+00:00",
+  "updated_utc": "2026-12-06T19:39:04+00:00",
   "channel_summary": {
     "subscribers": 24,
-    "total_views": 26228,
+    "total_views": 26106,
     "last_choice": {
       "voice_persona": "andrew_warm",
       "hook_mode": "pure_cinema_action",
-      "preferred_niche": "naval_nuclear"
+      "preferred_niche": "extreme_civil"
     }
   },
   "dna_arms": {
@@ -48,8 +48,8 @@
         "avg_viral_index": 159.2
       },
       "extreme_civil": {
-        "trials": 10,
-        "avg_viral_index": 145.5
+        "trials": 9,
+        "avg_viral_index": 148.6
       }
     }
   },
@@ -60,6 +60,14 @@
       "hook_mode": "minimal_1line_hook",
       "sub_niche": "supersonic_aerospace",
       "duration_s": 35.47,
+      "scheduled_utc": "2026-12-07T19:30:00Z"
+    },
+    "XT605pqFEvM": {
+      "slug": "v12_troll_a_tallest_moved_object",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "pure_cinema_action",
+      "sub_niche": "extreme_civil",
+      "duration_s": 38.1,
       "scheduled_utc": "2026-12-07T19:30:00Z"
     }
   }
