@@ -1,10 +1,10 @@
 """
-Scale & Ruin Cloud — 24/7 Autopilot, Spam Shield & Smart Comment Responder (`cloud_autopilot_and_comments.py`)
-Runs every 3 hours on GitHub Actions ($0, PC can be OFF):
+Scale & Ruin Cloud — 24/7 Hourly Autopilot, Spam Shield & Smart Comment Responder (`cloud_autopilot_and_comments.py`)
+Runs every hour on GitHub Actions ($0, PC can be OFF):
 1. Logs live channel growth to `GROWTH_LOG.md` & checks YPP milestones (`YPP_UNLOCKED.json`).
 2. Posts curated engagement first-comments (`FIRST_COMMENTS.json`) as soon as scheduled Shorts go public.
-3. Permanently filters spam/agency pitch bots (`IGNORED_COMMENTS.json`) and replies naturally (6-14 words)
-   to real human viewers via GitHub Models (`GITHUB_TOKEN` free `gpt-4o-mini`) with zero-key fallback,
+3. Sweeps spam/agency pitch bots off public videos (`heldForReview` + `IGNORED_COMMENTS.json`) and replies naturally
+   (6-14 words) to real human viewers via GitHub Models (`GITHUB_TOKEN` free `gpt-4o-mini`) with zero-key fallback,
    while extracting viewer topic requests into `VIEWER_REQUESTS_QUEUE.json`!
 """
 import json
@@ -145,7 +145,7 @@ def main():
                 except Exception:
                     pass
 
-    # Scan viewer comments & reply naturally (filtering spam!)
+    # Scan viewer comments across ENTIRE channel & reply naturally (sweeping spam bots to Held for Review!)
     ignored = set(_load_json(IGNORED_FILE, []))
     viewer_queue = _load_json(VIEWER_QUEUE_FILE, [])
     replied = 0
@@ -157,57 +157,90 @@ def main():
         order="time",
     ).execute()
 
-    for item in ct.get("items", []):
+    thread_items = ct.get("items", [])
+    missing_vids = list({
+        it["snippet"].get("videoId", "")
+        for it in thread_items
+        if it["snippet"].get("videoId", "") and it["snippet"].get("videoId", "") not in vtitle_map
+    })
+    for i in range(0, len(missing_vids), 50):
+        chunk = missing_vids[i : i + 50]
+        for v in yt.videos().list(part="snippet", id=",".join(chunk)).execute().get("items", []):
+            vtitle_map[v["id"]] = v["snippet"]["title"]
+
+    for item in thread_items:
         tid = item["id"]
         if tid in ignored:
             continue
-        top = item["snippet"]["topLevelComment"]["snippet"]
+        top_obj = item["snippet"]["topLevelComment"]
+        top = top_obj["snippet"]
         vid = item["snippet"].get("videoId", "")
         author_ch = top.get("authorChannelId", {}).get("value", "")
-        replies = item.get("replies", {}).get("comments", [])
+        replies = sorted(
+            item.get("replies", {}).get("comments", []),
+            key=lambda r: r["snippet"].get("publishedAt", ""),
+        )
 
-        target_text = None
-        target_author = None
+        # Collect candidate viewer comments needing action: (comment_id, author_name, text)
+        candidates = []
         if author_ch and author_ch != ch_id:
             our_replied = any(r["snippet"].get("authorChannelId", {}).get("value") == ch_id for r in replies)
             if not our_replied:
-                target_text = top.get("textOriginal", "")
-                target_author = top.get("authorDisplayName", "")
+                candidates.append((top_obj["id"], top.get("authorDisplayName", ""), top.get("textOriginal", "")))
+            elif replies:
+                # Viewer followed up after our reply! Check newest comment in thread:
+                last_r = replies[-1]
+                last_s = last_r["snippet"]
+                if last_s.get("authorChannelId", {}).get("value", "") not in ("", ch_id) and last_r["id"] not in ignored:
+                    candidates.append((last_r["id"], last_s.get("authorDisplayName", ""), last_s.get("textOriginal", "")))
         elif replies:
-            last_r = replies[-1]["snippet"]
-            if last_r.get("authorChannelId", {}).get("value", "") not in ("", ch_id):
-                rid = replies[-1]["id"]
-                if rid not in ignored:
-                    target_text = last_r.get("textOriginal", "")
-                    target_author = last_r.get("authorDisplayName", "")
-                    tid = item["id"]
+            # Our own pinned/first-comment thread: check any viewer reply not yet answered after its timestamp
+            last_self_ts = ""
+            for r in replies:
+                if r["snippet"].get("authorChannelId", {}).get("value") == ch_id:
+                    last_self_ts = max(last_self_ts, r["snippet"].get("publishedAt", ""))
+            for r in replies:
+                rs = r["snippet"]
+                if rs.get("authorChannelId", {}).get("value", "") not in ("", ch_id):
+                    if r["id"] not in ignored and rs.get("publishedAt", "") > last_self_ts:
+                        candidates.append((r["id"], rs.get("authorDisplayName", ""), rs.get("textOriginal", "")))
 
-        if not target_text:
-            continue
+        for cid, target_author, target_text in candidates:
+            if not target_text or cid in ignored:
+                continue
 
-        if is_spam_comment(target_text):
-            ignored.add(tid)
-            print(f"[SPAM BLOCKED] {target_author}: {target_text[:60]}")
-            continue
+            if is_spam_comment(target_text):
+                ignored.add(cid)
+                if cid == top_obj["id"]:
+                    ignored.add(tid)
+                try:
+                    yt.comments().setModerationStatus(id=cid, moderationStatus="heldForReview").execute()
+                    print(f"[SPAM SWEPT TO REVIEW] {target_author}: {target_text[:60]}")
+                except Exception:
+                    print(f"[SPAM BLOCKED] {target_author}: {target_text[:60]}")
+                continue
 
-        reply_txt, idea_txt = generate_natural_reply_and_idea(vtitle_map.get(vid, "Impossible Engineering"), target_author, target_text)
-        try:
-            yt.comments().insert(
-                part="snippet",
-                body={"snippet": {"parentId": item["id"], "textOriginal": reply_txt}},
-            ).execute()
-            replied += 1
-            print(f"[REPLIED] -> {target_author}: {reply_txt}")
-            if idea_txt:
-                viewer_queue.append({
-                    "id": f"req_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}",
-                    "requested_by": target_author,
-                    "source_video_id": vid,
-                    "raw_request": idea_txt,
-                    "status": "PENDING",
-                })
-        except Exception as e:
-            print(f"[REPLY WARN] {e}")
+            reply_txt, idea_txt = generate_natural_reply_and_idea(
+                vtitle_map.get(vid, "Impossible Engineering"), target_author, target_text
+            )
+            try:
+                yt.comments().insert(
+                    part="snippet",
+                    body={"snippet": {"parentId": tid, "textOriginal": reply_txt}},
+                ).execute()
+                ignored.add(cid)
+                replied += 1
+                print(f"[REPLIED] -> {target_author}: {reply_txt}")
+                if idea_txt:
+                    viewer_queue.append({
+                        "id": f"req_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}",
+                        "requested_by": target_author,
+                        "source_video_id": vid,
+                        "raw_request": idea_txt,
+                        "status": "PENDING",
+                    })
+            except Exception as e:
+                print(f"[REPLY WARN] {e}")
 
     IGNORED_FILE.write_text(json.dumps(sorted(ignored), indent=2), encoding="utf-8")
     VIEWER_QUEUE_FILE.write_text(json.dumps(viewer_queue, indent=2, ensure_ascii=False), encoding="utf-8")

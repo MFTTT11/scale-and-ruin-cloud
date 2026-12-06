@@ -1,8 +1,8 @@
-name: Scale & Ruin — 3h Cloud Autopilot & Comment Responder
+name: Scale & Ruin — Hourly Cloud Autopilot & Comment Responder
 
 on:
   schedule:
-    - cron: "15 */3 * * *"
+    - cron: "15 * * * *"
   workflow_dispatch:
 
 permissions:
