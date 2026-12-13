@@ -1,23 +1,23 @@
 {
-  "updated_utc": "2026-12-08T23:50:59+00:00",
+  "updated_utc": "2026-12-13T16:03:08+00:00",
   "channel_summary": {
-    "subscribers": 26,
-    "total_views": 27502,
+    "subscribers": 28,
+    "total_views": 35016,
     "last_choice": {
       "voice_persona": "andrew_warm",
       "hook_mode": "pure_cinema_action",
-      "preferred_niche": "extreme_civil"
+      "preferred_niche": "naval_nuclear"
     }
   },
   "dna_arms": {
     "voice_persona": {
       "andrew_warm": {
-        "trials": 1,
-        "avg_viral_index": 145.0
+        "trials": 3,
+        "avg_viral_index": 195.3
       },
       "brian_crisp": {
         "trials": 1,
-        "avg_viral_index": 140.0
+        "avg_viral_index": 163.0
       },
       "christopher_deep": {
         "trials": 1,
@@ -26,30 +26,30 @@
     },
     "hook_mode": {
       "pure_cinema_action": {
-        "trials": 2,
-        "avg_viral_index": 152.0
+        "trials": 3,
+        "avg_viral_index": 168.7
       },
       "minimal_1line_hook": {
         "trials": 1,
-        "avg_viral_index": 138.0
+        "avg_viral_index": 242.8
       }
     },
     "sub_niche": {
       "supersonic_aerospace": {
-        "trials": 17,
-        "avg_viral_index": 154.5
+        "trials": 19,
+        "avg_viral_index": 161.2
       },
       "naval_nuclear": {
-        "trials": 4,
-        "avg_viral_index": 180.8
+        "trials": 5,
+        "avg_viral_index": 177.1
       },
       "chip_megamachines": {
         "trials": 4,
-        "avg_viral_index": 144.3
+        "avg_viral_index": 143.8
       },
       "extreme_civil": {
-        "trials": 11,
-        "avg_viral_index": 133.9
+        "trials": 12,
+        "avg_viral_index": 140.7
       }
     }
   },
@@ -85,6 +85,14 @@
       "sub_niche": "supersonic_aerospace",
       "duration_s": 32.54,
       "scheduled_utc": "2026-12-10T19:30:00Z"
+    },
+    "3TC1UW46ZNw": {
+      "slug": "v12_nuclear_icebreaker_spoon_bow",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "pure_cinema_action",
+      "sub_niche": "naval_nuclear",
+      "duration_s": 35.44,
+      "scheduled_utc": "2026-12-13T19:30:00Z"
     }
   }
 }
