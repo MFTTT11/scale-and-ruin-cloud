@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 import edge_tts
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 import v12_physics_sim as sim
 
@@ -258,17 +258,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def render_v12_video_cut(src_video: Path, start_s: float, dur: float, out_mp4: Path, is_hook_cut: bool = False):
     frames = max(15, int(round(dur * 30)))
     if is_hook_cut:
-        # True 30fps dynamic punch-in crop in first 0.40s (12 frames) — silky smooth & 20x faster than zoompan!
+        # True 30fps dynamic punch-in crop preserving wider horizontal FOV so megastructures never crop off-screen!
         vf = (
-            "scale=-2:2208:flags=lanczos,"
-            "crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2 - if(lte(n,12), (12-n)*8, 0)',"
+            "scale=-2:2040:flags=lanczos,"
+            "crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2 - if(lte(n,12), (12-n)*5, 0)',"
             "setsar=1,fps=30,setpts=PTS-STARTPTS,"
             "eq=contrast=1.12:saturation=1.20:brightness=-0.01,"
             "unsharp=5:5:0.8:5:5:0.0,format=yuv420p"
         )
     else:
         vf = (
-            "scale=-2:2040:flags=lanczos,"
+            "scale=-2:1960:flags=lanczos,"
             "crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2',"
             "setsar=1,fps=30,setpts=PTS-STARTPTS,"
             "eq=contrast=1.10:saturation=1.16,"
@@ -285,21 +285,73 @@ def render_v12_video_cut(src_video: Path, start_s: float, dur: float, out_mp4: P
     ], check=True)
 
 
+def _smart_subject_crop_x(im: Image.Image, target_w: int) -> int:
+    """
+    Edge-energy saliency horizontal window finder: keeps off-center jets, oil platforms,
+    bridges, and ships dead-center inside 9:16 crops instead of cutting them off-screen!
+    """
+    w, h = im.size
+    if w <= target_w:
+        return 0
+    sw = 240
+    sh = max(60, int(h * sw / w))
+    edges = im.resize((sw, sh), Image.Resampling.BILINEAR).convert("L").filter(ImageFilter.FIND_EDGES)
+    px = edges.load()
+    # Weight middle-vertical band (where primary structures sit, ignoring top sky / bottom watermark)
+    y0, y1 = int(sh * 0.12), int(sh * 0.88)
+    col_energy = [sum(px[x, y] for y in range(y0, y1)) for x in range(sw)]
+    win = max(10, int(round(target_w * sw / w)))
+    if win >= sw:
+        return (w - target_w) // 2
+    best_x = (sw - win) // 2
+    best_score = -1.0
+    center_x = (sw - win) / 2.0
+    cur = sum(col_energy[:win])
+    for x in range(0, sw - win + 1):
+        if x > 0:
+            cur += col_energy[x + win - 1] - col_energy[x - 1]
+        # Slight center tie-breaker (10%) so uniform scenes stay centered
+        dist_pen = 1.0 - 0.10 * abs(x - center_x) / max(1.0, center_x)
+        score = cur * dist_pen
+        if score > best_score:
+            best_score = score
+            best_x = x
+    return max(0, min(w - target_w, int(round(best_x * w / sw))))
+
+
 def render_v12_photo_cut(src_img: Path, dur: float, mode: int, out_mp4: Path):
     frames = max(15, int(round(dur * 30)))
-    # Prep crisp 1260x2240 vertical canvas via Pillow first (handles any aspect ratio cleanly!)
     im = Image.open(src_img).convert("RGB")
     w, h = im.size
+    ar = w / max(1, h)
     target_ar = 1080 / 1920
-    if w / h > target_ar:
+
+    if ar >= 1.50:
+        # Wide landscape megastructure photo: cinema full-subject framing on dark blurred ambient backdrop
+        # so the entire oil platform / bridge / aircraft stays 100% visible (ZERO cut-off subject!)
+        bg_w = int(h * target_ar)
+        bx = _smart_subject_crop_x(im, bg_w)
+        bg = im.crop((bx, 0, bx + bg_w, h)).resize((1260, 2240), Image.Resampling.LANCZOS)
+        bg = bg.filter(ImageFilter.GaussianBlur(radius=34))
+        bg = ImageEnhance.Brightness(bg).enhance(0.38)
+        fg_w = 1220
+        fg_h = min(1500, int(round(fg_w / ar)))
+        fg = im.resize((fg_w, fg_h), Image.Resampling.LANCZOS)
+        canvas = bg
+        fy = (2240 - fg_h) // 2 - 90
+        canvas.paste(fg, ((1260 - fg_w) // 2, fy))
+        im_out = canvas
+    elif ar > target_ar:
+        # Moderate landscape/square: saliency-centered full-bleed vertical crop (never crops subject off-screen!)
         nw = int(h * target_ar)
-        im = im.crop(((w - nw) // 2, 0, (w + nw) // 2, h))
+        sx = _smart_subject_crop_x(im, nw)
+        im_out = im.crop((sx, 0, sx + nw, h)).resize((1260, 2240), Image.Resampling.LANCZOS)
     else:
         nh = int(w / target_ar)
-        im = im.crop((0, (h - nh) // 2, w, (h + nh) // 2))
-    im = im.resize((1260, 2240), Image.Resampling.LANCZOS)
+        im_out = im.crop((0, (h - nh) // 2, w, (h + nh) // 2)).resize((1260, 2240), Image.Resampling.LANCZOS)
+
     prep_jpg = out_mp4.with_name(f"{out_mp4.stem}_prep.jpg")
-    im.save(prep_jpg, quality=93)
+    im_out.save(prep_jpg, quality=93)
 
     m = mode % 3
     if m == 0:

@@ -28,6 +28,19 @@ SPAM_PATTERNS = (
     "crypto", "forex", "dm me on", "seo service", "boost your views",
 )
 
+NEGATIVE_OR_TROLL_PATTERNS = (
+    "ai slop", "slop", "don't recommend", "dont recommend", "unsubscribe",
+    "trash", "garbage", "clickbait", "worst channel", "boring", "stolen",
+    "lil bro", "bro really", "cringe", "stupid", "dumb", "shut up", "off screen",
+    "fake video", "terrible",
+)
+
+POSITIVE_PATTERNS = (
+    "awesome", "amazing", "cool", "love", "insane", "crazy", "wild", "wow",
+    "great", "thanks", "thank you", "interesting", "mind blown", "fascinating",
+    "never knew", "didn't know", "didnt know", "respect", "incredible", "genius",
+)
+
 
 def _load_json(path: Path, default):
     if path.exists():
@@ -43,15 +56,28 @@ def is_spam_comment(text: str) -> bool:
     return any(p in tl for p in SPAM_PATTERNS)
 
 
+def is_negative_or_troll(text: str) -> bool:
+    tl = text.lower()
+    return any(p in tl for p in NEGATIVE_OR_TROLL_PATTERNS)
+
+
 def generate_natural_reply_and_idea(video_title: str, viewer_handle: str, comment_text: str) -> tuple[str, str]:
-    """Uses GitHub Models (`GITHUB_TOKEN`) if available, with clean human fallback ($0!)."""
+    """
+    Uses GitHub Models (`GITHUB_TOKEN`) with strict negative/troll protection:
+    - Never outputs tone-deaf generic praise on negative, hostile, or sarcastic comments!
+    - Returns ("", "") to skip replying when silence is smarter than a robotic fallback.
+    """
+    neg = is_negative_or_troll(comment_text)
     gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
     if gh_token:
         prompt = (
             f"You run the engineering YouTube channel 'Scale & Ruin'. Video: '{video_title}'. "
             f"Viewer {viewer_handle} commented: '{comment_text}'.\n"
-            "Return strict JSON: {\"reply\": \"<natural, witty or insightful 6-14 word human reply, no hashtags, no corporate tone>\", "
-            "\"topic_request\": \"<empty string OR concise engineering machine topic if viewer asked to cover something>\"}"
+            "Rules:\n"
+            "- If the comment is hostile, calling the video 'AI slop', saying 'don't recommend', or pure trolling/sarcasm, "
+            "set should_reply=false (unless it has specific polite technical feedback worth a brief humble 6-10 word acknowledgment).\n"
+            "- Otherwise write a natural, grounded, witty or insightful 6-14 word human reply referencing the ACTUAL comment (no generic 'Appreciate you watching', no hashtags, no corporate tone).\n"
+            "Return strict JSON: {\"should_reply\": true/false, \"reply\": \"...\", \"topic_request\": \"<empty OR concise engineering topic requested by viewer>\"}"
         )
         for endpoint in (
             "https://models.github.ai/inference/chat/completions",
@@ -61,39 +87,47 @@ def generate_natural_reply_and_idea(video_title: str, viewer_handle: str, commen
                 body = json.dumps({
                     "model": "openai/gpt-4o-mini" if "github.ai" in endpoint else "gpt-4o-mini",
                     "messages": [{"role": "user", "content": prompt}],
-                    "temperature": 0.6,
-                    "max_tokens": 120,
-                    "response_format": {"type": "json_object"},
+                    "temperature": 0.55,
+                    "max_tokens": 140,
                 }).encode("utf-8")
                 req = urllib.request.Request(
                     endpoint,
                     data=body,
                     headers={
                         "Authorization": f"Bearer {gh_token}",
+                        "Accept": "application/vnd.github+json",
+                        "X-GitHub-Api-Version": "2022-11-28",
                         "Content-Type": "application/json",
+                        "User-Agent": "ScaleAndRuinBot/1.0",
                     },
                     method="POST",
                 )
                 with urllib.request.urlopen(req, timeout=20) as r:
                     resp = json.loads(r.read().decode("utf-8"))
-                raw = resp["choices"][0]["message"]["content"]
+                raw = resp["choices"][0]["message"]["content"].strip()
+                if "```" in raw:
+                    raw = raw.split("```")[1].lstrip("json").strip()
                 parsed = json.loads(raw)
+                if not parsed.get("should_reply", True):
+                    return "", ""
                 rep = str(parsed.get("reply", "")).strip()
                 idea = str(parsed.get("topic_request", "")).strip()
                 if 3 <= len(rep.split()) <= 24:
                     return rep, idea
-            except Exception:
+            except Exception as e:
+                print(f"[AI MODEL WARN] {endpoint}: {e}")
                 continue
 
-    # Clean zero-API natural human fallback
+    # Safe zero-API fallback: NEVER post generic praise on negative, sarcastic, or ambiguous comments!
+    if neg:
+        return "", ""
     cl = comment_text.lower()
-    idea = ""
     if any(k in cl for k in ("please do", "can you cover", "make a video on", "what about", "next do", "explain how")):
-        idea = comment_text[:140]
-        return "Love that idea—adding it straight to our engineering breakdown list!", idea
-    if "?" in comment_text:
-        return "Great catch—the safety margins engineers build around that are wild.", ""
-    return "Appreciate you watching—wild what extreme physics forces engineers to invent!", ""
+        return "Great suggestion—adding that machine to our upcoming breakdown list!", comment_text[:140]
+    if any(k in cl for k in POSITIVE_PATTERNS):
+        return "Glad you enjoyed it—the real physics behind these machines gets wild fast!", ""
+    # Ambiguous/sarcastic comment without live LLM -> stay silent instead of looking robotic!
+    return "", ""
 
 
 def main():
@@ -223,6 +257,10 @@ def main():
             reply_txt, idea_txt = generate_natural_reply_and_idea(
                 vtitle_map.get(vid, "Impossible Engineering"), target_author, target_text
             )
+            if not reply_txt:
+                ignored.add(cid)
+                print(f"[SKIPPED REPLY (NEGATIVE/AMBIGUOUS)] {target_author}: {target_text[:60]}")
+                continue
             try:
                 yt.comments().insert(
                     part="snippet",
