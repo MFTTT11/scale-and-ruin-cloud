@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-13T16:03:08+00:00",
+  "updated_utc": "2026-12-13T16:06:14+00:00",
   "channel_summary": {
     "subscribers": 28,
     "total_views": 35016,
     "last_choice": {
-      "voice_persona": "andrew_warm",
+      "voice_persona": "christopher_deep",
       "hook_mode": "pure_cinema_action",
       "preferred_niche": "naval_nuclear"
     }
@@ -44,8 +44,8 @@
         "avg_viral_index": 177.1
       },
       "chip_megamachines": {
-        "trials": 4,
-        "avg_viral_index": 143.8
+        "trials": 3,
+        "avg_viral_index": 119.3
       },
       "extreme_civil": {
         "trials": 12,
@@ -93,6 +93,14 @@
       "sub_niche": "naval_nuclear",
       "duration_s": 35.44,
       "scheduled_utc": "2026-12-13T19:30:00Z"
+    },
+    "iuItRPGdZxE": {
+      "slug": "v12_shuttle_orange_tank_unpainted",
+      "voice_persona": "christopher_deep",
+      "hook_mode": "pure_cinema_action",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 36.46,
+      "scheduled_utc": "2026-12-14T19:30:00Z"
     }
   }
 }
