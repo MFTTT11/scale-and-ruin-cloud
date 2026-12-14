@@ -1,11 +1,11 @@
 {
-  "updated_utc": "2026-12-13T16:06:14+00:00",
+  "updated_utc": "2026-12-14T04:02:43+00:00",
   "channel_summary": {
     "subscribers": 28,
-    "total_views": 35016,
+    "total_views": 35051,
     "last_choice": {
       "voice_persona": "christopher_deep",
-      "hook_mode": "pure_cinema_action",
+      "hook_mode": "minimal_1line_hook",
       "preferred_niche": "naval_nuclear"
     }
   },
@@ -13,11 +13,11 @@
     "voice_persona": {
       "andrew_warm": {
         "trials": 3,
-        "avg_viral_index": 195.3
+        "avg_viral_index": 192.5
       },
       "brian_crisp": {
         "trials": 1,
-        "avg_viral_index": 163.0
+        "avg_viral_index": 162.4
       },
       "christopher_deep": {
         "trials": 1,
@@ -27,29 +27,29 @@
     "hook_mode": {
       "pure_cinema_action": {
         "trials": 3,
-        "avg_viral_index": 168.7
+        "avg_viral_index": 165.8
       },
       "minimal_1line_hook": {
         "trials": 1,
-        "avg_viral_index": 242.8
+        "avg_viral_index": 242.6
       }
     },
     "sub_niche": {
       "supersonic_aerospace": {
         "trials": 19,
-        "avg_viral_index": 161.2
+        "avg_viral_index": 160.7
       },
       "naval_nuclear": {
         "trials": 5,
-        "avg_viral_index": 177.1
+        "avg_viral_index": 177.0
       },
       "chip_megamachines": {
         "trials": 3,
-        "avg_viral_index": 119.3
+        "avg_viral_index": 119.0
       },
       "extreme_civil": {
-        "trials": 12,
-        "avg_viral_index": 140.7
+        "trials": 11,
+        "avg_viral_index": 137.7
       }
     }
   },
@@ -101,6 +101,14 @@
       "sub_niche": "supersonic_aerospace",
       "duration_s": 36.46,
       "scheduled_utc": "2026-12-14T19:30:00Z"
+    },
+    "27e8tUBjFPU": {
+      "slug": "v12_boeing_wing_154_percent_snap",
+      "voice_persona": "christopher_deep",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 34.76,
+      "scheduled_utc": "2026-12-15T19:30:00Z"
     }
   }
 }
