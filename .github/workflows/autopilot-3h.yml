@@ -42,7 +42,9 @@ jobs:
         run: |
           git config user.name "scale-and-ruin-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add GROWTH_LOG.md IGNORED_COMMENTS.json VIEWER_REQUESTS_QUEUE.json YPP_UNLOCKED.json 2>/dev/null || true
+          for f in GROWTH_LOG.md IGNORED_COMMENTS.json VIEWER_REQUESTS_QUEUE.json YPP_UNLOCKED.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "chore(autopilot): sync live metrics & viewer comments"
             git pull --rebase origin main

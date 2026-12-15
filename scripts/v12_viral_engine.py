@@ -257,6 +257,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 def render_v12_video_cut(src_video: Path, start_s: float, dur: float, out_mp4: Path, is_hook_cut: bool = False):
     frames = max(15, int(round(dur * 30)))
+    try:
+        src_dur = ffprobe_dur(src_video)
+    except Exception:
+        src_dur = max(dur + 2.0, start_s + dur)
+    max_start = max(0.0, src_dur - dur - 0.25)
+    if start_s > max_start:
+        safe_start = (start_s % max_start) if max_start >= 1.5 else max_start
+    else:
+        safe_start = max(0.0, start_s)
+
     if is_hook_cut:
         # True 30fps dynamic punch-in crop preserving wider horizontal FOV so megastructures never crop off-screen!
         vf = (
@@ -276,7 +286,7 @@ def render_v12_video_cut(src_video: Path, start_s: float, dur: float, out_mp4: P
         )
     subprocess.run([
         "ffmpeg", "-y", "-v", "error",
-        "-ss", f"{start_s:.2f}", "-i", str(src_video),
+        "-ss", f"{safe_start:.2f}", "-i", str(src_video),
         "-vf", f"tpad=stop_mode=clone:stop_duration=4,{vf}",
         "-frames:v", str(frames),
         "-r", "30", "-fps_mode", "cfr", "-video_track_timescale", "15360",
@@ -392,41 +402,57 @@ def make_v12_clean_overlays(
     hook_png: Optional[Path],
     cta_text: str,
     hook_badge: Optional[str],
+    hook_mode: str = "minimal_1line_hook",
 ):
     """
-    ULTRA-CLEAN V12 OVERLAY:
-    - ZERO watermark, ZERO top box clutter! Only subtle bottom readability gradient for captions.
-    - Optional 1-line minimal top badge (if bandit selects `minimal_1line_hook`), otherwise 100% pure cinema!
-    - Sleek Peak-Dopamine Subscriber Micro-CTA pill right after reveal!
+    ULTRA-CLEAN V12.2 MOBILE-SAFE-ZONE OVERLAY:
+    - Clears YouTube Shorts top bar (y < 180), right icons (x > 900), and bottom handle/title (y > 1420)!
+    - Hook headline sits at y=205 (unobstructed on iOS & Android, works even on bright sky via contrast pill).
+    - Peak-Dopamine Subscriber Micro-CTA sits at y=1085 right above kinetic captions!
     """
     vig = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     dv = ImageDraw.Draw(vig)
-    for y in range(1080, 1920):
-        a = int(195 * (((y - 1080) / 840.0) ** 1.35))
+    for y in range(1040, 1920):
+        a = int(195 * (((y - 1040) / 880.0) ** 1.35))
         dv.line([(0, y), (1080, y)], fill=(4, 6, 12, a))
     vig.save(vignette_png, "PNG")
 
     ct = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     dc = ImageDraw.Draw(ct)
-    f_cta = ImageFont.truetype(str(FONT_BOLD), 27)
+    f_cta = ImageFont.truetype(str(FONT_BOLD), 28)
     tw = dc.textbbox((0, 0), cta_text, font=f_cta)[2]
-    cx0, cx1 = 480 - tw // 2 - 28, 480 + tw // 2 + 28
-    dc.rounded_rectangle([cx0, 1410, cx1, 1468], radius=16, fill=(8, 13, 24, 232), outline=(52, 214, 255, 255), width=3)
-    dc.text((cx0 + 28, 1423), cta_text, font=f_cta, fill=(255, 255, 255, 255))
+    cx_mid = 495
+    cx0, cx1 = cx_mid - tw // 2 - 30, cx_mid + tw // 2 + 30
+    dc.rounded_rectangle([cx0, 1082, cx1, 1144], radius=18, fill=(8, 13, 24, 238), outline=(52, 214, 255, 255), width=3)
+    dc.text((cx0 + 30, 1096), cta_text, font=f_cta, fill=(255, 255, 255, 255))
     ct.save(cta_png, "PNG")
 
     if hook_png and hook_badge:
         hk = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
         dh = ImageDraw.Draw(hk)
-        fh = ImageFont.truetype(str(FONT_BOLD), 46)
-        for sz in range(46, 28, -2):
+        fh = ImageFont.truetype(str(FONT_BOLD), 48)
+        for sz in range(48, 28, -2):
             fh = ImageFont.truetype(str(FONT_BOLD), sz)
-            if dh.textbbox((0, 0), hook_badge, font=fh)[2] <= 920:
+            if dh.textbbox((0, 0), hook_badge, font=fh)[2] <= 900:
                 break
-        hw = dh.textbbox((0, 0), hook_badge, font=fh)[2]
-        hx = (1080 - hw) // 2
-        dh.text((hx + 4, 114 + 4), hook_badge, font=fh, fill=(0, 0, 0, 235))
-        dh.text((hx, 114), hook_badge, font=fh, fill=(255, 224, 56, 255))
+        bbox = dh.textbbox((0, 0), hook_badge, font=fh)
+        hw, hh = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        hx, hy = (1080 - hw) // 2, 205
+        if hook_mode == "split_contrast_hook":
+            dh.rounded_rectangle([hx - 28, hy - 14, hx + hw + 28, hy + hh + 22], radius=18, fill=(6, 10, 18, 212), outline=(255, 224, 56, 225), width=3)
+            parts = hook_badge.split()
+            if len(parts) >= 2:
+                mid = max(1, len(parts) // 2)
+                p1 = " ".join(parts[:mid]) + " "
+                p2 = " ".join(parts[mid:])
+                w1 = dh.textbbox((0, 0), p1, font=fh)[2]
+                dh.text((hx, hy), p1, font=fh, fill=(255, 255, 255, 255))
+                dh.text((hx + w1, hy), p2, font=fh, fill=(255, 224, 56, 255))
+            else:
+                dh.text((hx, hy), hook_badge, font=fh, fill=(255, 224, 56, 255))
+        else:
+            dh.text((hx + 4, hy + 4), hook_badge, font=fh, fill=(0, 0, 0, 240))
+            dh.text((hx, hy), hook_badge, font=fh, fill=(255, 224, 56, 255))
         hk.save(hook_png, "PNG")
 
 
@@ -528,12 +554,13 @@ async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_
 
     vig_png = sdir / "vig.png"
     cta_png = sdir / "cta.png"
-    use_hook_badge = (hook_mode == "minimal_1line_hook") and bool(episode.get("hook_badge"))
+    use_hook_badge = (hook_mode in ("minimal_1line_hook", "split_contrast_hook")) and bool(episode.get("hook_badge"))
     hook_png = (sdir / "hook.png") if use_hook_badge else None
     make_v12_clean_overlays(
         vig_png, cta_png, hook_png,
-        cta_text=episode.get("cta_text", "FOLLOW FOR IMPOSSIBLE ENGINEERING"),
+        cta_text=episode.get("cta_text", "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES"),
         hook_badge=episode.get("hook_badge"),
+        hook_mode=hook_mode,
     )
 
     cta_s = round(min(max(2.5, dur - 5.5), max(reveal_t + 0.6, dur * 0.58)), 2)
@@ -553,7 +580,7 @@ async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_
         f"[v1][2:v]overlay=0:0:enable='between(t,{cta_s:.2f},{cta_e:.2f})':shortest=1[v2];"
     )
     if hook_png:
-        chain += f"[v2][3:v]overlay=0:0:enable='lte(t,1.55)':shortest=1[v3];[v3]"
+        chain += f"[v2][3:v]overlay=0:0:enable='lte(t,1.85)':shortest=1[v3];[v3]"
     else:
         chain += "[v2]"
     chain += f"ass='{ass_esc}':fontsdir='{fdir_esc}',fps=30,format=yuv420p[vout]"

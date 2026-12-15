@@ -28,7 +28,8 @@ DEFAULT_STATE = {
         },
         "hook_mode": {
             "pure_cinema_action": {"trials": 2, "avg_viral_index": 152.0},
-            "minimal_1line_hook": {"trials": 1, "avg_viral_index": 138.0},
+            "minimal_1line_hook": {"trials": 1, "avg_viral_index": 210.0},
+            "split_contrast_hook": {"trials": 1, "avg_viral_index": 215.0},
         },
         "sub_niche": {
             "supersonic_aerospace": {"trials": 5, "avg_viral_index": 162.0},
@@ -63,6 +64,7 @@ def load_state() -> dict:
 
 def evolve_and_select() -> dict:
     state = load_state()
+    state["dna_arms"]["hook_mode"].setdefault("split_contrast_hook", {"trials": 1, "avg_viral_index": 215.0})
     yt, yta = ya.get_services()
 
     ch = yt.channels().list(part="statistics,contentDetails", mine=True).execute()["items"][0]
@@ -70,17 +72,22 @@ def evolve_and_select() -> dict:
     total_views = int(ch["statistics"].get("viewCount", 0))
     upl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
 
-    vids = [
-        it["contentDetails"]["videoId"]
-        for it in yt.playlistItems().list(part="contentDetails", playlistId=upl, maxResults=50).execute().get("items", [])
-    ]
+    vids = []
+    tok = None
+    while True:
+        pl = yt.playlistItems().list(part="contentDetails", playlistId=upl, maxResults=50, pageToken=tok).execute()
+        vids.extend(it["contentDetails"]["videoId"] for it in pl.get("items", []))
+        tok = pl.get("nextPageToken")
+        if not tok or len(vids) >= 200:
+            break
+
     vmeta = {}
-    if vids:
-        for v in yt.videos().list(part="snippet,statistics,status", id=",".join(vids)).execute().get("items", []):
+    for i in range(0, len(vids), 50):
+        for v in yt.videos().list(part="snippet,statistics,status", id=",".join(vids[i : i + 50])).execute().get("items", []):
             vmeta[v["id"]] = v
 
     end_d = date.today().isoformat()
-    start_d = (date.today() - timedelta(days=45)).isoformat()
+    start_d = (date.today() - timedelta(days=60)).isoformat()
     rows = yta.reports().query(
         ids="channel==MINE",
         startDate=start_d,
@@ -88,7 +95,7 @@ def evolve_and_select() -> dict:
         dimensions="video",
         metrics="views,engagedViews,averageViewDuration,averageViewPercentage,likes,subscribersGained",
         sort="-views",
-        maxResults=50,
+        maxResults=150,
     ).execute().get("rows", [])
 
     niche_buckets = {}

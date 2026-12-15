@@ -992,7 +992,7 @@
     "sub_niche": "chip_megamachines",
     "title": "How Scientists Trap a 100-Million-Degree Star Without Melting Earth #shorts",
     "hook_badge": "7X HOTTER THAN SUN",
-    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
     "script": "Inside this metal donut, scientists heat plasma to 180 million degrees—seven times hotter than the core of the Sun—without the walls melting. Every solid material on Earth vaporizes past 7,000 degrees. So how does stainless steel survive? Simple—the plasma is never allowed to touch the wall for even a microsecond. Superconducting magnets chilled near absolute zero—just feet away from the miniature star—twist an invisible magnetic cage 200,000 times stronger than Earth's magnetic field, levitating the plasma in mid-vacuum—which is the exact reason",
     "reveal_keyword": "touch",
     "power_words": [
@@ -1111,7 +1111,7 @@
     "sub_niche": "supersonic_aerospace",
     "title": "Why Chinook Helicopter Blades Overlap Without Chopping Each Other Off #shorts",
     "hook_badge": "OVERLAPPING ROTORS",
-    "cta_text": "FOLLOW FOR DAILY IMPOSSIBLE MACHINES",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
     "script": "Look at a Chinook helicopter from above and its twin sixty-foot rotors overlap directly through each other's path at 225 revolutions per minute. Most people assume a computer keeps the blades from colliding—so one software glitch would shred the aircraft in mid-air. Wrong—there's zero software controlling the gap. Like an old-school kitchen eggbeater, both rotors are physically locked together by a solid steel driveshaft running down the spine of the fuselage—making it mechanically impossible for two blades to ever touch unless the entire helicopter snaps in half—which is the exact reason",
     "reveal_keyword": "gearbox",
     "power_words": [
@@ -1219,6 +1219,970 @@
       "shorts"
     ],
     "first_comment": "And because both rotors spin in opposite directions, they cancel out each other's torque—meaning 100% of the Chinook's 9,500 horsepower goes straight into lifting instead of a tail rotor!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_trident_steam_bubble_missile",
+    "sub_niche": "naval_nuclear",
+    "title": "How Nuclear Submarines Fire 130,000-Pound Missiles Underwater Without Flooding #shorts",
+    "hook_badge": "FIRED DRY UNDERWATER",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
+    "script": "Open a missile hatch deep underwater and crushing ocean pressure should flood the submarine in seconds. Most people think nuclear submarines ignite rocket engines right inside their launch tubes. Wrong—lighting solid rocket fuel underwater would blow the steel hull apart. Instead, an explosive gas generator flashes cooling water into a supersonic steam bubble that punches the sixty-five-ton missile through a watertight membrane completely dry. Its main rocket motor only ignites after sensors feel zero gravity above the ocean waves—which is the exact reason",
+    "reveal_keyword": "steam",
+    "power_words": [
+      "FLOOD",
+      "WRONG",
+      "EXPLOSIVE",
+      "STEAM",
+      "BUBBLE",
+      "DRY",
+      "ZERO"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Trident_II_UGM-133A_D5LE_Missile_from_USS_Wyoming%2C_2021.webm",
+        "filename": "v12_submarine_boils_ocean_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Trident_C4_first_launch.jpg/1920px-Trident_C4_first_launch.jpg",
+        "filename": "v12_trident_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Trident_II_missile_image.jpg/1920px-Trident_II_missile_image.jpg",
+        "filename": "v12_trident_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Artist_rendering_of_a_Columbia-class_ballistic_missile_submarine%2C_2019_%28190306-N-N0101-125%29.jpg/1920px-Artist_rendering_of_a_Columbia-class_ballistic_missile_submarine%2C_2019_%28190306-N-N0101-125%29.jpg",
+        "filename": "v12_trident_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "cyan",
+      "tag": "SUBMERGED STEAM EJECTION",
+      "title_before": "ROCKET FLAME IN TUBE = HULL RUPTURE",
+      "title_after": "STEAM BUBBLE EXPELS 65-TON MISSILE DRY",
+      "metric_label": "EJECTION PRESSURE",
+      "start_val": 15,
+      "end_val": 1800,
+      "unit": "PSI",
+      "core_label": "TRIDENT D5",
+      "footer": "IGNITES ONLY AFTER BREAKING OCEAN SURFACE"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.2
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 4.8
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 8.2
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.2
+      }
+    ],
+    "description": "How does an Ohio-class ballistic missile submarine launch a 130,000-pound Trident II D5 missile from deep underwater without flooding its launch tube or igniting rocket propellant inside the hull?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "Trident II missile",
+      "nuclear submarine launch",
+      "Ohio class submarine",
+      "how submarines launch missiles",
+      "US Navy engineering",
+      "naval engineering",
+      "impossible machines",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Wildest part: as soon as the missile clears the tube, submarine pumps immediately flood the empty silo with exact ballast water so the sub doesn't lurch upward! Which submarine secret should we cover next?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_torpedo_under_keel_bubble",
+    "sub_niche": "naval_nuclear",
+    "title": "How One Torpedo Snaps a Warship in Half Without Even Touching It #shorts",
+    "hook_badge": "NEVER TOUCHES THE HULL",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
+    "script": "Modern heavyweight torpedoes don't crash into the armored side of an enemy warship anymore. Most people think torpedoes punch a hole straight through steel plates like an underwater cannonball. Wrong—modern watertight compartments can easily survive a side hole. Instead, magnetic sensors detonate the warhead twenty feet directly underneath the ship's center spine. A massive gas bubble lifts thousands of tons of warship upward out of the sea, then collapses into a vacuum—snapping its unsupported steel backbone clean in two—which is the exact reason",
+    "reveal_keyword": "underneath",
+    "power_words": [
+      "NEVER",
+      "WRONG",
+      "UNDERNEATH",
+      "SPINE",
+      "BUBBLE",
+      "VACUUM",
+      "SNAPS"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/USS_Olympia_fires_Harpoon_missile_at_the_ex-USS_Racine_during_the_first_RIMPAC_SINKEX.webm",
+        "filename": "v12_torpedo_olympia_sinkex.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Mk_48_torpedo_on_retriever_boat_1982.JPEG/1920px-Mk_48_torpedo_on_retriever_boat_1982.JPEG",
+        "filename": "v12_torpedo_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Mk_48_torpedo_maintenance_1982.JPEG/1920px-Mk_48_torpedo_maintenance_1982.JPEG",
+        "filename": "v12_torpedo_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/USS_Cavalla_-_torpedo_tube_vent_controls.jpg/1920px-USS_Cavalla_-_torpedo_tube_vent_controls.jpg",
+        "filename": "v12_torpedo_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "cavitation_vortex",
+      "accent": "amber",
+      "tag": "UNDER-KEEL BUBBLE FRACTURE",
+      "title_before": "GAS BUBBLE LIFTS WARSHIP CENTER SPINE",
+      "title_after": "VACUUM COLLAPSE SNAPS KEEL IN HALF",
+      "metric_label": "SHOCKWAVE FORCE",
+      "start_val": 100,
+      "end_val": 9400,
+      "unit": "TONS",
+      "footer": "MARK 48 UNDER-KEEL DETONATION PHYSICS"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.8
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 3.2
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 11.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 40.5
+      }
+    ],
+    "description": "Why do modern Mark 48 heavyweight torpedoes detonate beneath a warship's keel instead of striking its armored side hull? Under-keel gas bubble expansion and collapse breaks a ship's structural spine using gravity.\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "Mark 48 torpedo",
+      "how torpedoes sink ships",
+      "under keel explosion",
+      "naval physics",
+      "submarine warfare",
+      "SINKEX",
+      "impossible machines",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "A single Mark 48 torpedo weighs 3,500 pounds and trails a hair-thin guidance wire miles back to the submarine right up until detonation!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_rp_flip_vertical_ship",
+    "sub_niche": "naval_nuclear",
+    "title": "Why the U.S. Navy Built a 355-Foot Ship That Flips 90 Degrees Upright at Sea #shorts",
+    "hook_badge": "SINKS 90° ON PURPOSE",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
+    "script": "From miles away, this looks like a sinking ship standing straight up seconds before plunging to the ocean floor. Passing airline pilots used to radio emergency Coast Guard rescues whenever they spotted it. Wrong—the U.S. Navy engineered RP FLIP to capsize ninety degrees on command. Crews flood its hollow tail with seven hundred tons of seawater, plunging three hundred feet of steel hull deep beneath the waves like an anchored concrete buoy so thirty-foot storm swells barely move it—which is the exact reason",
+    "reveal_keyword": "ninety",
+    "power_words": [
+      "SINKING",
+      "EMERGENCY",
+      "WRONG",
+      "NINETY",
+      "FLOOD",
+      "SEVEN",
+      "STORM"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Breaking_the_Ice.ogv",
+        "filename": "v12_breaking_the_ice.ogv"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/RP_FLIP_at_research_location_%28120630-N-PO203-310%29.jpg/1920px-RP_FLIP_at_research_location_%28120630-N-PO203-310%29.jpg",
+        "filename": "v12_rp_flip_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/RP_FLIP_external_platforms_in_horizontal_position_%28120630-N-PO203-396%29.jpg/1920px-RP_FLIP_external_platforms_in_horizontal_position_%28120630-N-PO203-396%29.jpg",
+        "filename": "v12_rp_flip_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/RP_FLIP_towed_to_sea_%28120630-N-PO203-038%29.jpg/1920px-RP_FLIP_towed_to_sea_%28120630-N-PO203-038%29.jpg",
+        "filename": "v12_rp_flip_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "emerald",
+      "tag": "355-FT SPAR BUOY VESSEL",
+      "title_before": "HORIZONTAL SHIP TOSSES IN 30-FT WAVES",
+      "title_after": "700-TON BALLAST LOCKS 300 FT UNDERSEA",
+      "metric_label": "BALLAST FLOODED",
+      "start_val": 0,
+      "end_val": 700,
+      "unit": "TONS",
+      "core_label": "RP FLIP",
+      "footer": "SINKS, TOILETS & BEDS MOUNTED ON 90° GIMBALS"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "Why did U.S. Navy oceanographers build RP FLIP, a 355-foot research vessel engineered to flood its stern with 700 tons of seawater and stand 90 degrees vertically in the open ocean?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "RP FLIP",
+      "ship that flips vertical",
+      "US Navy research ship",
+      "ocean engineering",
+      "naval architecture",
+      "impossible machines",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Inside RP FLIP, every bathroom has TWO sinks and toilets mounted 90 degrees apart—and the beds swivel mid-flip while the whole transformation takes just 28 minutes!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_midair_refueling_400mph",
+    "sub_niche": "supersonic_aerospace",
+    "title": "How Fighter Jets Drink 6,000 Pounds of Fuel a Minute Mid-Air at 400 MPH #shorts",
+    "hook_badge": "400 MPH FUEL LOCK",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
+    "script": "Three feet above this fighter pilot's glass canopy sits eighty tons of explosive jet fuel screaming forward at four hundred miles an hour. Most people assume computers automatically dock that fuel pipe in mid-air. Wrong—a human boom operator lying flat on their stomach steers it by hand through turbulent wake. Two tiny airplane wings bolted onto the telescoping pipe let the operator fly the steel nozzle straight into a dinner-plate socket, pumping six thousand pounds of fuel every minute—which is the exact reason",
+    "reveal_keyword": "stomach",
+    "power_words": [
+      "EXPLOSIVE",
+      "400",
+      "WRONG",
+      "STOMACH",
+      "WINGS",
+      "SIX",
+      "THOUSAND"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Altitude_Adjustment-_KC-135_Stratotanker_conducts_aerial_refueling_with_F-15s_and_A-10s_over_USCENTCOM_AOR_%28950273%29.webm",
+        "filename": "v12_kc135_refuel_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/2nd_Air_Refueling_Squadron_refuels_B-2%27s_161110-F-GV347-141.jpg/1920px-2nd_Air_Refueling_Squadron_refuels_B-2%27s_161110-F-GV347-141.jpg",
+        "filename": "v12_refuel_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/FA-18E_of_VFA-81_refuels_Rafale_of_Flottille_11F_in_March_2015.JPG/1920px-FA-18E_of_VFA-81_refuels_Rafale_of_Flottille_11F_in_March_2015.JPG",
+        "filename": "v12_refuel_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/20200311_KC-135_Stratotanker_Tail_62-3565-Kadena_AB-41.jpg/1920px-20200311_KC-135_Stratotanker_Tail_62-3565-Kadena_AB-41.jpg",
+        "filename": "v12_refuel_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "cyan",
+      "tag": "FLYING BOOM AERODYNAMICS",
+      "title_before": "TURBULENT WAKE THROWS FUEL PIPE OFF",
+      "title_after": "V-TAIL RUDDERS FLY NOZZLE INTO SOCKET",
+      "metric_label": "FUEL TRANSFER RATE",
+      "start_val": 0,
+      "end_val": 6500,
+      "unit": "LB/MIN",
+      "core_label": "BOOM LOCK",
+      "footer": "AUTO-DISCONNECT VALVES SEAL IN MILLISECONDS"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 33.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 43.0
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 37.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 45.0
+      }
+    ],
+    "description": "How does a KC-135 Stratotanker pump over 6,000 pounds of jet fuel per minute into a supersonic fighter jet flying inches underneath at 400 mph without spilling a drop?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "aerial refueling",
+      "KC-135 Stratotanker",
+      "how midair refueling works",
+      "fighter jet refueling",
+      "aviation engineering",
+      "US Air Force",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "If the receiving fighter drifts even slightly outside the safe 'envelope' box, hydraulic latches pop the nozzle free and shut dual valves in milliseconds so fuel never sprays onto hot engines!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_b2_44hour_stealth_endurance",
+    "sub_niche": "supersonic_aerospace",
+    "title": "How Two B-2 Stealth Pilots Stay Alive Inside One Cockpit for 44 Hours Non-Stop #shorts",
+    "hook_badge": "44 HOURS NON-STOP",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
+    "script": "This two-billion-dollar stealth bomber takes off from Missouri, flies halfway around Earth, and lands two days later without ever touching foreign soil. Most people think a B-2 Spirit carries a backup relief crew in the back. Wrong—only two humans sit sealed inside that flying wing for forty-four straight hours. Right behind the ejection seats sits bare floor space for one folding camp cot, a tiny microwave, and a chemical toilet—taking turns sleeping in three-hour shifts between five mid-air refuelings—which is the exact reason",
+    "reveal_keyword": "cot",
+    "power_words": [
+      "FORTY-FOUR",
+      "TWO",
+      "WRONG",
+      "COT",
+      "MICROWAVE",
+      "FIVE",
+      "STEALTH"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/B-2_Spirit_Super_Bowl_55_teaser.webm",
+        "filename": "v12_b2_flight_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/KC-46_Refuels_B-2_over_Edwards_AFB.jpg/1920px-KC-46_Refuels_B-2_over_Edwards_AFB.jpg",
+        "filename": "v12_b2_44h_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/B-2_Spirit_demonstrates_long-range_strike_capabilities_in_Indo-Pacific_%289771598%29.jpg/1920px-B-2_Spirit_demonstrates_long-range_strike_capabilities_in_Indo-Pacific_%289771598%29.jpg",
+        "filename": "v12_b2_44h_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/US_Air_Force_B-2_Spirit.jpg/1920px-US_Air_Force_B-2_Spirit.jpg",
+        "filename": "v12_b2_44h_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "scale_race",
+      "accent": "amber",
+      "tag": "NON-STOP COCKPIT ENDURANCE",
+      "title_before": "LONGEST NON-STOP COMBAT SORTIES",
+      "bars": [
+        [
+          "F-35 LIGHTNING II",
+          10,
+          "10 HRS MAX",
+          "cyan"
+        ],
+        [
+          "COMMERCIAL AIRLINER",
+          19,
+          "19 HRS RECORD",
+          "amber"
+        ],
+        [
+          "B-2 SPIRIT STEALTH",
+          44,
+          "44.3 HRS NON-STOP!",
+          "emerald"
+        ]
+      ],
+      "footer": "5 MID-AIR REFUELINGS · 2 PILOTS · 1 FOLDING COT"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 12.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 16.8
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 21.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 14.5
+      }
+    ],
+    "description": "How do just two U.S. Air Force pilots operate a Northrop B-2 Spirit stealth bomber continuously for 44-hour non-stop global missions from Whiteman AFB?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "B-2 Spirit cockpit",
+      "B-2 stealth bomber 44 hours",
+      "how B-2 pilots sleep",
+      "aviation engineering",
+      "stealth aircraft",
+      "US Air Force",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Air Force flight surgeons literally train B-2 pilots on circadian sleep cycles in ground simulators before letting them fly 40+ hour global missions!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_rocket_nozzle_freezing_fire",
+    "sub_niche": "supersonic_aerospace",
+    "title": "Why Rocket Engines Pump Freezing Fuel Through 3,300°C Burning Metal #shorts",
+    "hook_badge": "3,300°C WITHOUT MELTING",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
+    "script": "Inside a rocket nozzle, exhaust roars at three thousand three hundred degrees Celsius—more than double the melting point of solid steel. Most people assume rocket bells are forged from some unmeltable space alloy. Wrong—every metal on Earth would vaporize in seconds at that heat. Instead, engineers braze over a thousand thin metal tubes into the nozzle wall and pump minus-two-hundred-fifty-degree liquid fuel straight through them first—using freezing fuel to keep white-hot metal alive from the inside—which is the exact reason",
+    "reveal_keyword": "freezing",
+    "power_words": [
+      "3,300",
+      "MELTING",
+      "WRONG",
+      "VAPORIZE",
+      "FREEZING",
+      "TUBES",
+      "ALIVE"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/STS-135_Space_Shuttle_Launch.ogv",
+        "filename": "v12_shuttle_orange_tank_unpainted_v0.ogv"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/F-1_Engine_Test_Firing.jpg/1920px-F-1_Engine_Test_Firing.jpg",
+        "filename": "v12_nozzle_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/S-IC_engines_and_Von_Braun.jpg/1920px-S-IC_engines_and_Von_Braun.jpg",
+        "filename": "v12_nozzle_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Launch_of_the_Saturn_V_with_Apollo_11_%2848300001196%29.jpg/1920px-Launch_of_the_Saturn_V_with_Apollo_11_%2848300001196%29.jpg",
+        "filename": "v12_nozzle_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "thermal_stress",
+      "accent": "amber",
+      "tag": "REGENERATIVE ROCKET COOLING",
+      "title_before": "3,300°C EXHAUST EXCEEDS STEEL MELT POINT",
+      "title_after": "-253°C LIQUID FUEL CHILLS 1,080 WALL TUBES",
+      "metric_label": "GAS TEMPERATURE",
+      "start_val": 1500,
+      "end_val": 3300,
+      "unit": "°C",
+      "footer": "CRYOGENIC FUEL ABSORBS HEAT & BOOSTS THRUST"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "How do liquid-fueled rocket engines like the Saturn V F-1 and Space Shuttle RS-25 survive 3,300°C combustion temperatures nearly twice the melting point of steel using regenerative cooling?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "rocket engine cooling",
+      "regenerative cooling",
+      "Saturn V F-1 engine",
+      "RS-25 rocket engine",
+      "rocket science",
+      "aerospace engineering",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Bonus physics win: all that heat absorbed by the freezing fuel isn't even wasted—it pre-energizes the fuel right before injection into the combustion chamber!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_nasa_crawler_crushes_concrete",
+    "sub_niche": "chip_megamachines",
+    "title": "Why Concrete Roads Explode Under NASA's 6-Million-Pound Rocket Crawler #shorts",
+    "hook_badge": "CRUSHES SOLID CONCRETE",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
+    "script": "Drive NASA's giant rocket crawler onto an interstate highway, and solid reinforced concrete literally shatters into powder underneath its steel tracks. Most people assume the heaviest land vehicle on Earth rolls to the launchpad on thick concrete or steel rails. Wrong—eighteen million pounds of rocket and crawler crushes pavement flat. Instead, NASA laid a seven-foot-deep roadbed of round Alabama river pebbles that grind and shift smoothly without sparking—absorbing nine hundred pounds of pressure under every single track shoe—which is the exact reason",
+    "reveal_keyword": "pebbles",
+    "power_words": [
+      "SHATTERS",
+      "EIGHTEEN",
+      "WRONG",
+      "PEBBLES",
+      "SPARKING",
+      "CRUSHES",
+      "NINE"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/STS-135_Space_Shuttle_Launch.ogv",
+        "filename": "v12_shuttle_orange_tank_unpainted_v0.ogv"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Crawler_Transporter_Maintenance_Building_with_the_two_CTs_%28KSC-98PC-1044%29.jpg/1920px-Crawler_Transporter_Maintenance_Building_with_the_two_CTs_%28KSC-98PC-1044%29.jpg",
+        "filename": "v12_crawler_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Ares_I-X_rollout_on_mobile_launch_platform.jpg/1920px-Ares_I-X_rollout_on_mobile_launch_platform.jpg",
+        "filename": "v12_crawler_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Saturn_V_Apollo_12.jpg/1920px-Saturn_V_Apollo_12.jpg",
+        "filename": "v12_crawler_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "scale_race",
+      "accent": "cyan",
+      "tag": "18-MILLION-POUND CRAWLERWAY",
+      "title_before": "TOTAL LOAD ON KENNEDY CRAWLERWAY",
+      "bars": [
+        [
+          "100 SEMI TRUCKS",
+          8000,
+          "8M LBS",
+          "cyan"
+        ],
+        [
+          "CRAWLER ALONE",
+          6600,
+          "6.6M LBS · 456 SHOES",
+          "amber"
+        ],
+        [
+          "LOADED ARTEMIS / SATURN",
+          18000,
+          "18M LBS CRUSHES PAVEMENT!",
+          "crimson"
+        ]
+      ],
+      "footer": "7-FT ALABAMA RIVER ROCK · ZERO SPARKS NEAR FUEL"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      }
+    ],
+    "description": "Why does NASA's 6.6-million-pound Crawler-Transporter drive on a 7-foot-deep bed of Alabama river rock instead of concrete or asphalt on its 4-mile trip to Launch Pad 39B?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "NASA crawler transporter",
+      "Kennedy Space Center crawlerway",
+      "Saturn V crawler",
+      "Artemis crawler",
+      "heavy machinery",
+      "impossible machines",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Wild fuel mileage stat: NASA's Crawler-Transporter burns 165 gallons of diesel PER MILE—about 32 feet per gallon—moving at a top speed of 1 mph!",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v12_dutch_storm_barrier_arms",
+    "sub_niche": "extreme_civil",
+    "title": "Why the Netherlands Built Two Eiffel-Tower Steel Gates to Block the Ocean #shorts",
+    "hook_badge": "2 EIFFEL TOWERS",
+    "cta_text": "SUBSCRIBE · DAILY IMPOSSIBLE MACHINES",
+    "script": "Two hollow steel arms—each as long as the Eiffel Tower laid sideways—sit parked on riverbanks protecting two million Dutch citizens living below sea level. Most people think giant floodgates swing on ordinary vertical door hinges. Wrong—violent North Sea storm waves would rip rigid hinges straight out of concrete. Instead, each gate floats out across the shipping channel, floods with water to sink onto the riverbed, and flexes on the largest steel ball-and-socket joints on Earth—triggered automatically by a supercomputer—which is the exact reason",
+    "reveal_keyword": "floats",
+    "power_words": [
+      "EIFFEL",
+      "MILLION",
+      "WRONG",
+      "FLOATS",
+      "SINKS",
+      "BALL",
+      "SUPERCOMPUTER"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Maeslantkering_close_up_video.ogv",
+        "filename": "v12_maeslant_v0.ogv"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bij_Maasdijk%2C_de_Maeslantkering_foto1_2014-03-09_11.08.jpg/1920px-Bij_Maasdijk%2C_de_Maeslantkering_foto1_2014-03-09_11.08.jpg",
+        "filename": "v12_maeslant_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Maeslantkering_panorama.jpg/1920px-Maeslantkering_panorama.jpg",
+        "filename": "v12_maeslant_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Schaalmodel_Maeslantkering.jpg",
+        "filename": "v12_maeslant_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "emerald",
+      "tag": "MAESLANTKERING STORM BARRIER",
+      "title_before": "3-METER NORTH SEA SURGE THREATENS PORT",
+      "title_after": "FLOATING ARMS FLOOD & SINK ONTO RIVERBED",
+      "metric_label": "BALL JOINT LOAD",
+      "start_val": 500,
+      "end_val": 35000,
+      "unit": "TONS",
+      "core_label": "10M SPHERE",
+      "footer": "BOSPORUS SUPERCOMPUTER · ZERO HUMAN VETO"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.2
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 6.0
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.7
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 10.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 13.0
+      }
+    ],
+    "description": "How does the Dutch Maeslantkering storm surge barrier swing two floating Eiffel-Tower-sized steel trusses across Rotterdam's shipping waterway and sink them onto the riverbed to stop North Sea storm surges?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin 30fps Physics Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ImpossibleMachines #Aerospace #Physics #Shorts",
+    "tags": [
+      "Maeslantkering",
+      "Dutch storm surge barrier",
+      "Delta Works Netherlands",
+      "megaprojects",
+      "civil engineering",
+      "impossible machines",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Each of the two steel ball-and-socket hinges is 33 feet tall and weighs 680 tons—like a human hip joint scaled up for a battleship!",
     "playlist_id": "PLIklhA7hst_c",
     "produced_video_id": ""
   }
