@@ -197,16 +197,17 @@ def replenish_if_low(preferred_niche: str = "naval_nuclear"):
     )
 
     parsed = None
-    for endpoint in ("https://models.github.ai/inference/chat/completions", "https://models.inference.ai.azure.com/chat/completions"):
+    for model_id in ("openai/gpt-4o-mini", "gpt-4o-mini"):
         try:
             body = json.dumps({
-                "model": "openai/gpt-4o-mini" if "github.ai" in endpoint else "gpt-4o-mini",
+                "model": model_id,
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0.65,
                 "max_tokens": 2000,
+                "response_format": {"type": "json_object"},
             }).encode("utf-8")
             req = urllib.request.Request(
-                endpoint, data=body,
+                "https://models.github.ai/inference/chat/completions", data=body,
                 headers={
                     "Authorization": f"Bearer {gh_token}",
                     "Accept": "application/vnd.github+json",
@@ -218,13 +219,14 @@ def replenish_if_low(preferred_niche: str = "naval_nuclear"):
             )
             with urllib.request.urlopen(req, timeout=35) as r:
                 resp = json.loads(r.read().decode("utf-8"))
-            raw = resp["choices"][0]["message"]["content"].strip()
-            if "```" in raw:
-                raw = raw.split("```")[1].lstrip("json").strip()
-            parsed = json.loads(raw)
+            raw = (resp["choices"][0]["message"].get("content") or "").strip()
+            s_idx, e_idx = raw.find("{"), raw.rfind("}")
+            if s_idx == -1 or e_idx <= s_idx:
+                raise ValueError(f"Non-JSON content ({raw[:80]!r})")
+            parsed = json.loads(raw[s_idx : e_idx + 1])
             break
         except Exception as e:
-            print(f"[REPLENISHER WARN] {endpoint}: {e}")
+            print(f"[REPLENISHER WARN] {model_id}: {e}")
 
     if not parsed or not parsed.get("episodes"):
         return

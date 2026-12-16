@@ -79,35 +79,35 @@ def generate_natural_reply_and_idea(video_title: str, viewer_handle: str, commen
             "- Otherwise write a natural, grounded, witty or insightful 6-14 word human reply referencing the ACTUAL comment (no generic 'Appreciate you watching', no hashtags, no corporate tone).\n"
             "Return strict JSON: {\"should_reply\": true/false, \"reply\": \"...\", \"topic_request\": \"<empty OR concise engineering topic requested by viewer>\"}"
         )
-        for endpoint in (
-            "https://models.github.ai/inference/chat/completions",
-            "https://models.inference.ai.azure.com/chat/completions",
-        ):
+        for model_id in ("openai/gpt-4o-mini", "gpt-4o-mini"):
             try:
                 body = json.dumps({
-                    "model": "openai/gpt-4o-mini" if "github.ai" in endpoint else "gpt-4o-mini",
+                    "model": model_id,
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0.55,
-                    "max_tokens": 140,
+                    "max_tokens": 160,
+                    "response_format": {"type": "json_object"},
                 }).encode("utf-8")
                 req = urllib.request.Request(
-                    endpoint,
+                    "https://models.github.ai/inference/chat/completions",
                     data=body,
                     headers={
                         "Authorization": f"Bearer {gh_token}",
                         "Accept": "application/vnd.github+json",
                         "X-GitHub-Api-Version": "2022-11-28",
                         "Content-Type": "application/json",
-                        "User-Agent": "ScaleAndRuinBot/1.0",
+                        "User-Agent": "ScaleAndRuinBot/12.2",
                     },
                     method="POST",
                 )
                 with urllib.request.urlopen(req, timeout=20) as r:
                     resp = json.loads(r.read().decode("utf-8"))
-                raw = resp["choices"][0]["message"]["content"].strip()
-                if "```" in raw:
-                    raw = raw.split("```")[1].lstrip("json").strip()
-                parsed = json.loads(raw)
+                msg = resp["choices"][0]["message"]
+                raw = (msg.get("content") or "").strip()
+                s_idx, e_idx = raw.find("{"), raw.rfind("}")
+                if s_idx == -1 or e_idx <= s_idx:
+                    raise ValueError(f"Non-JSON content ({raw[:80]!r})")
+                parsed = json.loads(raw[s_idx : e_idx + 1])
                 if not parsed.get("should_reply", True):
                     return "", ""
                 rep = str(parsed.get("reply", "")).strip()
@@ -115,7 +115,7 @@ def generate_natural_reply_and_idea(video_title: str, viewer_handle: str, commen
                 if 3 <= len(rep.split()) <= 24:
                     return rep, idea
             except Exception as e:
-                print(f"[AI MODEL WARN] {endpoint}: {e}")
+                print(f"[AI MODEL WARN] {model_id}: {e}")
                 continue
 
     # Safe zero-API fallback: NEVER post generic praise on negative, sarcastic, or ambiguous comments!
