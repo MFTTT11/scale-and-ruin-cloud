@@ -150,88 +150,112 @@ def search_verified_wikimedia(query: str, filetype: str = "video", must_words: l
     return out
 
 
+# Built-in Zero-Key Evergreen Blueprints (auto-hydrated via Wikipedia article HD photos when bank < 4, $0 & zero API key dependency!)
+ZERO_KEY_RESERVE_BLUEPRINTS = [
+    {
+        "slug": "v12_auto_bathyscaphe_trieste_gasoline",
+        "sub_niche": "naval_nuclear",
+        "wikipedia_articles": ["Bathyscaphe Trieste", "Challenger Deep"],
+        "must_keywords": ["trieste", "bathyscaphe"],
+        "title": "Why the Deepest Submarine in History Floated on 22,000 Gallons of Gasoline #shorts",
+        "hook_badge": "FILLED WITH GASOLINE",
+        "script": "Dive seven miles down to the bottom of the Mariana Trench, and sixteen thousand pounds of ocean pressure per square inch crushes air tanks flat. Most people think the first Challenger Deep submarine used compressed air for buoyancy. Wrong—air compresses into nothing at that depth. Instead, engineers filled Trieste's giant float tank with twenty-two thousand gallons of aviation gasoline—lighter than seawater yet practically incompressible—and dropped nine tons of iron pellets held by electromagnets to rise back up—which is the exact reason",
+        "reveal_keyword": "gasoline",
+        "power_words": ["CRUSHES", "WRONG", "GASOLINE", "SEVEN", "MILES", "IRON", "MAGNETS"],
+        "video_search_query": "deep sea submersible",
+        "photo_queries": ["Bathyscaphe Trieste", "Trieste submersible", "Mariana Trench Trieste"],
+        "first_comment": "Smartest fail-safe ever: if Trieste lost all electrical power 7 miles underwater, the electromagnets turned OFF automatically—dropping the iron ballast and floating the crew safely to the surface!",
+        "description_summary": "Why did Jacques Piccard and Don Walsh's Bathyscaphe Trieste use 22,000 gallons of aviation gasoline for buoyancy on its 35,800-foot dive to Challenger Deep?",
+        "tags": ["Bathyscaphe Trieste", "Mariana Trench submarine", "Challenger Deep engineering", "deep sea pressure", "naval engineering", "Scale and Ruin", "shorts"],
+        "physics_sim": {"type": "pressure_cutaway", "accent": "cyan", "tag": "16,000 PSI TRENCH BUOYANCY", "title_before": "COMPRESSED AIR CRUSHES AT 35,800 FT", "title_after": "INCOMPRESSIBLE GASOLINE + MAGNET IRON", "metric_label": "OCEAN PRESSURE", "start_val": 15, "end_val": 16000, "unit": "PSI", "core_label": "TRIESTE", "footer": "FAIL-SAFE MAGNETS DROP BALLAST ON POWER LOSS"},
+    },
+    {
+        "slug": "v12_auto_c5_galaxy_kneeling_landing_gear",
+        "sub_niche": "supersonic_aerospace",
+        "wikipedia_articles": ["Lockheed C-5 Galaxy"],
+        "must_keywords": ["c-5", "galaxy"],
+        "title": "Why America's Giant Military Cargo Jet Literally Kneels Down on the Runway #shorts",
+        "hook_badge": "28 WHEELS KNEEL DOWN",
+        "script": "Try driving a seventy-ton battle tank up onto a normal airplane cargo floor, and the steep ramp angle snaps heavy chains like string. Most people think giant military cargo planes need external airport cranes to load tanks. Wrong—combat runways don't have cranes. Instead, the Lockheed C-5 Galaxy folds its entire nose visor upward toward the sky and retracts twenty-eight hydraulic landing-gear wheels to kneel flat onto the tarmac—turning the whole fuselage into a drive-through tunnel—which is the exact reason",
+        "reveal_keyword": "kneel",
+        "power_words": ["SEVENTY", "TANK", "WRONG", "KNEEL", "TWENTY-EIGHT", "TUNNEL", "NOSE"],
+        "video_search_query": "C-5 Galaxy takeoff",
+        "photo_queries": ["Lockheed C-5 Galaxy nose open", "C-5 Galaxy loading tank", "C-5 Galaxy landing gear"],
+        "first_comment": "A single C-5 Galaxy's cargo bay is 121 feet long—literally longer than the Wright brothers' entire first powered flight at Kitty Hawk!",
+        "description_summary": "How does the Lockheed C-5 Galaxy use a 28-wheel kneeling hydraulic landing gear system and hinged nose visor to load two 70-ton M1 Abrams tanks without airport ground equipment?",
+        "tags": ["C-5 Galaxy", "Lockheed C-5 kneeling", "giant cargo plane", "military aviation", "aerospace engineering", "Scale and Ruin", "shorts"],
+        "physics_sim": {"type": "pressure_cutaway", "accent": "amber", "tag": "28-WHEEL HYDRAULIC KNEEL", "title_before": "HIGH CARGO DECK BLOCKS 70-TON TANKS", "title_after": "JACKS LOWER FUSELAGE TO TRUCK HEIGHT", "metric_label": "CARGO PAYLOAD", "start_val": 0, "end_val": 281000, "unit": "LBS", "core_label": "C-5 BAY", "footer": "DRIVE-THROUGH NOSE + TAIL RAMPS"},
+    },
+    {
+        "slug": "v12_auto_aircraft_carrier_freshwater_flash",
+        "sub_niche": "naval_nuclear",
+        "wikipedia_articles": ["Nimitz-class aircraft carrier", "Gerald R. Ford-class aircraft carrier"],
+        "must_keywords": ["nimitz", "carrier"],
+        "title": "How Nuclear Aircraft Carriers Make 400,000 Gallons of Fresh Water a Day at Sea #shorts",
+        "hook_badge": "400,000 GALLONS A DAY",
+        "script": "Strand five thousand sailors in the middle of the Pacific Ocean, and drinking water runs out faster than jet fuel—even before counting steam catapults that blast thousands of gallons into thin air every launch. Most people think supply ships pump fresh water onto aircraft carriers. Wrong—no tanker could keep up. Instead, twin nuclear reactors pipe leftover waste steam into vacuum flash chambers that boil salty ocean water at low temperature and condense four hundred thousand gallons of pure water every single day—which is the exact reason",
+        "reveal_keyword": "vacuum",
+        "power_words": ["FIVE", "THOUSAND", "WRONG", "VACUUM", "NUCLEAR", "400,000", "STEAM"],
+        "video_search_query": "Nimitz aircraft carrier",
+        "photo_queries": ["Nimitz-class aircraft carrier", "USS Gerald R. Ford ocean", "aircraft carrier flight deck"],
+        "first_comment": "Every single steam catapult launch blasts roughly 1,400 pounds of pure desalinated fresh steam straight out of the flight deck—salty steam would corrode the pistons in days!",
+        "description_summary": "How do U.S. Navy nuclear-powered aircraft carriers distill over 400,000 gallons of pure fresh water per day from salty ocean water for 5,000 crew members and steam catapults?",
+        "tags": ["aircraft carrier water", "nuclear aircraft carrier", "Nimitz class engineering", "naval desalination", "US Navy", "Scale and Ruin", "shorts"],
+        "physics_sim": {"type": "thermal_stress", "accent": "cyan", "tag": "NUCLEAR VACUUM DESALINATION", "title_before": "5,000 CREW + CATAPULTS DRAIN TANKS", "title_after": "REACTOR HEAT FLASH-DISTILLS SEAWATER", "metric_label": "DAILY FRESH WATER", "start_val": 0, "end_val": 400000, "unit": "GAL/DAY", "footer": "ZERO-SALT STEAM PROTECTS CATAPULT CYLINDERS"},
+    },
+    {
+        "slug": "v12_auto_sr71_triethylborane_green_flash",
+        "sub_niche": "supersonic_aerospace",
+        "wikipedia_articles": ["Pratt & Whitney J58", "Triethylborane"],
+        "must_keywords": ["j58", "blackbird"],
+        "title": "Why SR-71 Engines Fired a Toxic Green Chemical Flash Just to Start Up #shorts",
+        "hook_badge": "GREEN FIRE IGNITION",
+        "script": "Hold a blowtorch straight inside a bucket of SR-71 Blackbird fuel, and the flame literally goes out like you dunked it in water. Most people assume Mach-three spy plane fuel is ultra-explosive. Wrong—standard jet fuel would boil and explode inside wings heated to six hundred degrees at Mach three. Engineers formulated JP-7 fuel so stubborn that normal spark plugs couldn't light it—forcing every engine to inject a shot of triethylborane that bursts into neon-green flame on contact with air—which is the exact reason",
+        "reveal_keyword": "green",
+        "power_words": ["TORCH", "OUT", "WRONG", "BOIL", "GREEN", "AIR", "SIXTEEN"],
+        "video_search_query": "SR-71 Blackbird",
+        "photo_queries": ["Pratt & Whitney J58 afterburner", "SR-71 Blackbird engine", "SR-71 takeoff"],
+        "first_comment": "Each SR-71 carried a sealed tank with exactly 16 shots of TEB per flight—meaning pilots had a hard counter on how many times they could relight afterburners after mid-air refueling!",
+        "description_summary": "Why couldn't spark plugs ignite the SR-71 Blackbird's high-flashpoint JP-7 fuel, and why did Pratt & Whitney J58 engines burst with neon-green triethylborane (TEB) fire on ignition?",
+        "tags": ["SR-71 green flame", "Pratt Whitney J58", "triethylborane TEB", "JP-7 jet fuel", "Blackbird engine", "aerospace engineering", "Scale and Ruin", "shorts"],
+        "physics_sim": {"type": "thermal_stress", "accent": "emerald", "tag": "PYROPHORIC TEB IGNITION", "title_before": "JP-7 FUEL EXTINGUISHES OPEN FLAMES", "title_after": "TEB EXPLODES GREEN AT 1,200°C IN AIR", "metric_label": "IGNITION SHOTS", "start_val": 0, "end_val": 16, "unit": "SHOTS", "footer": "HIGH-FLASHPOINT FUEL DOUBLED AS WING COOLANT"},
+    },
+    {
+        "slug": "v12_auto_falkirk_wheel_archimedes_boat_lift",
+        "sub_niche": "extreme_civil",
+        "wikipedia_articles": ["Falkirk Wheel"],
+        "must_keywords": ["falkirk", "wheel"],
+        "title": "How a Giant Rotating Wheel Lifts 600-Ton Canal Boats Using Ten Kettles of Power #shorts",
+        "hook_badge": "USES TINY ELECTRICITY",
+        "script": "Lifting six hundred tons of water and steel canal boats eleven stories into the air sounds like it needs a massive power plant. Most people assume Scotland's giant rotating Falkirk Wheel burns megawatts of electricity every turn. Wrong—it uses roughly the same power as boiling eight household electric kettles. Because floating boats displace their exact own weight in water, both giant water-filled gondolas always weigh identically to the kilogram—so gravity balances the entire wheel while a tiny motor gently nudges it around—which is the exact reason",
+        "reveal_keyword": "kettles",
+        "power_words": ["SIX", "HUNDRED", "WRONG", "KETTLES", "IDENTICAL", "GRAVITY", "BALANCES"],
+        "video_search_query": "Falkirk Wheel",
+        "photo_queries": ["Falkirk Wheel rotating", "Falkirk Wheel Scotland", "Falkirk Wheel gondola"],
+        "first_comment": "Archimedes' 2,200-year-old buoyancy principle keeps both 300-ton gondolas balanced within centimeters whether a heavy barge or an empty kayak sails inside!",
+        "description_summary": "How does Scotland's 115-foot rotating Falkirk Wheel lift 600 tons of water and canal boats using just 1.5 kilowatt-hours of electricity per half-turn?",
+        "tags": ["Falkirk Wheel", "rotating boat lift", "Archimedes principle", "civil engineering", "megaprojects", "impossible machines", "Scale and Ruin", "shorts"],
+        "physics_sim": {"type": "scale_race", "accent": "emerald", "tag": "ARCHIMEDES PERFECT COUNTERWEIGHT", "title_before": "ENERGY USED PER 600-TON LIFT", "bars": [["CRANE HOISTING 600T", 450, "450 KWH BRUTE FORCE", "crimson"], ["FALKIRK WHEEL TURN", 2, "1.5 KWH (8 KETTLES!)", "emerald"]], "footer": "FLOATING BOATS DISPLACE EXACT WATER WEIGHT"},
+    },
+]
+
+
 def replenish_if_low(preferred_niche: str = "naval_nuclear"):
     bank = json.loads(BANK_FILE.read_text(encoding="utf-8")) if BANK_FILE.exists() else []
     unproduced = [ep for ep in bank if not ep.get("produced_video_id")]
     if len(unproduced) >= 4:
         return
 
-    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if not gh_token:
-        print("[REPLENISHER] <4 items left, but no GITHUB_TOKEN set; skipping cloud generation.")
-        return
-
-    all_titles = _fetch_all_channel_titles(bank)
-    viewer_reqs = []
-    vq_data = []
-    if VIEWER_QUEUE_FILE.exists():
-        try:
-            vq_data = json.loads(VIEWER_QUEUE_FILE.read_text(encoding="utf-8"))
-            viewer_reqs = [r["raw_request"] for r in vq_data if r.get("status") == "PENDING"][:2]
-        except Exception:
-            pass
-
-    viewer_hint = f"\nViewer-requested topics to prioritize if engineering-focused: {viewer_reqs}\n" if viewer_reqs else ""
-    prompt = (
-        f"You are the Lead Viral Shorts Writer for 'Scale & Ruin' (@ScaleAndRuin). Winning sub-niche: {preferred_niche}.\n"
-        f"Already covered on channel (STRICTLY DO NOT REPEAT ANY OF THESE): {all_titles}\n"
-        f"{viewer_hint}"
-        "Generate 3 brand-new 31-34 second (STRICTLY 82-92 words — our proven 4,100+ view viral sweet spot!) engineering Shorts in strict JSON:\n"
-        "{\"episodes\": [{\n"
-        "  \"slug\": \"v12_auto_<short_slug>\",\n"
-        "  \"sub_niche\": \"" + preferred_niche + "\",\n"
-        "  \"wikipedia_articles\": [\"<Exact English Wikipedia article title of the machine>\", \"<Related Wikipedia article>\"],\n"
-        "  \"must_keywords\": [\"<primary machine noun>\", \"<secondary noun>\"],\n"
-        "  \"title\": \"<curiosity gap title <= 68 chars ending with #shorts, NO < or > symbols>\",\n"
-        "  \"hook_badge\": \"<3-4 word uppercase shock phrase>\",\n"
-        "  \"script\": \"<82-92 words: instant 5-word life-or-death shock opener -> 'Most people think X. Wrong.' -> vivid physical mechanism with real numbers -> cliffhanger bridge ending with 'which is the exact reason'>\",\n"
-        "  \"reveal_keyword\": \"<single lowercase climax word from script>\",\n"
-        "  \"power_words\": [\"<7 uppercase impact words>\"],\n"
-        "  \"video_search_query\": \"<2-word Wikimedia Commons search for real action video>\",\n"
-        "  \"photo_queries\": [\"<2-word query 1>\", \"<2-word query 2>\", \"<2-word query 3>\"],\n"
-        "  \"first_comment\": \"<natural 18-26 word mind-blowing bonus fact + question>\",\n"
-        "  \"description_summary\": \"<2-sentence factual AEO summary>\",\n"
-        "  \"tags\": [\"<10 specific engineering SEO tags>\"],\n"
-        "  \"physics_sim\": {\"type\": \"<pressure_cutaway OR cavitation_vortex OR thermal_stress>\", \"accent\": \"cyan\", \"tag\": \"EXTREME PHYSICS\", \"title_before\": \"<28 char danger>\", \"title_after\": \"<28 char solution>\", \"metric_label\": \"PEAK LOAD\", \"start_val\": 100, \"end_val\": 5000, \"unit\": \"PSI\", \"core_label\": \"CORE\", \"footer\": \"<36 char takeaway>\"}\n"
-        "}]}"
-    )
-
-    parsed = None
-    for model_id in ("openai/gpt-4o-mini", "gpt-4o-mini"):
-        try:
-            body = json.dumps({
-                "model": model_id,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.65,
-                "max_tokens": 2000,
-                "response_format": {"type": "json_object"},
-            }).encode("utf-8")
-            req = urllib.request.Request(
-                "https://models.github.ai/inference/chat/completions", data=body,
-                headers={
-                    "Authorization": f"Bearer {gh_token}",
-                    "Accept": "application/vnd.github+json",
-                    "X-GitHub-Api-Version": "2022-11-28",
-                    "Content-Type": "application/json",
-                    "User-Agent": "ScaleAndRuinBot/12.2",
-                },
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=35) as r:
-                resp = json.loads(r.read().decode("utf-8"))
-            raw = (resp["choices"][0]["message"].get("content") or "").strip()
-            s_idx, e_idx = raw.find("{"), raw.rfind("}")
-            if s_idx == -1 or e_idx <= s_idx:
-                raise ValueError(f"Non-JSON content ({raw[:80]!r})")
-            parsed = json.loads(raw[s_idx : e_idx + 1])
-            break
-        except Exception as e:
-            print(f"[REPLENISHER WARN] {model_id}: {e}")
-
-    if not parsed or not parsed.get("episodes"):
-        return
-
     existing_slugs = {ep["slug"] for ep in bank}
+    candidates = [bp for bp in ZERO_KEY_RESERVE_BLUEPRINTS if bp["slug"] not in existing_slugs]
+    # Prioritize winning sub-niche blueprints first
+    candidates.sort(key=lambda bp: 0 if bp["sub_niche"] == preferred_niche else 1)
+    parsed = {"episodes": candidates[:2]}
+    vq_data = []
+    viewer_reqs = []
+
+    if not parsed.get("episodes"):
+        return
     added = 0
     for idx_c, cand in enumerate(parsed["episodes"]):
         slug = re.sub(r"[^a-z0-9_]+", "_", cand["slug"].lower())
