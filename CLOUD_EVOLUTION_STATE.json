@@ -1,11 +1,11 @@
 {
-  "updated_utc": "2026-12-16T06:11:52+00:00",
+  "updated_utc": "2026-12-16T21:27:46+00:00",
   "channel_summary": {
     "subscribers": 28,
-    "total_views": 37284,
+    "total_views": 37603,
     "last_choice": {
-      "voice_persona": "brian_crisp",
-      "hook_mode": "split_contrast_hook",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
       "preferred_niche": "supersonic_aerospace"
     }
   },
@@ -13,7 +13,7 @@
     "voice_persona": {
       "andrew_warm": {
         "trials": 4,
-        "avg_viral_index": 180.6
+        "avg_viral_index": 181.4
       },
       "brian_crisp": {
         "trials": 1,
@@ -21,13 +21,13 @@
       },
       "christopher_deep": {
         "trials": 1,
-        "avg_viral_index": 135.0
+        "avg_viral_index": 146.7
       }
     },
     "hook_mode": {
       "pure_cinema_action": {
-        "trials": 4,
-        "avg_viral_index": 160.4
+        "trials": 5,
+        "avg_viral_index": 158.3
       },
       "minimal_1line_hook": {
         "trials": 1,
@@ -40,20 +40,20 @@
     },
     "sub_niche": {
       "supersonic_aerospace": {
-        "trials": 20,
-        "avg_viral_index": 163.2
+        "trials": 21,
+        "avg_viral_index": 162.4
       },
       "naval_nuclear": {
         "trials": 6,
-        "avg_viral_index": 171.7
+        "avg_viral_index": 172.2
       },
       "chip_megamachines": {
-        "trials": 3,
-        "avg_viral_index": 118.8
+        "trials": 4,
+        "avg_viral_index": 143.3
       },
       "extreme_civil": {
-        "trials": 16,
-        "avg_viral_index": 135.0
+        "trials": 15,
+        "avg_viral_index": 136.8
       }
     }
   },
@@ -129,6 +129,14 @@
       "sub_niche": "supersonic_aerospace",
       "duration_s": 30.81,
       "scheduled_utc": "2026-12-17T19:30:00Z"
+    },
+    "OYJLae7121o": {
+      "slug": "v12_midair_refueling_400mph",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 30.96,
+      "scheduled_utc": "2026-12-18T19:30:00Z"
     }
   }
 }
