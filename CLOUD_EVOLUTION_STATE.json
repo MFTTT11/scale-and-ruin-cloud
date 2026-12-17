@@ -1,12 +1,12 @@
 {
-  "updated_utc": "2026-12-16T21:27:46+00:00",
+  "updated_utc": "2026-12-17T18:08:12+00:00",
   "channel_summary": {
     "subscribers": 28,
-    "total_views": 37603,
+    "total_views": 37842,
     "last_choice": {
       "voice_persona": "andrew_warm",
       "hook_mode": "minimal_1line_hook",
-      "preferred_niche": "supersonic_aerospace"
+      "preferred_niche": "naval_nuclear"
     }
   },
   "dna_arms": {
@@ -53,7 +53,7 @@
       },
       "extreme_civil": {
         "trials": 15,
-        "avg_viral_index": 136.8
+        "avg_viral_index": 128.3
       }
     }
   },
