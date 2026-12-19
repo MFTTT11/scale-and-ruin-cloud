@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-18T17:56:25+00:00",
+  "updated_utc": "2026-12-19T17:24:03+00:00",
   "channel_summary": {
-    "subscribers": 28,
-    "total_views": 38355,
+    "subscribers": 29,
+    "total_views": 39785,
     "last_choice": {
-      "voice_persona": "brian_crisp",
+      "voice_persona": "andrew_warm",
       "hook_mode": "minimal_1line_hook",
       "preferred_niche": "naval_nuclear"
     }
@@ -12,8 +12,8 @@
   "dna_arms": {
     "voice_persona": {
       "andrew_warm": {
-        "trials": 4,
-        "avg_viral_index": 181.4
+        "trials": 5,
+        "avg_viral_index": 182.9
       },
       "brian_crisp": {
         "trials": 1,
@@ -21,17 +21,17 @@
       },
       "christopher_deep": {
         "trials": 2,
-        "avg_viral_index": 134.0
+        "avg_viral_index": 135.1
       }
     },
     "hook_mode": {
       "pure_cinema_action": {
-        "trials": 5,
-        "avg_viral_index": 158.8
+        "trials": 6,
+        "avg_viral_index": 163.9
       },
       "minimal_1line_hook": {
         "trials": 2,
-        "avg_viral_index": 180.8
+        "avg_viral_index": 181.6
       },
       "split_contrast_hook": {
         "trials": 1,
@@ -41,7 +41,7 @@
     "sub_niche": {
       "supersonic_aerospace": {
         "trials": 22,
-        "avg_viral_index": 160.5
+        "avg_viral_index": 160.4
       },
       "naval_nuclear": {
         "trials": 6,
@@ -53,7 +53,7 @@
       },
       "extreme_civil": {
         "trials": 15,
-        "avg_viral_index": 128.3
+        "avg_viral_index": 128.6
       }
     }
   },
@@ -145,6 +145,14 @@
       "sub_niche": "naval_nuclear",
       "duration_s": 31.54,
       "scheduled_utc": "2026-12-19T19:30:00Z"
+    },
+    "5OUp6tM7clQ": {
+      "slug": "v12_torpedo_under_keel_bubble",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "naval_nuclear",
+      "duration_s": 33.76,
+      "scheduled_utc": "2026-12-20T19:30:00Z"
     }
   }
 }
