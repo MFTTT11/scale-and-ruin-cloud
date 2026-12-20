@@ -7,6 +7,7 @@ Runs before every daily cloud production:
    its Voice Persona, Hook Style, Duration Target, and Sub-Niche weights toward 75%+ STAY% and 100K+ breakouts!
 """
 import json
+import math
 import random
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -22,14 +23,13 @@ DEFAULT_STATE = {
     "channel_summary": {},
     "dna_arms": {
         "voice_persona": {
-            "andrew_warm": {"trials": 1, "avg_viral_index": 145.0},
-            "brian_crisp": {"trials": 1, "avg_viral_index": 140.0},
-            "christopher_deep": {"trials": 1, "avg_viral_index": 135.0},
+            "andrew_warm": {"trials": 3, "avg_viral_index": 215.0},
+            "brian_crisp": {"trials": 2, "avg_viral_index": 205.0},
+            "steffan_bold": {"trials": 1, "avg_viral_index": 195.0},
         },
         "hook_mode": {
-            "pure_cinema_action": {"trials": 2, "avg_viral_index": 152.0},
-            "minimal_1line_hook": {"trials": 1, "avg_viral_index": 210.0},
-            "split_contrast_hook": {"trials": 1, "avg_viral_index": 215.0},
+            "split_contrast_hook": {"trials": 2, "avg_viral_index": 225.0},
+            "minimal_1line_hook": {"trials": 2, "avg_viral_index": 215.0},
         },
         "sub_niche": {
             "supersonic_aerospace": {"trials": 5, "avg_viral_index": 162.0},
@@ -64,7 +64,12 @@ def load_state() -> dict:
 
 def evolve_and_select() -> dict:
     state = load_state()
-    state["dna_arms"]["hook_mode"].setdefault("split_contrast_hook", {"trials": 1, "avg_viral_index": 215.0})
+    # V13: Retire flat christopher_deep & no-headline pure_cinema_action so every Short uses native human prosody + 0.00s shock headline!
+    state["dna_arms"]["voice_persona"].pop("christopher_deep", None)
+    state["dna_arms"]["voice_persona"].setdefault("steffan_bold", {"trials": 1, "avg_viral_index": 195.0})
+    state["dna_arms"]["hook_mode"].pop("pure_cinema_action", None)
+    state["dna_arms"]["hook_mode"].setdefault("split_contrast_hook", {"trials": 2, "avg_viral_index": 225.0})
+    state["dna_arms"]["hook_mode"].setdefault("minimal_1line_hook", {"trials": 2, "avg_viral_index": 215.0})
     yt, yta = ya.get_services()
 
     ch = yt.channels().list(part="statistics,contentDetails", mine=True).execute()["items"][0]
@@ -114,9 +119,15 @@ def evolve_and_select() -> dict:
 
         stay_pct = round((eng_v / max(1, an_v)) * 100.0, 1)
         avp_f = round(float(avp), 1)
-        subs_per_1k = (sub_g / max(1, an_v)) * 1000.0
+        actual_views = int(vmeta[vid]["statistics"].get("viewCount", an_v))
+        # V13 Bayesian shrinkage prevents 1 lucky sub on a 190-view flop from beating a 4,133-view breakout!
+        bayesian_subs_per_1k = (sub_g / (max(1, an_v) + 1000.0)) * 1000.0
         like_pct = (lk / max(1, an_v)) * 100.0
-        viral_idx = round((stay_pct * 1.5) + (min(avp_f, 130.0) * 0.8) + (subs_per_1k * 30.0) + (like_pct * 8.0), 1)
+        reach_bonus = math.log10(max(50.0, float(actual_views))) * 26.0
+        viral_idx = round(
+            (stay_pct * 1.8) + (min(avp_f, 135.0) * 0.9) + (bayesian_subs_per_1k * 35.0) + (like_pct * 10.0) + reach_bonus,
+            1,
+        )
 
         niche = reg.get(vid, {}).get("sub_niche") or classify_sub_niche(title)
         niche_buckets.setdefault(niche, []).append(viral_idx)
@@ -154,12 +165,17 @@ def evolve_and_select() -> dict:
                 "avg_viral_index": round(sum(vals) / len(vals), 1),
             }
 
-    # 75% Exploit #1 winner / 25% Explore challenger!
+    # V13 Top-2 Focused Bandit: 65% #1 winner, 25% #2 contender, 10% explore!
     def pick_arm(arm_dict: dict) -> str:
         ranked = sorted(arm_dict.items(), key=lambda kv: kv[1]["avg_viral_index"], reverse=True)
-        if random.random() < 0.75 or len(ranked) == 1:
+        if len(ranked) == 1:
             return ranked[0][0]
-        return random.choice([k for k, _ in ranked[1:]])
+        r = random.random()
+        if r < 0.65:
+            return ranked[0][0]
+        if r < 0.90 or len(ranked) == 2:
+            return ranked[1][0]
+        return random.choice([k for k, _ in ranked[2:]])
 
     chosen = {
         "voice_persona": pick_arm(state["dna_arms"]["voice_persona"]),

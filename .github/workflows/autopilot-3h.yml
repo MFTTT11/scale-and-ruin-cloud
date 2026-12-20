@@ -47,6 +47,8 @@ jobs:
           done
           if ! git diff --cached --quiet; then
             git commit -m "chore(autopilot): sync live metrics & viewer comments"
-            git pull --rebase origin main
-            git push origin main
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin main && break
+              sleep 3
+            done
           fi

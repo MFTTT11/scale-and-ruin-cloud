@@ -1,59 +1,55 @@
 {
-  "updated_utc": "2026-12-19T17:24:03+00:00",
+  "updated_utc": "2026-12-20T08:13:31+00:00",
   "channel_summary": {
     "subscribers": 29,
-    "total_views": 39785,
+    "total_views": 40540,
     "last_choice": {
-      "voice_persona": "andrew_warm",
-      "hook_mode": "minimal_1line_hook",
-      "preferred_niche": "naval_nuclear"
+      "voice_persona": "steffan_bold",
+      "hook_mode": "split_contrast_hook",
+      "preferred_niche": "extreme_civil"
     }
   },
   "dna_arms": {
     "voice_persona": {
       "andrew_warm": {
         "trials": 5,
-        "avg_viral_index": 182.9
+        "avg_viral_index": 281.8
       },
       "brian_crisp": {
-        "trials": 1,
-        "avg_viral_index": 161.8
-      },
-      "christopher_deep": {
         "trials": 2,
-        "avg_viral_index": 135.1
+        "avg_viral_index": 247.9
+      },
+      "steffan_bold": {
+        "trials": 1,
+        "avg_viral_index": 195.0
       }
     },
     "hook_mode": {
-      "pure_cinema_action": {
-        "trials": 6,
-        "avg_viral_index": 163.9
-      },
       "minimal_1line_hook": {
         "trials": 2,
-        "avg_viral_index": 181.6
+        "avg_viral_index": 267.9
       },
       "split_contrast_hook": {
         "trials": 1,
-        "avg_viral_index": 215.0
+        "avg_viral_index": 219.0
       }
     },
     "sub_niche": {
       "supersonic_aerospace": {
-        "trials": 22,
-        "avg_viral_index": 160.4
+        "trials": 23,
+        "avg_viral_index": 247.1
       },
       "naval_nuclear": {
         "trials": 6,
-        "avg_viral_index": 172.2
+        "avg_viral_index": 262.3
       },
       "chip_megamachines": {
         "trials": 4,
-        "avg_viral_index": 143.3
+        "avg_viral_index": 222.0
       },
       "extreme_civil": {
         "trials": 15,
-        "avg_viral_index": 128.6
+        "avg_viral_index": 198.6
       }
     }
   },

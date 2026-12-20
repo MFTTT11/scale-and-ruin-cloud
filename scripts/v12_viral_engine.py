@@ -39,10 +39,25 @@ for _d in (WORK_DIR, OUT_DIR, MEDIA_CACHE):
 HEADERS = {"User-Agent": "ScaleAndRuinEngine/12.0 (https://www.youtube.com/@ScaleAndRuin)"}
 
 VOICE_PERSONAS = {
-    "andrew_warm": ("en-US-AndrewMultilingualNeural", "+9%"),
-    "brian_crisp": ("en-US-BrianMultilingualNeural", "+9%"),
-    "christopher_deep": ("en-US-ChristopherNeural", "+8%"),
+    "andrew_warm": ("en-US-AndrewNeural", "+10%"),
+    "brian_crisp": ("en-US-BrianNeural", "+9%"),
+    "christopher_deep": ("en-US-SteffanNeural", "+10%"),
+    "steffan_bold": ("en-US-SteffanNeural", "+10%"),
 }
+
+
+def clean_script_for_tts(script: str) -> str:
+    """
+    Eliminates Unicode em-dash / double-hyphen TTS choke points that caused robotic pauses,
+    ensuring natural native-English documentary prosody and a seamless loop tail.
+    """
+    s = script.strip()
+    s = s.replace("Wrong—", "Wrong. ").replace("wrong—", "wrong. ")
+    s = s.replace("—which is the exact reason", ", which is the exact reason")
+    s = s.replace(" — ", ", ").replace("—", ", ").replace("--", ", ")
+    while "  " in s:
+        s = s.replace("  ", " ")
+    return s
 
 
 def ffprobe_dur(path: Path) -> float:
@@ -115,28 +130,125 @@ def trim_voiceover_for_loop(vo_mp3: Path, raw_words: List[Tuple[float, float, st
     return final_dur, round(lead_offset, 3)
 
 
-def synth_cinema_sfx_bed(dur: float, out_wav: Path, hits: List[float], risers: List[float]):
-    """Generates clean 48kHz stereo cinema tension pulse + 0.00s whoosh snap + sub-bass reveal booms."""
+def compact_voiceover_pauses(
+    in_wav: Path,
+    words: List[Tuple[float, float, str]],
+    out_wav: Path,
+    max_gap_s: float = 0.135,
+    target_gap_s: float = 0.080,
+) -> Tuple[float, List[Tuple[float, float, str]]]:
+    """
+    V13 Pro YouTuber 'Tight Breath-Cut' Waveform Compactor:
+    - Excises dead-air pauses > 135ms down to a crisp 80ms natural breath with 8ms linear crossfade.
+    - Shifts every caption WordBoundary timestamp by the exact sample count removed (1ms accuracy!).
+    """
+    with wave.open(str(in_wav), "rb") as wf:
+        sr = wf.getframerate()
+        nch = wf.getnchannels()
+        sw = wf.getsampwidth()
+        total_frames = wf.getnframes()
+        raw = wf.readframes(total_frames)
+
+    frame_bytes = nch * sw
+    if len(words) < 2 or sw != 2:
+        out_wav.write_bytes(in_wav.read_bytes())
+        return round(total_frames / sr, 3), words
+
+    cuts_frames: List[Tuple[int, int]] = []
+    for i in range(len(words) - 1):
+        g_start = words[i][1]
+        g_end = words[i + 1][0]
+        gap = g_end - g_start
+        if gap > max_gap_s:
+            trim_s = gap - target_gap_s
+            # Remove from center of the silence gap to preserve consonant release & next word attack
+            mid_s = (g_start + g_end) * 0.5
+            c0 = max(0, int(round((mid_s - trim_s * 0.5) * sr)))
+            c1 = min(total_frames, int(round((mid_s + trim_s * 0.5) * sr)))
+            if c1 - c0 > int(0.025 * sr):
+                if not cuts_frames or c0 > cuts_frames[-1][1] + int(0.02 * sr):
+                    cuts_frames.append((c0, c1))
+
+    if not cuts_frames:
+        out_wav.write_bytes(in_wav.read_bytes())
+        return round(total_frames / sr, 3), words
+
+    out_chunks = bytearray()
+    xfade = min(int(0.006 * sr), 280)
+    prev_f = 0
+    removed_timeline: List[Tuple[float, float]] = []  # (cut_end_orig_s, removed_dur_s)
+
+    for c0, c1 in cuts_frames:
+        out_chunks.extend(raw[prev_f * frame_bytes : c0 * frame_bytes])
+        # Tiny 6ms crossfade at splice seam to prevent any zero-crossing click
+        if xfade > 0 and len(out_chunks) >= xfade * frame_bytes and (c1 + xfade) <= total_frames:
+            tail_start = len(out_chunks) - xfade * frame_bytes
+            for k in range(xfade):
+                alpha = k / float(xfade)
+                for ch_i in range(nch):
+                    off_a = tail_start + (k * nch + ch_i) * 2
+                    off_b = (c1 + k) * frame_bytes + ch_i * 2
+                    sa = struct.unpack_from("<h", out_chunks, off_a)[0]
+                    sb = struct.unpack_from("<h", raw, off_b)[0]
+                    mixed = int(round(sa * (1.0 - alpha) + sb * alpha))
+                    struct.pack_into("<h", out_chunks, off_a, max(-32767, min(32767, mixed)))
+            prev_f = c1 + xfade
+            removed_frames = (c1 + xfade) - c0
+        else:
+            prev_f = c1
+            removed_frames = c1 - c0
+        removed_timeline.append((c1 / float(sr), removed_frames / float(sr)))
+
+    out_chunks.extend(raw[prev_f * frame_bytes :])
+    new_total_frames = len(out_chunks) // frame_bytes
+
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(nch)
+        wf.setsampwidth(sw)
+        wf.setframerate(sr)
+        wf.writeframes(out_chunks)
+
+    def shift_t(t_orig: float) -> float:
+        shift = sum(rem for cut_end_s, rem in removed_timeline if t_orig >= cut_end_s - 0.01)
+        return round(max(0.0, t_orig - shift), 3)
+
+    new_dur = round(new_total_frames / float(sr), 2)
+    new_words = []
+    for s0, e0, wtxt in words:
+        ns = min(new_dur, shift_t(s0))
+        ne = min(new_dur, max(ns + 0.05, shift_t(e0)))
+        new_words.append((ns, ne, wtxt))
+    return new_dur, new_words
+
+
+def synth_cinema_sfx_bed(dur: float, out_wav: Path, hits: List[float], risers: List[float], cut_ticks: Optional[List[float]] = None):
+    """Generates clean 48kHz stereo cinema tension pulse + 0.00s impact snap + subtle cut-transition ticks + reveal booms."""
     sr = 48000
     n = int(round(dur * sr))
     buf = bytearray(n * 4)
+    ticks = cut_ticks or []
     for i in range(n):
         t = i / sr
-        # Warm subtle low-register documentary pulse (never harsh buzz!)
-        pulse = 0.55 + 0.45 * math.sin(2 * math.pi * 1.75 * t)
-        val = 0.085 * pulse * math.sin(2 * math.pi * 55.0 * t) + 0.035 * math.sin(2 * math.pi * 110.0 * t)
+        pulse = 0.55 + 0.45 * math.sin(2 * math.pi * 1.95 * t)
+        val = 0.082 * pulse * math.sin(2 * math.pi * 56.0 * t) + 0.032 * math.sin(2 * math.pi * 112.0 * t)
 
-        # 0.00s crisp attention whoosh + thump!
-        if t < 0.38:
-            env = (1.0 - t / 0.38) ** 1.8
-            sweep_f = 190.0 - 135.0 * (t / 0.38)
-            val += 0.42 * env * math.sin(2 * math.pi * sweep_f * t)
+        # 0.00s crisp scroll-stopping whoosh + sub-thump!
+        if t < 0.34:
+            env = (1.0 - t / 0.34) ** 1.75
+            sweep_f = 215.0 - 155.0 * (t / 0.34)
+            val += 0.46 * env * math.sin(2 * math.pi * sweep_f * t)
 
         for ht in hits:
             dt = t - ht
-            if 0.0 <= dt < 0.65:
-                env = math.exp(-dt * 6.5)
-                val += 0.52 * env * math.sin(2 * math.pi * (78.0 - 34.0 * dt) * dt)
+            if 0.0 <= dt < 0.60:
+                env = math.exp(-dt * 6.8)
+                val += 0.52 * env * math.sin(2 * math.pi * (80.0 - 35.0 * dt) * dt)
+
+        for ct_t in ticks:
+            dt = t - ct_t
+            if 0.0 <= dt < 0.11:
+                env = (1.0 - dt / 0.11) ** 2.2
+                val += 0.14 * env * math.sin(2 * math.pi * (280.0 - 140.0 * (dt / 0.11)) * dt)
 
         for rt in risers:
             dt = rt - t
@@ -154,15 +266,15 @@ def synth_cinema_sfx_bed(dur: float, out_wav: Path, hits: List[float], risers: L
         wf.writeframes(buf)
 
 
-def master_v12_audio(vo_wav: Path, dur: float, reveal_t: float, sdir: Path) -> Path:
+def master_v12_audio(vo_wav: Path, dur: float, reveal_t: float, sdir: Path, cut_ticks: Optional[List[float]] = None) -> Path:
     bed_wav = sdir / "bed_48k.wav"
     hits = [0.0, reveal_t]
     risers = [max(1.2, reveal_t - 0.05)]
-    if dur > 32.0:
-        t_mid = round(dur * 0.32, 2)
+    t_mid = round(dur * 0.33, 2)
+    if abs(t_mid - reveal_t) > 1.8:
         hits.append(t_mid)
         risers.append(t_mid)
-    synth_cinema_sfx_bed(dur + 0.1, bed_wav, hits=hits, risers=risers)
+    synth_cinema_sfx_bed(dur + 0.1, bed_wav, hits=hits, risers=risers, cut_ticks=cut_ticks)
 
     drop_s = max(0.6, reveal_t - 0.38)
     drop_e = max(drop_s + 0.30, reveal_t - 0.02)
@@ -363,18 +475,21 @@ def render_v12_photo_cut(src_img: Path, dur: float, mode: int, out_mp4: Path):
     prep_jpg = out_mp4.with_name(f"{out_mp4.stem}_prep.jpg")
     im_out.save(prep_jpg, quality=93)
 
-    m = mode % 3
+    m = mode % 4
     if m == 0:
-        crop_expr = f"crop=1080:1920:'min(180,180*n/{frames})':'160'"
+        crop_expr = f"crop=1080:1920:'min(180,180*n/{frames})':'160 - min(40,40*n/{frames})'"
     elif m == 1:
-        crop_expr = f"crop=1080:1920:'max(0,180-180*n/{frames})':'160'"
+        crop_expr = f"crop=1080:1920:'max(0,180-180*n/{frames})':'120 + min(45,45*n/{frames})'"
+    elif m == 2:
+        crop_expr = f"crop=1080:1920:'90':'max(0,300-290*n/{frames})'"
     else:
-        crop_expr = f"crop=1080:1920:'90':'max(0,300-280*n/{frames})'"
+        crop_expr = f"crop=1080:1920:'90 + 60*sin(2*PI*n/{max(30, frames*2)})':'min(290,280*n/{frames})'"
 
+    # Subtle 2-frame brightness pop on cut entry for crisp modern documentary rhythm
     subprocess.run([
         "ffmpeg", "-y", "-v", "error",
         "-loop", "1", "-i", str(prep_jpg),
-        "-vf", f"{crop_expr},eq=contrast=1.09:saturation=1.14,setsar=1,fps=30,setpts=PTS-STARTPTS,format=yuv420p",
+        "-vf", f"{crop_expr},eq=contrast=1.10:saturation=1.16:brightness='if(lte(n,2),0.045*(3-n)/3,0)',setsar=1,fps=30,setpts=PTS-STARTPTS,format=yuv420p",
         "-frames:v", str(frames),
         "-r", "30", "-fps_mode", "cfr", "-video_track_timescale", "15360",
         "-c:v", "libx264", "-threads", "2", "-preset", "fast", "-crf", "18", "-an",
@@ -484,7 +599,54 @@ def find_word_time(words: List[Tuple[float, float, str]], kw: str, dur: float) -
     return round(dur * 0.58, 2)
 
 
-async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_mode: str = "pure_cinema_action", force: bool = False) -> Tuple[Path, float]:
+def auto_expand_v13_fast_shots(shots: list, target_dur: float) -> list:
+    """
+    V13 Hyper-Paced Visual Beat Engine (~1.8s-2.0s per cut, 14-16 cuts total):
+    Eliminates 3.5-second static photo lingers that caused mid-video drop-offs!
+    """
+    target_cuts = max(13, min(16, int(round(target_dur / 1.95))))
+    if len(shots) >= target_cuts:
+        return shots
+
+    vid_shots = [s for s in shots if s["kind"] == "video"]
+    ph_shots = [s for s in shots if s["kind"] == "photo"]
+    sim_shots = [s for s in shots if s["kind"] == "sim"]
+    if not vid_shots or not ph_shots:
+        return shots
+
+    expanded = []
+    # Opening 5.5s: 3 high-velocity visual beats (Video Hook -> Fast Photo Zoom -> Video Angle #2)
+    v0 = dict(vid_shots[0])
+    v1 = dict(vid_shots[min(1, len(vid_shots) - 1)])
+    if v1.get("start") == v0.get("start"):
+        v1["start"] = float(v0.get("start", 1.5)) + 2.6
+    expanded.append(v0)
+    expanded.append({"kind": "photo", "asset": ph_shots[0]["asset"], "mode": 0})
+    expanded.append(v1)
+
+    # Body beats: interleave simulations, fresh photo angles, and offset motion video cuts
+    body_pattern = [
+        sim_shots[0] if sim_shots else {"kind": "sim", "start": 0.0},
+        {"kind": "photo", "asset": ph_shots[min(1, len(ph_shots) - 1)]["asset"], "mode": 1},
+        {"kind": "video", "asset": vid_shots[0]["asset"], "start": float(vid_shots[0].get("start", 1.5)) + 4.2},
+        {"kind": "photo", "asset": ph_shots[min(2, len(ph_shots) - 1)]["asset"], "mode": 2},
+        sim_shots[min(1, len(sim_shots) - 1)] if sim_shots else {"kind": "sim", "start": 2.8},
+        {"kind": "video", "asset": vid_shots[-1]["asset"], "start": float(vid_shots[-1].get("start", 2.5)) + 1.8},
+        {"kind": "photo", "asset": ph_shots[0]["asset"], "mode": 3},
+        {"kind": "video", "asset": vid_shots[min(2, len(vid_shots) - 1)]["asset"], "start": float(vid_shots[min(2, len(vid_shots) - 1)].get("start", 5.0)) + 2.0},
+        {"kind": "photo", "asset": ph_shots[min(1, len(ph_shots) - 1)]["asset"], "mode": 2},
+        {"kind": "sim", "start": 1.4},
+        {"kind": "photo", "asset": ph_shots[min(2, len(ph_shots) - 1)]["asset"], "mode": 0},
+        {"kind": "video", "asset": vid_shots[-1]["asset"], "start": float(vid_shots[-1].get("start", 2.5))},
+    ]
+    for b in body_pattern:
+        if len(expanded) >= target_cuts:
+            break
+        expanded.append(dict(b))
+    return expanded
+
+
+async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_mode: str = "split_contrast_hook", force: bool = False) -> Tuple[Path, float]:
     slug = episode["slug"]
     final_mp4 = OUT_DIR / f"{slug}_1080x1920.mp4"
     if final_mp4.exists() and not force:
@@ -495,21 +657,33 @@ async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_
     sdir = WORK_DIR / slug
     sdir.mkdir(parents=True, exist_ok=True)
 
+    # V13: Always enable visual 0.00s shock hook headline (upgrade legacy pure_cinema_action -> split_contrast_hook!)
+    if hook_mode == "pure_cinema_action":
+        hook_mode = "split_contrast_hook"
+
     voice_name, tts_rate = VOICE_PERSONAS.get(persona_key, VOICE_PERSONAS["andrew_warm"])
     vo_mp3 = sdir / "vo.mp3"
-    raw_words = await synth_human_tts(episode["script"], vo_mp3, voice_name, tts_rate)
+    clean_script = clean_script_for_tts(episode["script"])
+    raw_words = await synth_human_tts(clean_script, vo_mp3, voice_name, tts_rate)
 
-    vo_wav = sdir / "vo_48k.wav"
-    dur, lead_off = trim_voiceover_for_loop(vo_mp3, raw_words, vo_wav)
-    if dur > 56.0:
-        raise RuntimeError(f"V12 DURATION GATE: {slug} is {dur:.1f}s (>56s max)")
-
-    words = [
-        (max(0.0, s - lead_off), min(dur, max(s - lead_off + 0.05, e - lead_off)), w)
+    vo_trimmed = sdir / "vo_trimmed_48k.wav"
+    dur_raw, lead_off = trim_voiceover_for_loop(vo_mp3, raw_words, vo_trimmed)
+    shifted_words = [
+        (max(0.0, s - lead_off), min(dur_raw, max(s - lead_off + 0.05, e - lead_off)), w)
         for s, e, w in raw_words
     ]
+    vo_wav = sdir / "vo_48k.wav"
+    dur, words = compact_voiceover_pauses(vo_trimmed, shifted_words, vo_wav)
+    vo_trimmed.unlink(missing_ok=True)
+    if dur > 56.0:
+        raise RuntimeError(f"V13 DURATION GATE: {slug} is {dur:.1f}s (>56s max)")
+
+    shots = auto_expand_v13_fast_shots(episode["shots"], dur)
+    sub_dur = dur / len(shots)
+    cut_ticks = [round(sub_dur * k, 2) for k in range(1, min(6, len(shots)))]
+
     reveal_t = find_word_time(words, episode.get("reveal_keyword", "secret"), dur)
-    master_wav = master_v12_audio(vo_wav, dur, reveal_t, sdir)
+    master_wav = master_v12_audio(vo_wav, dur, reveal_t, sdir, cut_ticks=cut_ticks)
 
     ass_path = sdir / "captions.ass"
     write_v12_pop_captions(words, ass_path, set(w.upper() for w in episode.get("power_words", [])))
@@ -523,9 +697,7 @@ async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_
     for m in episode["media_assets"]:
         media_map[m["id"]] = fetch_media_asset(m["url"], m["filename"])
 
-    # EnsureCut #0 is ALWAYS real motion video if available!
-    shots = episode["shots"]
-    sub_dur = dur / len(shots)
+    # V13: 14-16 rapid ~1.9s visual beats (Cut #0 is ALWAYS real motion video!)
     cuts = []
     for idx, sh in enumerate(shots):
         c_out = sdir / f"cut_{idx:02d}.mp4"
@@ -580,7 +752,7 @@ async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_
         f"[v1][2:v]overlay=0:0:enable='between(t,{cta_s:.2f},{cta_e:.2f})':shortest=1[v2];"
     )
     if hook_png:
-        chain += f"[v2][3:v]overlay=0:0:enable='lte(t,1.85)':shortest=1[v3];[v3]"
+        chain += f"[v2][3:v]overlay=0:0:enable='lte(t,2.25)':shortest=1[v3];[v3]"
     else:
         chain += "[v2]"
     chain += f"ass='{ass_esc}':fontsdir='{fdir_esc}',fps=30,format=yuv420p[vout]"

@@ -33,20 +33,21 @@ BAD_MEDIA_WORDS = (
 VERIFIED_NICHE_VIDEOS = {
     "naval_nuclear": [
         ("https://upload.wikimedia.org/wikipedia/commons/e/ef/Trident_II_UGM-133A_D5LE_Missile_from_USS_Wyoming%2C_2021.webm", [1.5, 5.5, 9.0, 2.5]),
+        ("https://upload.wikimedia.org/wikipedia/commons/b/b0/USS_Olympia_fires_Harpoon_missile_at_the_ex-USS_Racine_during_the_first_RIMPAC_SINKEX.webm", [9.8, 3.2, 11.0, 40.5]),
         ("https://upload.wikimedia.org/wikipedia/commons/5/51/Breaking_the_Ice.ogv", [1.5, 5.5, 9.0, 2.5]),
     ],
     "supersonic_aerospace": [
         ("https://upload.wikimedia.org/wikipedia/commons/9/94/F-22_Raptor_Aerial_Demonstration_Team_performs_at_the_Avalon_Australia_International_Air_Show_2025-_Reel_1_%28993018%29.webm", [23.0, 31.5, 26.5, 33.8]),
-        ("https://upload.wikimedia.org/wikipedia/commons/7/7c/Altitude_Adjustment-_KC-135_Stratotanker_conducts_aerial_refueling_with_F-15s_and_A-10s_over_USCENTCOM_AOR_%28950273%29.webm", [33.5, 43.0, 37.0, 45.0]),
-        ("https://upload.wikimedia.org/wikipedia/commons/3/30/B-2_Spirit_Super_Bowl_55_teaser.webm", [12.0, 16.8, 21.0, 14.5]),
+        ("https://upload.wikimedia.org/wikipedia/commons/1/1e/Altitude_Adjustment-_KC-135_Stratotanker_conducts_aerial_refueling_with_F-15s_and_A-10s_over_USCENTCOM_AOR_%28950273%29.webm", [33.5, 43.0, 37.0, 45.0]),
+        ("https://upload.wikimedia.org/wikipedia/commons/7/78/B-2_Spirit_Super_Bowl_55_teaser.webm", [12.0, 16.8, 21.0, 14.5]),
         ("https://upload.wikimedia.org/wikipedia/commons/d/da/STS-135_Space_Shuttle_Launch.ogv", [1.5, 5.5, 9.0, 2.5]),
     ],
     "chip_megamachines": [
+        ("https://upload.wikimedia.org/wikipedia/commons/c/c3/NASA%27s_SDO_Captures_a_February_Solar_Flare_Triple_Play_%28SVS14536%29.webm", [1.5, 5.5, 9.0, 2.5]),
         ("https://upload.wikimedia.org/wikipedia/commons/d/da/STS-135_Space_Shuttle_Launch.ogv", [1.5, 5.5, 9.0, 2.5]),
-        ("https://upload.wikimedia.org/wikipedia/commons/9/94/F-22_Raptor_Aerial_Demonstration_Team_performs_at_the_Avalon_Australia_International_Air_Show_2025-_Reel_1_%28993018%29.webm", [23.0, 31.5, 26.5, 33.8]),
     ],
     "extreme_civil": [
-        ("https://upload.wikimedia.org/wikipedia/commons/f/fc/Maeslantkering_close_up_video.ogv", [1.2, 6.0, 10.5, 13.0]),
+        ("https://upload.wikimedia.org/wikipedia/commons/5/5d/Maeslantkering_close_up_video.ogv", [1.2, 6.0, 10.5, 13.0]),
         ("https://upload.wikimedia.org/wikipedia/commons/5/51/Breaking_the_Ice.ogv", [1.5, 5.5, 9.0, 2.5]),
     ],
 }

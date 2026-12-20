@@ -33,6 +33,8 @@ NEGATIVE_OR_TROLL_PATTERNS = (
     "trash", "garbage", "clickbait", "worst channel", "boring", "stolen",
     "lil bro", "bro really", "cringe", "stupid", "dumb", "shut up", "off screen",
     "fake video", "terrible", "casper", "hate this", "bad video", "bot channel",
+    "why do you talk", "talk like this", "why… do you", "ai voice", "robotic voice",
+    "hate the voice", "annoying voice",
 )
 
 POSITIVE_PATTERNS = (
@@ -97,7 +99,7 @@ def generate_natural_reply_and_idea(video_title: str, viewer_handle: str, commen
         return _pick_varied((
             "Spot-on parallel—once physics sets the limit, engineers end up converging on the exact same trick!",
             "Great catch—that exact same engineering trade-off shows up across decades of aerospace design!",
-        ), comment_text)
+        ), comment_text), ""
 
     # 3. Genuine technical question
     if "?" in comment_text and len(words) >= 4:
@@ -105,16 +107,16 @@ def generate_natural_reply_and_idea(video_title: str, viewer_handle: str, commen
             return _pick_varied((
                 "Great question—under crushing ocean pressure, even tiny hull or cavitation margins change everything.",
                 "Sharp catch—naval engineers build huge safety factors around deep-sea pressure and acoustic stealth.",
-            ), comment_text)
+            ), comment_text), ""
         if any(k in vt or k in cl for k in ("rocket", "nasa", "shuttle", "space", "orbit", "nozzle")):
             return _pick_varied((
                 "Great question—in orbital rocketry every single pound and degree of thermal margin counts.",
                 "Good catch—rocket engineers test those exact failure modes well past flight limits on the stand.",
-            ), comment_text)
+            ), comment_text), ""
         return _pick_varied((
             "Great question—engineers test those safety margins way beyond the worst real-world loads.",
             "Sharp catch—the redundancy built around that exact failure point is wild.",
-        ), comment_text)
+        ), comment_text), ""
 
     # 4. Substantive engineering observation (>= 5 words referencing real physics / machine nouns)
     eng_nouns = (
@@ -128,16 +130,16 @@ def generate_natural_reply_and_idea(video_title: str, viewer_handle: str, commen
             return _pick_varied((
                 "Exactly—deep-ocean physics punishes any weak link in steel or hydrodynamics instantly.",
                 "True—marine engineers have to outsmart seawater, pressure, and corrosion all at once.",
-            ), comment_text)
+            ), comment_text), ""
         if any(k in cl for k in ("rocket", "shuttle", "nasa", "fuel", "heat", "weight")):
             return _pick_varied((
                 "Exactly—in aerospace, shaving dead weight or taming extreme heat changes the whole mission math.",
                 "Spot on—rocket engineering is basically a constant war between weight, heat, and pressure.",
-            ), comment_text)
+            ), comment_text), ""
         return _pick_varied((
             "Spot on—once speeds and loads hit those extremes, ordinary materials don't stand a chance.",
             "Exactly—the physical margins aerospace engineers work within at those speeds are unreal.",
-        ), comment_text)
+        ), comment_text), ""
 
     # 5. Clear positive viewer feedback
     if any(k in cl for k in POSITIVE_PATTERNS):
@@ -145,7 +147,7 @@ def generate_natural_reply_and_idea(video_title: str, viewer_handle: str, commen
             "Glad you enjoyed it—the real physics behind these machines gets wilder the deeper you look!",
             "Thanks for watching—plenty more extreme machines queued up next!",
             "Appreciate that—wild what extreme physics forces engineers to invent!",
-        ), comment_text)
+        ), comment_text), ""
 
     # Ambiguous / meme / troll -> stay silent rather than posting a robotic line
     return "", ""
