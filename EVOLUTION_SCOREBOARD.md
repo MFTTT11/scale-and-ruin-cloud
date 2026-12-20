@@ -1,12 +1,12 @@
 # Scale & Ruin — V12 Cloud Self-Evolution Scoreboard
-> **Updated (UTC):** `2026-12-20T08:16:16+00:00` | **Subs:** `29` | **Views:** `40,540` | **Next DNA:** `andrew_warm` + `minimal_1line_hook` + `supersonic_aerospace`
+> **Updated (UTC):** `2026-12-20T17:33:31+00:00` | **Subs:** `29` | **Views:** `41,175` | **Next DNA:** `andrew_warm` + `minimal_1line_hook` + `supersonic_aerospace`
 
 ## 1. Sub-Niche Bandit Rankings
 | Sub-Niche | Videos | Avg Viral Index |
 |---|---:|---:|
 | `naval_nuclear` | 6 | **262.3** |
-| `supersonic_aerospace` | 23 | **247.1** |
-| `chip_megamachines` | 4 | **222.0** |
+| `supersonic_aerospace` | 23 | **245.0** |
+| `chip_megamachines` | 5 | **234.1** |
 | `extreme_civil` | 15 | **198.6** |
 
 ## 2. Top Shorts by Viral Index (`STAY%` × `AVP%` × `Subs`)
@@ -15,15 +15,15 @@
 | `qyxchzQZ1aw` | 616 | **42.4%** | 189.8% | +2 | **325.0** | How a $3 Billion Nuclear Submarine Runs 33 Years Wit |
 | `KNQSXF9r9rE` | 1,202 | **58.7%** | 80.4% | +3 | **324.9** | That White Cloud Around Fighter Jets Isn't the Sound |
 | `1f3UHA4Spo0` | 1,412 | **50.9%** | 101.3% | +2 | **310.0** | Why Rockets Curve SIDEWAYS Seconds After Launch #sho |
-| `81RRGVWtyqg` | 4,133 | **55.4%** | 93.8% | +2 | **303.7** | How Fighter Pilots Survive Ejecting at 600 MPH Witho |
+| `81RRGVWtyqg` | 4,137 | **55.4%** | 93.8% | +2 | **303.7** | How Fighter Pilots Survive Ejecting at 600 MPH Witho |
 | `cCxALZkUiyI` | 1,241 | **60.7%** | 77.3% | +2 | **302.6** | The $380 Million Machine That Runs Every AI on Earth |
 | `QpSAJCDKLM8` | 1,082 | **57.5%** | 81.0% | +1 | **295.2** | Why the World's Fastest Jet Leaks Fuel on Purpose (S |
 | `PAPe5PhV1zI` | 901 | **51.6%** | 64.0% | +2 | **291.0** | The Flattest Object Ever Built by Humans (Carl Zeiss |
+| `XHVOHc1go_I` | 1,232 | **27.0%** | 84.9% | +4 | **282.7** | NVIDIA Makes ZERO Chips — Here's Who Actually Builds |
 | `gIn0nNXzyUk` | 2,264 | **56.5%** | 83.5% | +0 | **276.9** | Why Submarine Propellers Boil Freezing Ocean Water W |
-| `maK--rbDP4g` | 2,412 | **48.8%** | 101.1% | +0 | **276.7** | Why Concorde Stretched 10 Inches Longer at Mach 2 #s |
+| `maK--rbDP4g` | 2,412 | **48.7%** | 101.1% | +0 | **276.5** | Why Concorde Stretched 10 Inches Longer at Mach 2 #s |
 | `yiZktg8TgrQ` | 1,670 | **46.2%** | 85.1% | +1 | **274.6** | How a 100,000-Ton Aircraft Carrier Launches Jets in  |
 | `E5dAWFxiH48` | 736 | **53.1%** | 72.5% | +1 | **271.9** | How Engineers Build Tunnels Under the Ocean Without  |
 | `cvQv_SX6Dmk` | 99 | **52.6%** | 121.1% | +0 | **265.9** | Why the U.S. Military Strapped 30 Rockets Onto a Gia |
-| `0x70qSXajMU` | 1,344 | **46.1%** | 78.1% | +1 | **265.2** | Why Fighter Pilots Go FULL THROTTLE When Landing on  |
 | `sYGuH_byzQA` | 1,910 | **44.6%** | 71.4% | +2 | **264.4** | How Fighter Pilots Survive 9 Gs Without Passing Out  |
-| `3TC1UW46ZNw` | 1,478 | **54.7%** | 73.3% | +0 | **257.7** | How Nuclear Icebreakers Crush 10-Foot Solid Ice With |
+| `yNylNCEVhK4` | 256 | **47.5%** | 56.0% | +1 | **257.8** | Why the World's Largest Machine Is Colder Than Deep  |

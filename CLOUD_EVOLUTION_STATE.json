@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-12-20T08:16:16+00:00",
+  "updated_utc": "2026-12-20T17:33:31+00:00",
   "channel_summary": {
     "subscribers": 29,
-    "total_views": 40540,
+    "total_views": 41175,
     "last_choice": {
       "voice_persona": "andrew_warm",
       "hook_mode": "minimal_1line_hook",
@@ -27,7 +27,7 @@
     "hook_mode": {
       "minimal_1line_hook": {
         "trials": 2,
-        "avg_viral_index": 267.9
+        "avg_viral_index": 267.8
       },
       "split_contrast_hook": {
         "trials": 1,
@@ -37,15 +37,15 @@
     "sub_niche": {
       "supersonic_aerospace": {
         "trials": 23,
-        "avg_viral_index": 247.1
+        "avg_viral_index": 245.0
       },
       "naval_nuclear": {
         "trials": 6,
         "avg_viral_index": 262.3
       },
       "chip_megamachines": {
-        "trials": 4,
-        "avg_viral_index": 222.0
+        "trials": 5,
+        "avg_viral_index": 234.1
       },
       "extreme_civil": {
         "trials": 15,
