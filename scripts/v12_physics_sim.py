@@ -1,17 +1,16 @@
 """
-Scale & Ruin V12 — Cross-Platform 30fps Cinema Physics Simulations (`v12_physics_sim.py`)
-100% OS-independent (Windows + Ubuntu GitHub Actions) using bundled static TTF fonts.
-Provides 4 clean, uncluttered dark-cinema engineering simulation types:
-  - pressure_cutaway
-  - cavitation_vortex
-  - thermal_stress
-  - scale_race
+Scale & Ruin V14 — Real-Photo Cinema X-Ray & Telemetry HUD Engine (`v12_physics_sim.py`)
+Replaces primitive dark-box / moving-dot diagrams (which caused mid-video swipe-aways) with
+broadcast-grade 30fps X-Ray Blueprint Scans overlaid directly onto REAL HD machine photography:
+  - Animated cyan/crimson laser X-ray scanline sweeping across the real machine photo
+  - Pulsing target reticle + glowing 270-degree circular telemetry arc gauge
+  - Live animated digital stress/pressure/decibel readout + phase-shift danger -> solution banner
 """
 import math
 import subprocess
 from pathlib import Path
-from typing import Tuple
-from PIL import Image, ImageDraw, ImageFont
+from typing import Optional, Tuple
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 CLOUD_ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = CLOUD_ROOT / "assets" / "fonts"
@@ -19,14 +18,13 @@ FONT_BOLD = FONT_DIR / "Montserrat-Black.ttf"
 FONT_SEMI = FONT_DIR / "Montserrat-ExtraBold.ttf"
 FONT_MONO = FONT_DIR / "JetBrainsMono-Bold.ttf"
 
-BG = (6, 9, 16)
-CARD = (12, 18, 30)
+BG = (6, 10, 18)
 WHITE = (248, 250, 255)
-SILVER = (176, 190, 210)
-CYAN = (52, 214, 255)
-AMBER = (255, 190, 44)
-CRIMSON = (255, 56, 76)
-EMERALD = (36, 234, 142)
+SILVER = (182, 198, 220)
+CYAN = (52, 218, 255)
+AMBER = (255, 196, 46)
+CRIMSON = (255, 58, 78)
+EMERALD = (38, 238, 146)
 
 COLOR_MAP = {
     "cyan": CYAN,
@@ -57,153 +55,180 @@ def _spawn_writer(out_mp4: Path):
     ], stdin=subprocess.PIPE)
 
 
-def _grid_and_card(d: ImageDraw.ImageDraw, tag: str, title: str, stat: str, col: Tuple[int, int, int]):
-    for gx in range(90, 1080, 90):
-        d.line([(gx, 160), (gx, 1160)], fill=(15, 23, 38), width=1)
-    for gy in range(180, 1160, 90):
-        d.line([(0, gy), (1080, gy)], fill=(15, 23, 38), width=1)
+def _prepare_xray_photo_plates(bg_photo: Optional[Path]) -> Tuple[Image.Image, Image.Image]:
+    """
+    Creates two 1200x2133 overscan plates from a real HD machine photograph:
+      1. `normal_plate`: Darkened high-contrast cinema plate
+      2. `xray_plate`: Blueprint cyan-edge X-ray glowing wireframe composite of the REAL machine!
+    """
+    tw, th = 1200, 2133
+    target_ar = tw / th
+    if bg_photo and bg_photo.exists():
+        src = Image.open(bg_photo).convert("RGB")
+        w, h = src.size
+        ar = w / max(1, h)
+        if ar >= 1.45:
+            cw = int(h * target_ar)
+            bg = src.crop(((w - cw) // 2, 0, (w + cw) // 2, h)).resize((tw, th), Image.Resampling.LANCZOS)
+            bg = bg.filter(ImageFilter.GaussianBlur(radius=28))
+            bg = ImageEnhance.Brightness(bg).enhance(0.30)
+            fg_w = 1160
+            fg_h = min(1450, int(round(fg_w / ar)))
+            fg = src.resize((fg_w, fg_h), Image.Resampling.LANCZOS)
+            bg.paste(fg, ((tw - fg_w) // 2, (th - fg_h) // 2 - 110))
+            base = bg
+        elif ar > target_ar:
+            cw = int(h * target_ar)
+            base = src.crop(((w - cw) // 2, 0, (w + cw) // 2, h)).resize((tw, th), Image.Resampling.LANCZOS)
+        else:
+            ch = int(w / target_ar)
+            base = src.crop((0, (h - ch) // 2, w, (h + ch) // 2)).resize((tw, th), Image.Resampling.LANCZOS)
 
-    d.rounded_rectangle([68, 175, 1012, 345], radius=18, fill=CARD, outline=col, width=3)
-    d.text((100, 196), tag.upper(), font=F(FONT_MONO, 22), fill=col)
-    ft = F(FONT_BOLD, 38)
-    for sz in range(38, 22, -2):
-        ft = F(FONT_BOLD, sz)
-        if d.textbbox((0, 0), title, font=ft)[2] <= 875:
-            break
-    d.text((100, 234), title, font=ft, fill=WHITE)
-    d.text((100, 294), stat, font=F(FONT_MONO, 22), fill=SILVER)
+        normal_plate = ImageEnhance.Contrast(ImageEnhance.Brightness(base, ).enhance(0.46)).enhance(1.22)
+        gray = base.convert("L")
+        edges = gray.filter(ImageFilter.FIND_EDGES)
+        edges = ImageEnhance.Contrast(edges).enhance(2.6)
+        # Cyan/blue X-ray blueprint glow fused with darkened structure
+        r_ch = ImageEnhance.Brightness(gray).enhance(0.14)
+        g_ch = ImageEnhance.Brightness(edges).enhance(0.85)
+        b_ch = ImageEnhance.Brightness(edges).enhance(1.25)
+        xray_raw = Image.merge("RGB", (r_ch, g_ch, b_ch))
+        xray_plate = Image.blend(normal_plate, xray_raw, 0.62)
+        return normal_plate, xray_plate
+
+    p1 = Image.new("RGB", (tw, th), (8, 13, 24))
+    p2 = Image.new("RGB", (tw, th), (6, 20, 36))
+    return p1, p2
 
 
-def render_simulation(spec: dict, out_mp4: Path, dur: float = 5.6) -> Path:
+def render_simulation(spec: dict, out_mp4: Path, dur: float = 5.6, bg_photo: Optional[Path] = None) -> Path:
     if out_mp4.exists() and out_mp4.stat().st_size > 25000:
         return out_mp4
 
     sim_type = spec.get("type", "pressure_cutaway")
     accent = COLOR_MAP.get(spec.get("accent", "cyan"), CYAN)
     frames = max(45, int(round(dur * 30)))
+    normal_plate, xray_plate = _prepare_xray_photo_plates(bg_photo)
     proc = _spawn_writer(out_mp4)
+
+    f_tag = F(FONT_MONO, 22)
+    f_stat = F(FONT_MONO, 24)
+    f_val = F(FONT_BOLD, 66)
+    f_unit = F(FONT_MONO, 25)
+    f_foot = F(FONT_SEMI, 25)
 
     for fr in range(frames):
         p = fr / max(1, frames - 1)
-        phase2 = p >= 0.46
-        sp = _ease((p - 0.46) / 0.44) if phase2 else _ease(p / 0.46)
-        img = Image.new("RGB", (1080, 1920), BG)
-        d = ImageDraw.Draw(img)
+        phase2 = p >= 0.48
+        sp = _ease((p - 0.48) / 0.52) if phase2 else _ease(p / 0.48)
 
-        if sim_type == "cavitation_vortex":
-            # Spinning submarine/ship/turbine rotor + imploding vacuum vapor bubbles!
-            rpm = int(spec.get("start_val", 120) + (spec.get("end_val", 420) - spec.get("start_val", 120)) * p)
-            _grid_and_card(
-                d, spec.get("tag", "HYDRODYNAMIC PHYSICS"),
-                spec.get("title_after", "IMPLODING BUBBLES EAT SOLID STEEL") if phase2 else spec.get("title_before", "PRESSURE DROPS BELOW BOILING POINT"),
-                f"{spec.get('metric_label', 'BLADE TIP SPEED')}: {rpm:,} {spec.get('unit', 'RPM')}",
-                CRIMSON if phase2 else accent,
-            )
-            cx, cy = 540, 740
-            ang0 = fr * 0.22
-            # 5-blade skewed propeller / rotor
-            for b in range(5):
-                a = ang0 + b * (2 * math.pi / 5)
-                pts = [
-                    (cx + int(32 * math.cos(a - 0.4)), cy + int(32 * math.sin(a - 0.4))),
-                    (cx + int(240 * math.cos(a - 0.16)), cy + int(240 * math.sin(a - 0.16))),
-                    (cx + int(255 * math.cos(a + 0.18)), cy + int(255 * math.sin(a + 0.18))),
-                    (cx + int(32 * math.cos(a + 0.4)), cy + int(32 * math.sin(a + 0.4))),
-                ]
-                d.polygon(pts, fill=(48, 66, 92), outline=WHITE, width=2)
-                # Trailing cold-boil vapor bubbles off blade tips!
-                for k in range(4):
-                    ba = a - 0.25 - k * 0.18
-                    br = 248 - k * 12
-                    bx, by = cx + int(br * math.cos(ba)), cy + int(br * math.sin(ba))
-                    rad = 14 - k * 2 + int(4 * abs(math.sin(fr * 0.5 + k)))
-                    bcol = CRIMSON if (phase2 and k >= 2) else CYAN
-                    d.ellipse([bx - rad, by - rad, bx + rad, by + rad], outline=bcol, width=4)
-            d.ellipse([cx - 46, cy - 46, cx + 46, cy + 46], fill=(90, 110, 138), outline=accent, width=4)
-            d.text((140, 1060), spec.get("footer", "0°C COLD VACUUM BOIL · 1,500 PSI SHOCKWAVE"), font=F(FONT_SEMI, 26), fill=AMBER if phase2 else CYAN)
+        # Smooth 30fps camera push-in across the real photograph + X-ray laser reveal split!
+        zx = int(60 * p)
+        zy = int(106 * p)
+        crop_box = (zx, zy, zx + 1080, zy + 1920)
+        frame_norm = normal_plate.crop(crop_box)
+        frame_xray = xray_plate.crop(crop_box)
 
-        elif sim_type == "thermal_stress":
-            t0 = float(spec.get("start_val", 70))
-            t1 = float(spec.get("end_val", 2600))
-            cur_t = t0 + (t1 - t0) * _ease(min(1.0, p * 1.35))
-            _grid_and_card(
-                d, spec.get("tag", "EXTREME THERMAL LOAD"),
-                spec.get("title_after", "ACTIVE ENGINEERED SHIELD LOCKED") if phase2 else spec.get("title_before", "EXTREME HEAT SURPASSES MELTING POINT"),
-                f"{spec.get('metric_label', 'TEMPERATURE')}: {cur_t:,.0f} {spec.get('unit', '°F')}",
-                EMERALD if phase2 else CRIMSON,
-            )
-            # Glowing core block + expanding / cooled structural shell
-            stretch = int(55 * _ease(p))
-            d.rounded_rectangle([180 - stretch // 2, 520, 900 + stretch // 2, 740], radius=18, fill=(210, 68, 28), outline=AMBER, width=4)
-            d.text((255, 608), spec.get("hot_zone", "EXTREME PLASMA / FRICTION ZONE"), font=F(FONT_SEMI, 28), fill=WHITE)
-            # Protective cooling / expansion channels
-            d.rounded_rectangle([180, 775, 900, 985], radius=18, fill=(16, 48, 72), outline=EMERALD if phase2 else CYAN, width=4)
-            for k in range(7):
-                fx = int(200 + ((fr * 16 + k * 98) % 660))
-                d.ellipse([fx - 9, 808, fx + 9, 826], fill=CYAN)
-            d.text((255, 868), spec.get("cool_zone", "ENGINEERED PROTECTION LAYER"), font=F(FONT_SEMI, 28), fill=EMERALD)
-            d.text((160, 1055), spec.get("footer", "THERMAL PHYSICS · BUILT TO SURVIVE"), font=F(FONT_MONO, 23), fill=SILVER)
+        # Laser scanline sweeps top->bottom revealing the live X-ray wireframe layer!
+        scan_y = int(280 + ((fr * 19) % 860))
+        img = frame_norm.copy()
+        xray_band_top = max(240, scan_y - 290)
+        xray_strip = frame_xray.crop((0, xray_band_top, 1080, scan_y))
+        img.paste(xray_strip, (0, xray_band_top))
 
-        elif sim_type == "scale_race":
+        overlay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+        d = ImageDraw.Draw(overlay)
+
+        # Subtle engineering blueprint grid over X-ray zone
+        for gx in range(90, 1080, 90):
+            d.line([(gx, 240), (gx, 1140)], fill=(52, 218, 255, 22), width=1)
+        for gy in range(260, 1140, 90):
+            d.line([(0, gy), (1080, gy)], fill=(52, 218, 255, 22), width=1)
+
+        # Glowing laser scan bar
+        laser_col = EMERALD if phase2 else CYAN
+        d.rectangle([0, scan_y - 10, 1080, scan_y], fill=(*laser_col, 55))
+        d.line([(0, scan_y), (1080, scan_y)], fill=(*laser_col, 235), width=4)
+
+        # Top HUD Header Card (Mobile safe-zone y=205..370)
+        state_col = (EMERALD if sim_type != "cavitation_vortex" else CRIMSON) if phase2 else (CRIMSON if sim_type != "scale_race" else accent)
+        tag_txt = spec.get("tag", "X-RAY PHYSICS TELEMETRY").upper()
+        headline = spec.get("title_after", "ENGINEERED MECHANISM ENGAGED") if phase2 else spec.get("title_before", "LETHAL EXTREME PHYSICS LOAD")
+
+        d.rounded_rectangle([64, 200, 1016, 362], radius=20, fill=(7, 12, 22, 222), outline=(*state_col, 245), width=3)
+        d.text((96, 218), f"● {tag_txt}", font=f_tag, fill=(*state_col, 255))
+        ft = F(FONT_BOLD, 36)
+        for sz in range(36, 22, -2):
+            ft = F(FONT_BOLD, sz)
+            if d.textbbox((0, 0), headline, font=ft)[2] <= 885:
+                break
+        d.text((96, 256), headline, font=ft, fill=(*WHITE, 255))
+        d.text((96, 314), spec.get("footer", "LIVE STRUCTURAL X-RAY SCAN"), font=F(FONT_MONO, 20), fill=(*SILVER, 235))
+
+        if sim_type == "scale_race":
             bars = spec.get("bars", [
-                ["ORDINARY SYSTEM", 12, "12 UNITS", "crimson"],
+                ["STANDARD LIMIT", 15, "15 UNITS", "crimson"],
                 ["EXTREME MACHINE", 100, "100 UNITS", "emerald"],
             ])
             max_v = max(1e-6, max(float(b[1]) for b in bars))
-            _grid_and_card(
-                d, spec.get("tag", "ENGINEERING SCALE"),
-                spec.get("title_after", spec.get("title_before", "UNIMAGINABLE POWER GAP")),
-                spec.get("footer", "VERIFIED ENGINEERING COMPARISON"),
-                accent,
-            )
-            y0 = 435
-            step_y = min(165, int(620 / max(1, len(bars))))
-            for idx, b in enumerate(bars[:4]):
+            y0 = 445
+            step_y = min(170, int(560 / max(1, len(bars))))
+            for idx, b in enumerate(bars[:3]):
                 lbl, val, val_txt, cname = b[0], float(b[1]), b[2], b[3]
                 bcol = COLOR_MAP.get(cname, accent)
                 y = y0 + idx * step_y
-                d.text((84, y), str(lbl).upper(), font=F(FONT_MONO, 24), fill=WHITE)
-                bw = int(780 * (val / max_v) * _ease(min(1.0, p * 1.45)))
-                d.rounded_rectangle([84, y + 38, 996, y + 102], radius=14, fill=(18, 27, 44))
-                if bw > 18:
-                    d.rounded_rectangle([84, y + 38, 84 + bw, y + 102], radius=14, fill=bcol)
-                d.text((104, y + 52), str(val_txt), font=F(FONT_BOLD, 30), fill=BG if bw > 290 else WHITE)
+                d.rounded_rectangle([72, y, 1008, y + 132], radius=16, fill=(7, 12, 22, 205), outline=(*bcol, 150), width=2)
+                d.text((98, y + 14), str(lbl).upper(), font=f_stat, fill=(*WHITE, 255))
+                bw = int(860 * (val / max_v) * _ease(min(1.0, p * 1.4)))
+                d.rounded_rectangle([98, y + 56, 978, y + 110], radius=12, fill=(18, 28, 46, 230))
+                if bw > 20:
+                    d.rounded_rectangle([98, y + 56, 98 + bw, y + 110], radius=12, fill=(*bcol, 245))
+                d.text((116, y + 64), str(val_txt), font=F(FONT_BOLD, 30), fill=(*BG, 255) if bw > 310 else (*WHITE, 255))
+        else:
+            # Center X-Ray Target Reticle + Live 270° Circular Telemetry Gauge over the REAL machine!
+            v0 = float(spec.get("start_val", 15))
+            v1 = float(spec.get("end_val", 2400))
+            cur_v = v0 + (v1 - v0) * _ease(min(1.0, p * 1.25))
+            cx, cy = 540, 705
 
-        else:  # pressure_cutaway (default)
-            v0 = float(spec.get("start_val", 100))
-            v1 = float(spec.get("end_val", 8500))
-            cur_v = v0 + (v1 - v0) * (_ease(p / 0.46) if not phase2 else (1.0 - 0.82 * sp))
-            _grid_and_card(
-                d, spec.get("tag", "STRUCTURAL PHYSICS"),
-                spec.get("title_after", "ENGINEERED SHIELD ABSORBS 99% LOAD") if phase2 else spec.get("title_before", "UNCHECKED FORCE WOULD SHATTER STEEL"),
-                f"{spec.get('metric_label', 'PEAK FORCE')}: {cur_v:,.0f} {spec.get('unit', 'TONS')}",
-                EMERALD if phase2 else CRIMSON,
-            )
-            # Target core on right
-            d.rounded_rectangle([750, 490, 965, 990], radius=18, fill=(20, 32, 52), outline=EMERALD if phase2 else CRIMSON, width=4)
-            d.text((776, 540), spec.get("core_label", "CORE"), font=F(FONT_MONO, 24), fill=WHITE)
-            d.text((776, 595), f"{cur_v:,.0f}", font=F(FONT_BOLD, 48), fill=EMERALD if phase2 else CRIMSON)
-            d.text((776, 662), spec.get("unit", "TONS"), font=F(FONT_MONO, 22), fill=SILVER)
+            # Pulsing concentric radar/X-ray rings
+            pulse_r = 185 + int(14 * math.sin(fr * 0.32))
+            d.ellipse([cx - pulse_r, cy - pulse_r, cx + pulse_r, cy + pulse_r], outline=(*state_col, 95), width=2)
+            d.ellipse([cx - 152, cy - 152, cx + 152, cy + 152], fill=(6, 11, 20, 178), outline=(255, 255, 255, 45), width=3)
 
-            # Incoming force waves
-            for w in range(6):
-                ph = ((fr * 0.062) + w * 0.165) % 1.0
-                wx = int(90 + ph * (485 if phase2 else 650))
-                wy = 540 + w * 74 + int(10 * math.sin(fr * 0.25 + w))
-                d.ellipse([wx - 16, wy - 16, wx + 16, wy + 16], fill=AMBER if phase2 else CRIMSON)
-                d.line([(wx - 52, wy), (wx, wy)], fill=CRIMSON, width=6)
+            # 270-degree animated gauge arc
+            arc_box = [cx - 152, cy - 152, cx + 152, cy + 152]
+            d.arc(arc_box, start=135, end=405, fill=(30, 44, 68, 210), width=16)
+            sweep_deg = int(270 * _ease(min(1.0, p * 1.25)))
+            if sweep_deg > 3:
+                d.arc(arc_box, start=135, end=135 + sweep_deg, fill=(*state_col, 255), width=16)
 
-            if phase2:
-                bh = int(500 * sp)
-                d.rounded_rectangle([588, 740 - bh // 2, 632, 740 + bh // 2], radius=14, fill=accent, outline=WHITE, width=3)
-                d.text((120, 1052), spec.get("footer", "ACTIVE ENGINEERING MECHANISM ENGAGED"), font=F(FONT_SEMI, 26), fill=EMERALD)
-            else:
-                d.text((120, 1052), f"DANGER: {spec.get('metric_label', 'PEAK FORCE')}", font=F(FONT_SEMI, 26), fill=CRIMSON)
+            # Crosshair ticks
+            for ang_d in (0, 90, 180, 270):
+                ar_r = math.radians(ang_d)
+                x1, y1 = cx + int(166 * math.cos(ar_r)), cy + int(166 * math.sin(ar_r))
+                x2, y2 = cx + int(196 * math.cos(ar_r)), cy + int(196 * math.sin(ar_r))
+                d.line([(x1, y1), (x2, y2)], fill=(*state_col, 210), width=3)
 
-        proc.stdin.write(img.tobytes())
+            # Live Digital Metric inside the HUD ring
+            val_str = f"{cur_v:,.0f}"
+            vw = d.textbbox((0, 0), val_str, font=f_val)[2]
+            d.text((cx - vw // 2, cy - 52), val_str, font=f_val, fill=(*WHITE, 255))
+
+            unit_str = str(spec.get("unit", "PSI")).upper()
+            uw = d.textbbox((0, 0), unit_str, font=f_unit)[2]
+            d.text((cx - uw // 2, cy + 26), unit_str, font=f_unit, fill=(*state_col, 255))
+
+            mlbl = str(spec.get("metric_label", "PEAK LOAD")).upper()
+            mw = d.textbbox((0, 0), mlbl, font=f_foot)[2]
+            d.rounded_rectangle([cx - mw // 2 - 28, 912, cx + mw // 2 + 28, 968], radius=14, fill=(7, 12, 22, 220), outline=(*state_col, 210), width=2)
+            d.text((cx - mw // 2, 924), mlbl, font=f_foot, fill=(*WHITE, 255))
+
+        out_rgb = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+        proc.stdin.write(out_rgb.tobytes())
 
     proc.stdin.close()
     proc.wait()
     if proc.returncode != 0:
-        raise RuntimeError(f"v12_physics_sim failed for {out_mp4}")
+        raise RuntimeError(f"v12_physics_sim V14 failed for {out_mp4}")
     return out_mp4

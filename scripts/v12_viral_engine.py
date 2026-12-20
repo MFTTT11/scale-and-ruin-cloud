@@ -688,16 +688,18 @@ async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_
     ass_path = sdir / "captions.ass"
     write_v12_pop_captions(words, ass_path, set(w.upper() for w in episode.get("power_words", [])))
 
-    # Render procedural 30fps physics simulation for this episode
-    sim_mp4 = sdir / "physics_sim.mp4"
-    sim.render_simulation(episode["physics_sim"], sim_mp4, dur=6.0)
-
-    # Download & cache real HD media assets
+    # Download & cache real HD media assets FIRST so V14 X-Ray HUD renders directly over the real machine photo!
     media_map = {}
     for m in episode["media_assets"]:
         media_map[m["id"]] = fetch_media_asset(m["url"], m["filename"])
 
-    # V13: 14-16 rapid ~1.9s visual beats (Cut #0 is ALWAYS real motion video!)
+    # Pick dedicated real machine photo for V14 X-Ray Blueprint HUD background
+    sim_bg = media_map.get("ph1") or media_map.get("ph0")
+    sim_mp4 = sdir / "physics_sim_v14.mp4"
+    sim_mp4.unlink(missing_ok=True)
+    sim.render_simulation(episode["physics_sim"], sim_mp4, dur=6.0, bg_photo=sim_bg)
+
+    # V14: 14-16 rapid ~1.8s visual beats (Cut #0 is ALWAYS real motion video!)
     cuts = []
     for idx, sh in enumerate(shots):
         c_out = sdir / f"cut_{idx:02d}.mp4"

@@ -1,5 +1,786 @@
 [
   {
+    "slug": "v14_submarine_escape_scream_lungs",
+    "sub_niche": "naval_nuclear",
+    "title": "Why Submarine Sailors Must SCREAM Continuously Escaping Underwater #shorts",
+    "hook_badge": "HOLD BREATH = LUNGS EXPLODE",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "Hold your breath escaping a sunken submarine six hundred feet underwater, and your lungs literally rupture before you reach the waves. Most people think saving every bit of air inside your chest keeps you alive on the way up. Wrong. Deep underwater, your escape hood pumps air compressed twenty times denser than surface air. As you shoot upward, that trapped air balloons twenty times larger inside your chest, forcing Navy sailors to scream non-stop all the way to daylight so expanding gas vents out their throat, which is the exact reason",
+    "reveal_keyword": "balloons",
+    "power_words": [
+      "RUPTURE",
+      "WRONG",
+      "TWENTY",
+      "BALLOONS",
+      "SCREAM",
+      "NON-STOP",
+      "EXPLODE"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Diving_signal_out_of_gas.ogv",
+        "filename": "v14_diver_out_of_gas.ogv"
+      },
+      {
+        "id": "vid1",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Trident_II_UGM-133A_D5LE_Missile_from_USS_Wyoming%2C_2021.webm",
+        "filename": "v12_submarine_boils_ocean_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Hooded_Immersion_Suit_RNSM.jpg/1920px-Hooded_Immersion_Suit_RNSM.jpg",
+        "filename": "v14_sub_escape_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/330-PSA-262-63_%28USN_711388%29_%2822543718755%29.jpg/1920px-330-PSA-262-63_%28USN_711388%29_%2822543718755%29.jpg",
+        "filename": "v14_sub_escape_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Vetement_de_sauvetage_type_Mk_8_F-IMG_9426-white.jpg/1920px-Vetement_de_sauvetage_type_Mk_8_F-IMG_9426-white.jpg",
+        "filename": "v14_sub_escape_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "crimson",
+      "tag": "BOYLE'S LAW LUNG EXPANSION",
+      "title_before": "600 FT DEPTH = 20X COMPRESSED AIR",
+      "title_after": "CONTINUOUS SCREAM VENTS 20X GAS VOLUME",
+      "metric_label": "LUNG GAS EXPANSION",
+      "start_val": 100,
+      "end_val": 2000,
+      "unit": "% VOLUME",
+      "core_label": "LUNGS",
+      "footer": "SEIE ESCAPE SUIT · EXHALE NON-STOP TO SURFACE"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.4
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 0.4
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid1",
+        "start": 1.4
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "sim",
+        "start": 2.8
+      },
+      {
+        "kind": "video",
+        "asset": "vid1",
+        "start": 5.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 3
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.8
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid1",
+        "start": 8.5
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.2
+      }
+    ],
+    "description": "Why are submarine sailors trained to yell or exhale continuously without ever holding their breath during an emergency buoyant ascent from 600 feet underwater? Boyle's Law causes compressed air in the lungs to expand up to 20x on ascent.\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin V14 X-Ray Telemetry Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #Survival #ImpossibleMachines #Physics #Shorts",
+    "tags": [
+      "submarine escape",
+      "why submarine sailors scream",
+      "Steinke hood",
+      "SEIE submarine escape suit",
+      "Boyles law diving",
+      "US Navy submarine",
+      "extreme survival",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Be honest: if your submarine settled 600 feet on the ocean floor, could you fight every human instinct to hold your breath and scream 'AAAAH' for 90 straight seconds underwater?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": "OXR3YaGVjXo",
+    "published_slot_utc": "2026-12-20T19:30:00Z"
+  },
+  {
+    "slug": "v14_sonar_235db_boils_divers",
+    "sub_niche": "naval_nuclear",
+    "title": "What a 235-Decibel Warship Sonar Ping Does to a Human Diver #shorts",
+    "hook_badge": "235 DECIBELS UNDERWATER",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "Swim near a warship when it fires active combat sonar, and a single invisible ping hits your body harder than a bomb blast. Most people think submarine sonar is that gentle quiet beep from Hollywood movies. Wrong. A destroyer's bow sonar blasts two hundred thirty-five decibels underwater, hundreds of times stronger than standing underneath a launching Saturn V rocket. Because water doesn't compress like air, that shockwave slams straight through human tissue and vibrates air-filled lungs and eardrums past rupture, which is the exact reason",
+    "reveal_keyword": "two",
+    "power_words": [
+      "BOMB",
+      "HOLLYWOOD",
+      "WRONG",
+      "235",
+      "ROCKET",
+      "SHOCKWAVE",
+      "RUPTURE"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Diving_signal_out_of_gas.ogv",
+        "filename": "v14_diver_out_of_gas.ogv"
+      },
+      {
+        "id": "vid1",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/USS_Olympia_fires_Harpoon_missile_at_the_ex-USS_Racine_during_the_first_RIMPAC_SINKEX.webm",
+        "filename": "v12_torpedo_olympia_sinkex.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/SH-3H_HS-15_lowers_AQS-13_sonar_1979.JPEG/1920px-SH-3H_HS-15_lowers_AQS-13_sonar_1979.JPEG",
+        "filename": "v14_sonar_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/ASDIC.png/1920px-ASDIC.png",
+        "filename": "v14_sonar_p1.png"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/330-PSA-262-63_%28USN_711388%29_%2822543718755%29.jpg/1920px-330-PSA-262-63_%28USN_711388%29_%2822543718755%29.jpg",
+        "filename": "v14_sonar_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "scale_race",
+      "accent": "crimson",
+      "tag": "ACOUSTIC SHOCKWAVE ENERGY",
+      "title_before": "SOUND INTENSITY: AIR VS WARSHIP SONAR",
+      "bars": [
+        [
+          "JET ENGINE AT 100 FT",
+          140,
+          "140 dB · PAIN LIMIT",
+          "cyan"
+        ],
+        [
+          "HUMAN EARDRUM RUPTURE",
+          185,
+          "185 dB · LETHAL AIR",
+          "amber"
+        ],
+        [
+          "AN/SQS-53 WARSHIP SONAR",
+          235,
+          "235 dB IN WATER!",
+          "crimson"
+        ]
+      ],
+      "footer": "WATER TRANSMITS ACOUSTIC PRESSURE 4.3X FASTER"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 0.4
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid1",
+        "start": 9.8
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "sim",
+        "start": 2.8
+      },
+      {
+        "kind": "video",
+        "asset": "vid1",
+        "start": 3.2
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 3
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.4
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid1",
+        "start": 40.5
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.8
+      }
+    ],
+    "description": "How loud is a modern AN/SQS-53 warship active sonar ping underwater, and why can 235-decibel underwater acoustic pressure injure human divers miles away?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin V14 X-Ray Telemetry Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #Survival #ImpossibleMachines #Physics #Shorts",
+    "tags": [
+      "235 decibel sonar",
+      "submarine sonar diver",
+      "active sonar underwater",
+      "AN SQS 53 sonar",
+      "naval physics",
+      "deep sea terror",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Navy ports strictly lock out active sonar whenever hull divers are in the water—even miles away it feels like your entire skull is vibrating from the inside! Did Hollywood movies fool you on how loud sonar really is?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v14_open_plane_door_35000ft",
+    "sub_niche": "supersonic_aerospace",
+    "title": "What Happens If You Try Opening an Airplane Door at 35,000 Feet #shorts",
+    "hook_badge": "6 SUVs ON THE HANDLE",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "Grab an airplane emergency exit handle at thirty-five thousand feet and pull with all your strength. Nothing moves an inch. Movies make it look like one panicked passenger can yank a cabin door wide open in mid-air. Wrong. Airliner doors are tapered inward like a bathtub drain plug. At cruising altitude, eight pounds of cabin air pressure per square inch slams over twenty-four thousand pounds of force against that door, equal to six SUVs stacked on the latch, which is the exact reason",
+    "reveal_keyword": "plug",
+    "power_words": [
+      "NOTHING",
+      "MOVIES",
+      "WRONG",
+      "PLUG",
+      "24,000",
+      "SIX",
+      "IMPOSSIBLE"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/MC-21-300_airliner_first_flight.webm",
+        "filename": "v14_mc21_airliner.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/A319_ALITALIA20121225_232942.jpg/1920px-A319_ALITALIA20121225_232942.jpg",
+        "filename": "v14_door_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Interior_of_Biman_Boeing_777-300ER_%27Palki%27_S2-AFO_Business_Class%2C_Jeddah_to_Dhaka%2C_11_Apr_2015.jpg/1920px-Interior_of_Biman_Boeing_777-300ER_%27Palki%27_S2-AFO_Business_Class%2C_Jeddah_to_Dhaka%2C_11_Apr_2015.jpg",
+        "filename": "v14_door_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Air_New_Zealand_Premium_Economy_Spaceseats.jpg/1920px-Air_New_Zealand_Premium_Economy_Spaceseats.jpg",
+        "filename": "v14_door_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "amber",
+      "tag": "PLUG-DOOR CABIN SEAL",
+      "title_before": "8 PSI CABIN PRESSURE SEALS PLUG INWARD",
+      "title_after": "24,000 LBS FORCE = 6 SUVs ON ONE DOOR",
+      "metric_label": "FORCE LOCKING DOOR",
+      "start_val": 0,
+      "end_val": 24000,
+      "unit": "POUNDS",
+      "core_label": "EXIT DOOR",
+      "footer": "MUST SWING INWARD FIRST BEFORE OPENING OUT"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 33.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 43.0
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 52.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "sim",
+        "start": 2.8
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 36.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 3
+      }
+    ],
+    "description": "Why is it physically impossible for even ten Olympic weightlifters to pull open a passenger airliner door at 35,000 feet cruising altitude? Inward-opening plug geometry uses 24,000 pounds of cabin air pressure as an unbreakable lock.\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin V14 X-Ray Telemetry Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #Survival #ImpossibleMachines #Physics #Shorts",
+    "tags": [
+      "open airplane door mid flight",
+      "airplane door 35000 feet",
+      "plug door physics",
+      "aviation facts",
+      "cabin pressure",
+      "how airplanes work",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "The ONLY time passengers actually pulled an exit door open in flight was at low altitude right before landing when inside and outside air pressure were almost equal! Ever sat in the exit row wondering about that handle?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v14_planes_never_fly_over_tibet",
+    "sub_niche": "supersonic_aerospace",
+    "title": "Why Passenger Airplanes Refuse to Fly Directly Over Tibet #shorts",
+    "hook_badge": "EMPTY DEAD ZONE ON RADAR",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "Open any live world flight tracker right now, and a massive thousand-mile hole sits almost completely empty over Tibet. Most people think airlines detour around the Himalayas just to avoid mountain turbulence. Wrong. Modern jets cruise ten thousand feet above Mount Everest easily. The real killer is cabin depressurization: drop-down passenger oxygen masks only hold twelve minutes of air, requiring pilots to dive down to ten thousand feet immediately, except Tibet's entire ground plateau sits sixteen thousand feet high, which is the exact reason",
+    "reveal_keyword": "twelve",
+    "power_words": [
+      "EMPTY",
+      "WRONG",
+      "EVEREST",
+      "TWELVE",
+      "MINUTES",
+      "SIXTEEN",
+      "CRASH"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/MC-21-300_airliner_first_flight.webm",
+        "filename": "v14_mc21_airliner.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Himalayas.jpg/1920px-Himalayas.jpg",
+        "filename": "v14_tibet_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Tibetan_plateau_2021.png/1920px-Tibetan_plateau_2021.png",
+        "filename": "v14_tibet_p1.png"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/YangpachenValley.jpg/1920px-YangpachenValley.jpg",
+        "filename": "v14_tibet_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "scale_race",
+      "accent": "crimson",
+      "tag": "EMERGENCY DESCENT CEILING",
+      "title_before": "SAFE BREATHING ALTITUDE VS TIBET GROUND",
+      "bars": [
+        [
+          "SAFE BREATHING AIR",
+          10000,
+          "10,000 FT REQUIRED",
+          "emerald"
+        ],
+        [
+          "MASK OXYGEN TIMER",
+          12000,
+          "ONLY 12 MIN OF OXYGEN",
+          "amber"
+        ],
+        [
+          "TIBETAN PLATEAU FLOOR",
+          16400,
+          "16,400 FT SOLID ROCK!",
+          "crimson"
+        ]
+      ],
+      "footer": "NOWHERE TO DESCEND BEFORE 12-MIN MASKS RUN DRY"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 42.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 34.0
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 52.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "sim",
+        "start": 2.8
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 45.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 3
+      }
+    ],
+    "description": "Why do international commercial airlines detour hundreds of miles around the Tibetan Plateau even though modern airliners cruise well above Mount Everest?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin V14 X-Ray Telemetry Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #Survival #ImpossibleMachines #Physics #Shorts",
+    "tags": [
+      "why planes dont fly over Tibet",
+      "Himalayas flight radar empty",
+      "12 minute oxygen mask",
+      "aviation secrets",
+      "commercial airline facts",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "The few specially certified Lhasa flights actually carry extra high-capacity bottled oxygen systems onboard just to cross the plateau safely! Did you think planes avoided Tibet because of Everest's height?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v14_astronaut_fingernails_fall_off",
+    "sub_niche": "supersonic_aerospace",
+    "title": "Why Astronauts' Fingernails Literally Fall Off After Spacewalks #shorts",
+    "hook_badge": "FINGERNAILS PEEL OFF",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "Pull off your spacesuit gloves after an eight-hour spacewalk, and your fingernails can literally peel clean off at the root. Most people think zero-gravity space radiation causes astronaut nails to fall off. Wrong. Outside in pure vacuum, a spacesuit inflates as rigid as a rock-hard bicycle tire. Every single time an astronaut squeezes a wrench, stiff pressurized rubber crushes down onto their nail beds and cuts off blood flow for hours, technically called fingernail delamination, which is the exact reason",
+    "reveal_keyword": "tire",
+    "power_words": [
+      "PEEL",
+      "RADIATION",
+      "WRONG",
+      "TIRE",
+      "CRUSHES",
+      "BLOOD",
+      "ROOT"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/STS-135_Space_Shuttle_Launch.ogv",
+        "filename": "v12_shuttle_orange_tank_unpainted_v0.ogv"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Bruce_McCandless_II_during_EVA_in_1984.jpg/1920px-Bruce_McCandless_II_during_EVA_in_1984.jpg",
+        "filename": "v14_eva_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/EdWhiteFirstAmericanSpacewalker.1965.ws.jpg/1920px-EdWhiteFirstAmericanSpacewalker.1965.ws.jpg",
+        "filename": "v14_eva_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Three_Crew_Members_Capture_Intelsat_VI_-_GPN-2000-001035.jpg/1920px-Three_Crew_Members_Capture_Intelsat_VI_-_GPN-2000-001035.jpg",
+        "filename": "v14_eva_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "amber",
+      "tag": "4.3 PSI EVA GLOVE TRAUMA",
+      "title_before": "VACUUM INFLATES GLOVE HARD AS TIRE",
+      "title_after": "800+ GRIPS CRUSH NAIL BED CIRCULATION",
+      "metric_label": "FINGERTIP GRIP REPS",
+      "start_val": 0,
+      "end_val": 850,
+      "unit": "SQUEEZES",
+      "core_label": "NAIL BED",
+      "footer": "CUSTOM 3D-LASER-SCANNED GLOVES REDUCE TRAUMA"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 9.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "sim",
+        "start": 2.8
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 3
+      }
+    ],
+    "description": "Why do so many NASA and ISS astronauts suffer fingernail delamination (losing fingernails) after long 8-hour spacewalks? Pressurized EVA gloves resist every finger bend like a rigid inflated tire.\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin V14 X-Ray Telemetry Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #Survival #ImpossibleMachines #Physics #Shorts",
+    "tags": [
+      "astronaut fingernails fall off",
+      "spacewalk glove injury",
+      "NASA spacesuit facts",
+      "fingernail delamination",
+      "space survival",
+      "aerospace engineering",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Some veteran astronauts literally trimmed their fingernails down to the quick before launch just so the pressurized glove fingertips wouldn't pry them loose during an 8-hour EVA! Still want to do a spacewalk?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v14_u1206_toilet_sank_submarine",
+    "sub_niche": "naval_nuclear",
+    "title": "How Flushing One High-Tech Toilet Sank a Real War Submarine #shorts",
+    "hook_badge": "SUNK BY ITS OWN TOILET",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": " Just days before World War Two ended, a brand-new German submarine sank off Scotland because its captain flushed the toilet wrong. Most people think submarine toilets flush straight into holding tanks. Wrong. U-1206 used a deep-water high-pressure airlock toilet that blasted waste straight out into the crushing North Sea. When a technician opened the outer sea valve while the inner valve was still unsealed, freezing ocean water flooded onto giant batteries underneath, filling the hull with deadly chlorine gas, which is the exact reason",
+    "reveal_keyword": "chlorine",
+    "power_words": [
+      "TOILET",
+      "CAPTAIN",
+      "WRONG",
+      "AIRLOCK",
+      "FLOODED",
+      "CHLORINE",
+      "SANK"
+    ],
+    "media_assets": [
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Trident_II_UGM-133A_D5LE_Missile_from_USS_Wyoming%2C_2021.webm",
+        "filename": "v12_submarine_boils_ocean_v0.webm"
+      },
+      {
+        "id": "ph0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/80-G-700007_Battle_of_the_Atlantic._German_Submarine_U-233_sinking_after_being_rammed_by_USS_Thomas_%28DE_102%29.jpg/1920px-80-G-700007_Battle_of_the_Atlantic._German_Submarine_U-233_sinking_after_being_rammed_by_USS_Thomas_%28DE_102%29.jpg",
+        "filename": "v14_u1206_p0.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Type_XXI_section.jpg/1920px-Type_XXI_section.jpg",
+        "filename": "v14_u1206_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Submarines_S194_and_S196.jpg/1920px-Submarines_S194_and_S196.jpg",
+        "filename": "v14_u1206_p2.jpg"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "emerald",
+      "tag": "U-1206 SEA-VALVE BLOWBACK",
+      "title_before": "BOTH AIRLOCK VALVES OPENED AT 200 FT",
+      "title_after": "SEAWATER + BATTERIES = CHLORINE GAS",
+      "metric_label": "INCOMING SEA JET",
+      "start_val": 15,
+      "end_val": 110,
+      "unit": "PSI",
+      "core_label": "BATTERY PIT",
+      "footer": "FORCED TO SURFACE RIGHT UNDER RAF PATROLS"
+    },
+    "shots": [
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 8.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 2
+      },
+      {
+        "kind": "sim",
+        "start": 2.8
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 2.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 3
+      }
+    ],
+    "description": "How did improper valve sequencing on German submarine U-1206's deep-water high-pressure toilet flood its battery compartment, generate lethal chlorine gas, and force its scuttling on April 14, 1945?\n\nMedia Credits: NASA / U.S. Navy / U.S. Air Force / Wikimedia Commons (Public Domain & CC BY-SA) + Scale & Ruin V14 X-Ray Telemetry Engine.\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #Survival #ImpossibleMachines #Physics #Shorts",
+    "tags": [
+      "U-1206 toilet submarine",
+      "submarine sunk by toilet",
+      "how submarine toilets work",
+      "WW2 engineering disaster",
+      "chlorine gas battery",
+      "naval history",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "The toilet valve sequence was literally so complicated that every U-boat had a dedicated trained 'toilet specialist' engineer just to flush it underwater! Wildest way to lose a warship in history?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
     "slug": "v12_f22_vapor_cloud_myth",
     "sub_niche": "supersonic_aerospace",
     "title": "That White Cloud Around Fighter Jets Isn't the Sound Barrier #shorts",

@@ -157,6 +157,14 @@
       "sub_niche": "supersonic_aerospace",
       "duration_s": 25.96,
       "scheduled_utc": "2026-12-21T19:30:00Z"
+    },
+    "OXR3YaGVjXo": {
+      "slug": "v14_submarine_escape_scream_lungs",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "split_contrast_hook",
+      "sub_niche": "naval_nuclear",
+      "duration_s": 24.35,
+      "scheduled_utc": "2026-12-20T19:30:00Z"
     }
   }
 }
