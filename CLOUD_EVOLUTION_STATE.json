@@ -1,12 +1,12 @@
 {
-  "updated_utc": "2026-12-20T08:13:31+00:00",
+  "updated_utc": "2026-12-20T08:16:16+00:00",
   "channel_summary": {
     "subscribers": 29,
     "total_views": 40540,
     "last_choice": {
-      "voice_persona": "steffan_bold",
-      "hook_mode": "split_contrast_hook",
-      "preferred_niche": "extreme_civil"
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
+      "preferred_niche": "supersonic_aerospace"
     }
   },
   "dna_arms": {
@@ -149,6 +149,14 @@
       "sub_niche": "naval_nuclear",
       "duration_s": 33.76,
       "scheduled_utc": "2026-12-20T19:30:00Z"
+    },
+    "vihsLOeUMJo": {
+      "slug": "v12_b2_44hour_stealth_endurance",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 25.96,
+      "scheduled_utc": "2026-12-21T19:30:00Z"
     }
   }
 }

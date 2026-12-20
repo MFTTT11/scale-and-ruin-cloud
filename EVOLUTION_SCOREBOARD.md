@@ -1,5 +1,5 @@
 # Scale & Ruin — V12 Cloud Self-Evolution Scoreboard
-> **Updated (UTC):** `2026-12-20T08:13:31+00:00` | **Subs:** `29` | **Views:** `40,540` | **Next DNA:** `steffan_bold` + `split_contrast_hook` + `extreme_civil`
+> **Updated (UTC):** `2026-12-20T08:16:16+00:00` | **Subs:** `29` | **Views:** `40,540` | **Next DNA:** `andrew_warm` + `minimal_1line_hook` + `supersonic_aerospace`
 
 ## 1. Sub-Niche Bandit Rankings
 | Sub-Niche | Videos | Avg Viral Index |
