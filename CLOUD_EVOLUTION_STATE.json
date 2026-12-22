@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-21T21:22:05+00:00",
+  "updated_utc": "2026-12-22T19:44:39+00:00",
   "channel_summary": {
     "subscribers": 30,
-    "total_views": 41395,
+    "total_views": 42552,
     "last_choice": {
-      "voice_persona": "andrew_warm",
+      "voice_persona": "brian_crisp",
       "hook_mode": "minimal_1line_hook",
       "preferred_niche": "naval_nuclear"
     }
@@ -17,7 +17,7 @@
       },
       "brian_crisp": {
         "trials": 3,
-        "avg_viral_index": 245.6
+        "avg_viral_index": 245.7
       },
       "steffan_bold": {
         "trials": 1,
@@ -27,7 +27,7 @@
     "hook_mode": {
       "minimal_1line_hook": {
         "trials": 4,
-        "avg_viral_index": 264.1
+        "avg_viral_index": 264.2
       },
       "split_contrast_hook": {
         "trials": 1,
@@ -36,8 +36,8 @@
     },
     "sub_niche": {
       "supersonic_aerospace": {
-        "trials": 24,
-        "avg_viral_index": 245.8
+        "trials": 23,
+        "avg_viral_index": 243.1
       },
       "naval_nuclear": {
         "trials": 7,
@@ -45,11 +45,11 @@
       },
       "chip_megamachines": {
         "trials": 5,
-        "avg_viral_index": 234.0
+        "avg_viral_index": 234.1
       },
       "extreme_civil": {
-        "trials": 15,
-        "avg_viral_index": 198.6
+        "trials": 16,
+        "avg_viral_index": 196.9
       }
     }
   },
@@ -173,6 +173,14 @@
       "sub_niche": "naval_nuclear",
       "duration_s": 26.96,
       "scheduled_utc": "2026-12-22T19:30:00Z"
+    },
+    "Mwb12jRrmzc": {
+      "slug": "v14_u1206_toilet_sank_submarine",
+      "voice_persona": "brian_crisp",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "naval_nuclear",
+      "duration_s": 26.89,
+      "scheduled_utc": "2026-12-23T19:30:00Z"
     }
   }
 }
