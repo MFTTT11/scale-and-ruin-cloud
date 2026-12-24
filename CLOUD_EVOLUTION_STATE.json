@@ -1,23 +1,23 @@
 {
-  "updated_utc": "2026-12-23T19:23:40+00:00",
+  "updated_utc": "2026-12-24T19:19:12+00:00",
   "channel_summary": {
-    "subscribers": 30,
-    "total_views": 43653,
+    "subscribers": 31,
+    "total_views": 44731,
     "last_choice": {
-      "voice_persona": "andrew_warm",
+      "voice_persona": "steffan_bold",
       "hook_mode": "minimal_1line_hook",
-      "preferred_niche": "chip_megamachines"
+      "preferred_niche": "supersonic_aerospace"
     }
   },
   "dna_arms": {
     "voice_persona": {
       "andrew_warm": {
-        "trials": 7,
-        "avg_viral_index": 253.4
+        "trials": 8,
+        "avg_viral_index": 256.9
       },
       "brian_crisp": {
         "trials": 3,
-        "avg_viral_index": 248.1
+        "avg_viral_index": 247.9
       },
       "steffan_bold": {
         "trials": 1,
@@ -26,22 +26,22 @@
     },
     "hook_mode": {
       "minimal_1line_hook": {
-        "trials": 4,
-        "avg_viral_index": 265.9
+        "trials": 5,
+        "avg_viral_index": 267.2
       },
       "split_contrast_hook": {
         "trials": 2,
-        "avg_viral_index": 153.1
+        "avg_viral_index": 157.7
       }
     },
     "sub_niche": {
       "supersonic_aerospace": {
-        "trials": 23,
-        "avg_viral_index": 243.1
+        "trials": 25,
+        "avg_viral_index": 246.9
       },
       "naval_nuclear": {
         "trials": 8,
-        "avg_viral_index": 241.1
+        "avg_viral_index": 242.2
       },
       "chip_megamachines": {
         "trials": 5,
@@ -189,6 +189,14 @@
       "sub_niche": "chip_megamachines",
       "duration_s": 27.93,
       "scheduled_utc": "2026-12-24T19:30:00Z"
+    },
+    "Oiu1_NOBFpc": {
+      "slug": "v14_open_plane_door_35000ft",
+      "voice_persona": "steffan_bold",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 25.32,
+      "scheduled_utc": "2026-12-25T19:30:00Z"
     }
   }
 }
