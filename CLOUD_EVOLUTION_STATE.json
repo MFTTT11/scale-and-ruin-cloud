@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-24T19:19:12+00:00",
+  "updated_utc": "2026-12-25T08:38:18+00:00",
   "channel_summary": {
     "subscribers": 31,
-    "total_views": 44731,
+    "total_views": 46849,
     "last_choice": {
-      "voice_persona": "steffan_bold",
+      "voice_persona": "andrew_warm",
       "hook_mode": "minimal_1line_hook",
       "preferred_niche": "supersonic_aerospace"
     }
@@ -12,44 +12,36 @@
   "dna_arms": {
     "voice_persona": {
       "andrew_warm": {
-        "trials": 8,
-        "avg_viral_index": 256.9
+        "trials": 9,
+        "avg_viral_index": 255.4
       },
       "brian_crisp": {
         "trials": 3,
-        "avg_viral_index": 247.9
-      },
-      "steffan_bold": {
-        "trials": 1,
-        "avg_viral_index": 195.0
+        "avg_viral_index": 247.8
       }
     },
     "hook_mode": {
       "minimal_1line_hook": {
-        "trials": 5,
-        "avg_viral_index": 267.2
-      },
-      "split_contrast_hook": {
-        "trials": 2,
-        "avg_viral_index": 157.7
+        "trials": 6,
+        "avg_viral_index": 263.2
       }
     },
     "sub_niche": {
       "supersonic_aerospace": {
-        "trials": 25,
-        "avg_viral_index": 246.9
+        "trials": 24,
+        "avg_viral_index": 248.4
       },
       "naval_nuclear": {
         "trials": 8,
-        "avg_viral_index": 242.2
+        "avg_viral_index": 232.3
       },
       "chip_megamachines": {
         "trials": 5,
-        "avg_viral_index": 234.0
+        "avg_viral_index": 233.9
       },
       "extreme_civil": {
-        "trials": 16,
-        "avg_viral_index": 196.9
+        "trials": 17,
+        "avg_viral_index": 198.4
       }
     }
   },
@@ -205,6 +197,14 @@
       "sub_niche": "supersonic_aerospace",
       "duration_s": 26.57,
       "scheduled_utc": "2026-12-25T19:30:00Z"
+    },
+    "O3vAMDg8GXA": {
+      "slug": "v15_studio_planes_never_fly_tibet",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 26.78,
+      "scheduled_utc": "2026-12-26T19:30:00Z"
     }
   }
 }
