@@ -1,5 +1,671 @@
 [
   {
+    "slug": "v15_studio_airplane_door_35000ft",
+    "v15_studio": true,
+    "sub_niche": "supersonic_aerospace",
+    "audio_mood": "jet_roar",
+    "title": "What Happens If You Try Opening an Airplane Door at 35,000 Feet #shorts",
+    "hook_badge": "6 SUVs LOCKING ONE DOOR",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "you physically cannot pull an airplane door open at thirty-five thousand feet, even if ten bodybuilders yank the handle together. Movies make it look like one panicked passenger can rip the cabin wide open mid-flight. Here is why that is impossible. Commercial airliner doors are wedge-shaped plugs, wider than the metal doorframe itself, so they must swing inward first before opening out. At cruising altitude, pressurized cabin air slams twenty-four thousand pounds of force against that plug, equal to stacking six full-size SUVs on the handle, which is why",
+    "reveal_keyword": "plugs",
+    "power_words": [
+      "CANNOT",
+      "TEN",
+      "IMPOSSIBLE",
+      "PLUGS",
+      "24,000",
+      "SIX",
+      "SUVS"
+    ],
+    "media_assets": [
+      {
+        "id": "ph0",
+        "url": "local:assets/v15_studio/v15_door_01_handle.jpg",
+        "filename": "v15_door_01_handle.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "local:assets/v15_studio/v15_door_02_xray.jpg",
+        "filename": "v15_door_02_xray.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "local:assets/v15_studio/v15_door_03_suvs.jpg",
+        "filename": "v15_door_03_suvs.jpg"
+      },
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/MC-21-300_airliner_first_flight.webm",
+        "filename": "v14_mc21_airliner.webm"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "cyan",
+      "tag": "35,000 FT PLUG-DOOR SEAL",
+      "title_before": "8 PSI CABIN AIR WEDGES PLUG INWARD",
+      "title_after": "24,000 LBS = 6 SUVs ON ONE HANDLE",
+      "metric_label": "LOCKING PRESSURE FORCE",
+      "start_val": 0,
+      "end_val": 24000,
+      "unit": "POUNDS",
+      "core_label": "PLUG DOOR",
+      "footer": "MUST SWING INWARD FIRST TO UNSEAL"
+    },
+    "shots": [
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 33.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 43.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 0
+      },
+      {
+        "kind": "sim",
+        "start": 2.9
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 52.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 3
+      }
+    ],
+    "description": "What actually happens if someone pulls the emergency exit door handle on a passenger airplane at 35,000 feet? Inward-tapered plug-door geometry turns 8 PSI of cabin pressure into 24,000 pounds of unbreakable locking force—equal to six full-size SUVs stacked on the door.\n\nDaily extreme physics & impossible survival engineering—subscribe for tomorrow's 3D breakdown!\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ExtremePhysics #Aviation #Survival #ImpossibleMachines #Shorts",
+    "tags": [
+      "open airplane door mid flight",
+      "airplane door 35000 feet",
+      "plug door physics",
+      "aviation engineering",
+      "cabin pressurization",
+      "what happens if you open plane door",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "The ONLY time anyone ever opened a plane door mid-flight was right before touchdown at low altitude when cabin and outside pressure equalized! Be honest: have you ever sat in the exit row and stared at that red handle?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": "N_qls5B8i0A",
+    "published_slot_utc": "2026-12-25T19:30:00Z"
+  },
+  {
+    "slug": "v15_studio_planes_never_fly_tibet",
+    "v15_studio": true,
+    "sub_niche": "supersonic_aerospace",
+    "audio_mood": "jet_roar",
+    "title": "Why Every Passenger Airplane Avoids This Empty Hole Over Tibet #shorts",
+    "hook_badge": "EMPTY VOID ON RADAR",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "thousands of passenger jets detour hundreds of miles around one massive empty hole on live flight radar. It sits directly over Tibet, and it has nothing to do with Mount Everest being too tall. Modern airliners easily cruise miles above every peak. The real danger is sudden cabin depressurization. Those yellow drop-down oxygen masks only hold twelve minutes of air, forcing pilots to dive rapidly down to breathable ten-thousand-foot altitude. Over Tibet, solid frozen mountains sit sixteen thousand feet high with nowhere safe to descend, which is why",
+    "reveal_keyword": "twelve",
+    "power_words": [
+      "EMPTY",
+      "VOID",
+      "EVEREST",
+      "TWELVE",
+      "MINUTES",
+      "SIXTEEN",
+      "NOWHERE"
+    ],
+    "media_assets": [
+      {
+        "id": "ph0",
+        "url": "local:assets/v15_studio/v15_tibet_01_radar.jpg",
+        "filename": "v15_tibet_01_radar.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "local:assets/v15_studio/v15_tibet_02_masks.jpg",
+        "filename": "v15_tibet_02_masks.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "local:assets/v15_studio/v15_tibet_03_altitude.jpg",
+        "filename": "v15_tibet_03_altitude.jpg"
+      },
+      {
+        "id": "ph3",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Himalayas.jpg/1920px-Himalayas.jpg",
+        "filename": "v14_tibet_p0.jpg"
+      },
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/MC-21-300_airliner_first_flight.webm",
+        "filename": "v14_mc21_airliner.webm"
+      }
+    ],
+    "physics_sim": {
+      "type": "scale_race",
+      "accent": "crimson",
+      "tag": "EMERGENCY DESCENT CEILING",
+      "title_before": "SAFE BREATHING ALTITUDE VS TIBET GROUND",
+      "bars": [
+        [
+          "SAFE BREATHING AIR",
+          10000,
+          "10,000 FT REQUIRED",
+          "emerald"
+        ],
+        [
+          "OXYGEN MASK LIMIT",
+          12000,
+          "ONLY 12 MIN OXYGEN",
+          "amber"
+        ],
+        [
+          "TIBETAN PLATEAU FLOOR",
+          16400,
+          "16,400 FT SOLID ROCK!",
+          "crimson"
+        ]
+      ],
+      "footer": "NOWHERE TO DESCEND BEFORE MASKS RUN DRY"
+    },
+    "shots": [
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 42.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph3",
+        "mode": 1
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 0
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 2
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 0
+      },
+      {
+        "kind": "sim",
+        "start": 2.9
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 34.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 3
+      }
+    ],
+    "description": "Why is there a massive thousand-mile empty dead zone over the Tibetan Plateau on live global flight radar? Passenger oxygen masks only provide ~12 minutes of emergency air, while the 16,400-foot plateau leaves nowhere to descend to safe 10,000-foot breathable air.\n\nDaily extreme physics & impossible survival engineering—subscribe for tomorrow's 3D breakdown!\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ExtremePhysics #Aviation #Survival #ImpossibleMachines #Shorts",
+    "tags": [
+      "why planes dont fly over Tibet",
+      "Tibet flight radar empty",
+      "Himalayas no fly zone",
+      "12 minute oxygen mask",
+      "aviation secrets",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "The handful of specially certified flights into Lhasa actually carry extra heavy-duty bottled oxygen tanks onboard just to survive the crossing! Did you assume planes avoided Tibet because of Everest's height?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v15_studio_astronaut_fingernails_eva",
+    "v15_studio": true,
+    "sub_niche": "supersonic_aerospace",
+    "audio_mood": "space_pulse",
+    "title": "Why Astronauts' Fingernails Literally Peel Off After Spacewalks #shorts",
+    "hook_badge": "GLOVES CRUSH NAILS OFF",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "NASA astronauts sometimes finish an eight-hour spacewalk and pull off their gloves to find their fingernails peeling clean off at the root. It is not caused by radiation or zero gravity. Out in pure vacuum, internal oxygen inflates a spacesuit glove as rigid as an over-inflated bicycle tire. Every time an astronaut grips a wrench or station handrail, stiff pressurized rubber slams hard down onto their fingertips hundreds of times, cutting off blood flow beneath the nail bed until it separates completely, which is why",
+    "reveal_keyword": "tire",
+    "power_words": [
+      "PEELING",
+      "RADIATION",
+      "RIGID",
+      "TIRE",
+      "SLAMS",
+      "BLOOD",
+      "SEPARATES"
+    ],
+    "media_assets": [
+      {
+        "id": "ph0",
+        "url": "local:assets/v15_studio/v15_eva_01_glove.jpg",
+        "filename": "v15_eva_01_glove.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "local:assets/v15_studio/v15_eva_02_xray.jpg",
+        "filename": "v15_eva_02_xray.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "local:assets/v15_studio/v15_eva_03_tire.jpg",
+        "filename": "v15_eva_03_tire.jpg"
+      },
+      {
+        "id": "ph3",
+        "url": "local:assets/v15_studio/v15_eva_04_airlock.jpg",
+        "filename": "v15_eva_04_airlock.jpg"
+      },
+      {
+        "id": "vid0",
+        "url": "https://images-assets.nasa.gov/video/jsc2026m000932_Spacewalk_101_AVAIL1080p/jsc2026m000932_Spacewalk_101_AVAIL1080p~medium.mp4",
+        "filename": "v15_nasa_eva_1080p.mp4"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "crimson",
+      "tag": "4.3 PSI EVA GLOVE TRAUMA",
+      "title_before": "VACUUM INFLATES GLOVE LIKE RIGID TIRE",
+      "title_after": "800+ GRIPS CRUSH FINGERTIP BLOOD FLOW",
+      "metric_label": "HIGH-FORCE GRIP REPS",
+      "start_val": 0,
+      "end_val": 850,
+      "unit": "SQUEEZES",
+      "core_label": "NAIL BED",
+      "footer": "FINGERNAIL DELAMINATION ON 8-HR SPACEWALKS"
+    },
+    "shots": [
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph3",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 4.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 0
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 2
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.9
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 12.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph3",
+        "mode": 0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      }
+    ],
+    "description": "Why do NASA astronauts suffer fingernail delamination after 8-hour ISS spacewalks? In the vacuum of space, pressurized 4.3 PSI EVA gloves stiffen like inflated bike tires, hammering fingertips every single grip.\n\nDaily extreme physics & impossible survival engineering—subscribe for tomorrow's 3D breakdown!\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ExtremePhysics #Aviation #Survival #ImpossibleMachines #Shorts",
+    "tags": [
+      "astronaut fingernails fall off",
+      "spacewalk glove physics",
+      "NASA EVA suit",
+      "fingernail delamination",
+      "space survival facts",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Some veteran NASA astronauts literally trim their fingernails down to the skin before launch so pressurized glove fingertips can't pry them loose mid-EVA! Would you still volunteer for an 8-hour spacewalk?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v15_studio_submarine_shrinks_string",
+    "v15_studio": true,
+    "sub_niche": "naval_nuclear",
+    "audio_mood": "deep_sonar",
+    "title": "Why Nuclear Submarines Literally Shrink 2 Inches Underwater #shorts",
+    "hook_badge": "HULL SHRINKS 2 INCHES",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "nuclear submarine crews tie a tight red string across the torpedo room before a deep test dive just to watch it hang completely slack like a jump rope. Even two-inch-thick submarine armor steel is not completely rigid. A thousand feet down, crushing ocean water squeezes every square foot of hull with over seventy tons of force, compressing the entire steel cylinder two inches narrower. Interior floors even float on sliding roller mounts instead of welding solid so pipes never snap, which is why",
+    "reveal_keyword": "seventy",
+    "power_words": [
+      "SLACK",
+      "RIGID",
+      "THOUSAND",
+      "SEVENTY",
+      "SHRINKS",
+      "ROLLERS",
+      "SNAP"
+    ],
+    "media_assets": [
+      {
+        "id": "ph0",
+        "url": "local:assets/v15_studio/v15_sub_01_string.jpg",
+        "filename": "v15_sub_01_string.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/USS_Connecticut_SSN_22.jpg/1920px-USS_Connecticut_SSN_22.jpg",
+        "filename": "v15_sub_real_p1.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Commissioning_of_USS_John_Warner_%28SSN-785%29_-_Manning_the_rails.jpg/1920px-Commissioning_of_USS_John_Warner_%28SSN-785%29_-_Manning_the_rails.jpg",
+        "filename": "v15_sub_real_p2.jpg"
+      },
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Trident_II_UGM-133A_D5LE_Missile_from_USS_Wyoming%2C_2021.webm",
+        "filename": "v12_submarine_boils_ocean_v0.webm"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "cyan",
+      "tag": "DEEP HULL ELASTIC COMPRESSION",
+      "title_before": "RIGID FLOOR WELDS SNAP AT BATTLE DEPTH",
+      "title_after": "STEEL HULL FLEXES 2 INCHES ON ROLLERS",
+      "metric_label": "CRUSHING SEA LOAD",
+      "start_val": 1,
+      "end_val": 72,
+      "unit": "TONS/FT²",
+      "core_label": "STEEL HULL",
+      "footer": "TAUT TORPEDO-ROOM STRING HANGS SLACK"
+    },
+    "shots": [
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 1.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 0
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 1
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 5.5
+      },
+      {
+        "kind": "sim",
+        "start": 2.9
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 2
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 8.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      }
+    ],
+    "description": "Why do nuclear submarine crews tie a tight string across the torpedo room before a deep test dive—and how does 72 tons per square foot of ocean pressure literally compress thick steel hulls inward by inches?\n\nDaily extreme physics & impossible survival engineering—subscribe for tomorrow's 3D breakdown!\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ExtremePhysics #Aviation #Survival #ImpossibleMachines #Shorts",
+    "tags": [
+      "submarine hull shrinks underwater",
+      "submarine string trick",
+      "nuclear submarine depth",
+      "deep ocean pressure",
+      "US Navy engineering",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "Veteran submariners actually rig that string trick on purpose just to watch rookie sailors' faces when the steel hull starts creaking and the string drops! Could you sleep 1,000 feet down?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
+    "slug": "v15_studio_jet_engine_intake_suction",
+    "v15_studio": true,
+    "sub_niche": "supersonic_aerospace",
+    "audio_mood": "jet_roar",
+    "title": "What Happens If You Step Inside a Jet Engine's 30-Foot Danger Zone #shorts",
+    "hook_badge": "30-FOOT SUCTION ZONE",
+    "cta_text": "SUBSCRIBE · DAILY EXTREME PHYSICS",
+    "script": "aircraft carrier flight crews stay thirty feet away from the front of a spinning jet engine even when the aircraft is parked completely still. At full power, a modern turbofan inhales over two thousand pounds of air every single second, creating a violent invisible tornado right off the tarmac. That suction pulls hard enough to lift a full-grown human straight off their boots from fifteen feet away and drag them toward razor-edged titanium blades spinning thousands of times a minute, which is why",
+    "reveal_keyword": "tornado",
+    "power_words": [
+      "THIRTY",
+      "TWO",
+      "THOUSAND",
+      "TORNADO",
+      "LIFT",
+      "TITANIUM",
+      "BLADES"
+    ],
+    "media_assets": [
+      {
+        "id": "ph0",
+        "url": "local:assets/v15_studio/v15_intake_01_vortex.jpg",
+        "filename": "v15_intake_01_vortex.jpg"
+      },
+      {
+        "id": "ph1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/F-22_Raptor_Captivates_Crowds_at_Cold_Lake_Airshow_%289876716%29.jpg/1920px-F-22_Raptor_Captivates_Crowds_at_Cold_Lake_Airshow_%289876716%29.jpg",
+        "filename": "v12_f22_vapor_cloud_myth_p2.jpg"
+      },
+      {
+        "id": "ph2",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/2023_Scott_AFB_Airshow_%26_STEM_Expo_%287830216%29.jpg/1920px-2023_Scott_AFB_Airshow_%26_STEM_Expo_%287830216%29.jpg",
+        "filename": "v12_f22_vapor_cloud_myth_p0.jpg"
+      },
+      {
+        "id": "vid0",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/F-22_Raptor_Aerial_Demonstration_Team_performs_at_the_Avalon_Australia_International_Air_Show_2025-_Reel_1_%28993018%29.webm",
+        "filename": "v12_f22_vapor_cloud_myth_v0.webm"
+      }
+    ],
+    "physics_sim": {
+      "type": "pressure_cutaway",
+      "accent": "crimson",
+      "tag": "TURBOFAN INGESTION VORTEX",
+      "title_before": "2,000 LBS AIR/SEC = TARMAC TORNADO",
+      "title_after": "30-FT INGESTION ZONE LIFTS GROWN HUMANS",
+      "metric_label": "AIR INGESTION MASS",
+      "start_val": 50,
+      "end_val": 2200,
+      "unit": "LBS / SEC",
+      "core_label": "FAN INTAKE",
+      "footer": "CARRIER CREWS NEVER CROSS PAINTED RED LINE"
+    },
+    "shots": [
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 31.8
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 0
+      },
+      {
+        "kind": "sim",
+        "start": 0.0
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 22.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph2",
+        "mode": 1
+      },
+      {
+        "kind": "sim",
+        "start": 2.9
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 2
+      },
+      {
+        "kind": "video",
+        "asset": "vid0",
+        "start": 26.5
+      },
+      {
+        "kind": "photo",
+        "asset": "ph1",
+        "mode": 3
+      },
+      {
+        "kind": "photo",
+        "asset": "ph0",
+        "mode": 1
+      }
+    ],
+    "description": "Why do aircraft carrier and airport ramp crews enforce a strict 30-foot jet engine ingestion danger zone? At full thrust, turbofan engines inhale over a ton of air per second, forming deck-level vortex suction strong enough to lift a human off their feet.\n\nDaily extreme physics & impossible survival engineering—subscribe for tomorrow's 3D breakdown!\nWatch The Global Chokepoints Series: https://www.youtube.com/playlist?list=PLIklhA7hst_c\nSubscribe to Scale & Ruin: https://www.youtube.com/@ScaleAndRuin?sub_confirmation=1\n\n#Engineering #ExtremePhysics #Aviation #Survival #ImpossibleMachines #Shorts",
+    "tags": [
+      "jet engine suction zone",
+      "jet engine ingestion danger",
+      "aircraft carrier flight deck",
+      "turbofan physics",
+      "aviation safety",
+      "Scale and Ruin",
+      "shorts"
+    ],
+    "first_comment": "In 1991, a US Navy sailor on USS Theodore Roosevelt actually survived getting sucked straight into an A-6 jet intake because his flight helmet and wrench broke loose first and jammed the compressor blades! Wildest survival story in aviation?",
+    "playlist_id": "PLIklhA7hst_c",
+    "produced_video_id": ""
+  },
+  {
     "slug": "v14_submarine_escape_scream_lungs",
     "sub_niche": "naval_nuclear",
     "title": "Why Submarine Sailors Must SCREAM Continuously Escaping Underwater #shorts",
@@ -546,7 +1212,7 @@
     ],
     "first_comment": "The few specially certified Lhasa flights actually carry extra high-capacity bottled oxygen systems onboard just to cross the plateau safely! Did you think planes avoided Tibet because of Everest's height?",
     "playlist_id": "PLIklhA7hst_c",
-    "produced_video_id": ""
+    "produced_video_id": "SUPERSEDED_BY_V15_STUDIO"
   },
   {
     "slug": "v14_astronaut_fingernails_fall_off",
@@ -663,7 +1329,7 @@
     ],
     "first_comment": "Some veteran astronauts literally trimmed their fingernails down to the quick before launch just so the pressurized glove fingertips wouldn't pry them loose during an 8-hour EVA! Still want to do a spacewalk?",
     "playlist_id": "PLIklhA7hst_c",
-    "produced_video_id": ""
+    "produced_video_id": "SUPERSEDED_BY_V15_STUDIO"
   },
   {
     "slug": "v14_u1206_toilet_sank_submarine",
@@ -3679,7 +4345,7 @@
     ],
     "first_comment": "Old submarine crews actually did the 'string trick' across the torpedo room to freak out rookie sailors on their very first deep test dive! Would you serve 800+ feet underwater?",
     "playlist_id": "PLIklhA7hst_c",
-    "produced_video_id": ""
+    "produced_video_id": "SUPERSEDED_BY_V15_STUDIO"
   },
   {
     "slug": "v13_carrier_arresting_wire_hydraulic_brake",

@@ -64,12 +64,12 @@ def load_state() -> dict:
 
 def evolve_and_select() -> dict:
     state = load_state()
-    # V13: Retire flat christopher_deep & no-headline pure_cinema_action so every Short uses native human prosody + 0.00s shock headline!
+    # V15: Lock strictly to our proven top native voices (Andrew + Brian) and clean typography hook (no boxy pills, no 600ms pauses)!
     state["dna_arms"]["voice_persona"].pop("christopher_deep", None)
-    state["dna_arms"]["voice_persona"].setdefault("steffan_bold", {"trials": 1, "avg_viral_index": 195.0})
+    state["dna_arms"]["voice_persona"].pop("steffan_bold", None)
     state["dna_arms"]["hook_mode"].pop("pure_cinema_action", None)
-    state["dna_arms"]["hook_mode"].setdefault("split_contrast_hook", {"trials": 2, "avg_viral_index": 225.0})
-    state["dna_arms"]["hook_mode"].setdefault("minimal_1line_hook", {"trials": 2, "avg_viral_index": 215.0})
+    state["dna_arms"]["hook_mode"].pop("split_contrast_hook", None)
+    state["dna_arms"]["hook_mode"].setdefault("minimal_1line_hook", {"trials": 5, "avg_viral_index": 267.2})
     yt, yta = ya.get_services()
 
     ch = yt.channels().list(part="statistics,contentDetails", mine=True).execute()["items"][0]

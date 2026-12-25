@@ -197,6 +197,14 @@
       "sub_niche": "supersonic_aerospace",
       "duration_s": 25.32,
       "scheduled_utc": "2026-12-25T19:30:00Z"
+    },
+    "N_qls5B8i0A": {
+      "slug": "v15_studio_airplane_door_35000ft",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 26.57,
+      "scheduled_utc": "2026-12-25T19:30:00Z"
     }
   }
 }

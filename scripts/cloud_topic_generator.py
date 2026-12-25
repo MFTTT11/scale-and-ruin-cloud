@@ -27,7 +27,33 @@ BAD_MEDIA_WORDS = (
     "ceremony", "retirement", "memorial", "chaplain", "band", "chart", "flag", "map",
     "award", "medal", "cross", "portrait", "briefing", "operators", "watching", "icon",
     "seal", "patch", "insignia", "signature", "graph", "wetlands", "nippon",
+    "museum", "mannequin", "white", "spaceseats", "first_class", "business_class", "out_of_gas",
 )
+
+
+def search_nasa_hd_video(query: str) -> str:
+    """Official NASA Image & Video Library API ($0, zero API key) -> verified 1080p MP4 aerospace/space motion!"""
+    try:
+        url = "https://images-api.nasa.gov/search?" + urllib.parse.urlencode({
+            "q": query, "media_type": "video", "page_size": 5,
+        })
+        with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=15) as r:
+            items = json.loads(r.read().decode("utf-8")).get("collection", {}).get("items", [])
+        for it in items:
+            nid = (it.get("data") or [{}])[0].get("nasa_id", "")
+            if not nid or " " in nid:
+                continue
+            au = f"https://images-api.nasa.gov/asset/{urllib.parse.quote(nid)}"
+            with urllib.request.urlopen(urllib.request.Request(au, headers=HEADERS), timeout=15) as r2:
+                assets = json.loads(r2.read().decode("utf-8")).get("collection", {}).get("items", [])
+            for pref in ("~medium.mp4", "~large.mp4", "~orig.mp4"):
+                for a in assets:
+                    href = str(a.get("href", "")).replace("http://", "https://")
+                    if href.lower().endswith(pref):
+                        return href
+    except Exception:
+        pass
+    return ""
 
 # Visually audited, pure-action HD motion reels by sub-niche (guaranteed zero talking heads or slates!)
 VERIFIED_NICHE_VIDEOS = {
@@ -139,9 +165,9 @@ def search_verified_wikimedia(query: str, filetype: str = "video", must_words: l
                 if not furl:
                     continue
                 path_l = urllib.parse.urlparse(furl).path.lower()
-                if filetype == "video" and w >= 640 and 400_000 <= sz <= 85_000_000 and path_l.endswith((".webm", ".ogv", ".mp4")):
+                if filetype == "video" and w >= 1080 and 500_000 <= sz <= 85_000_000 and path_l.endswith((".webm", ".mp4")):
                     out.append({"url": furl, "w": w, "h": h, "score": (2000 if h > w else 0) + min(w, 1920)})
-                elif filetype == "bitmap" and w >= 950 and path_l.endswith((".jpg", ".jpeg", ".png")):
+                elif filetype == "bitmap" and w >= 1200 and path_l.endswith((".jpg", ".jpeg", ".png")):
                     out.append({"url": furl, "w": w, "h": h, "score": (400 if h >= w else 0) + min(w, 2200)})
             if out:
                 out.sort(key=lambda x: x["score"], reverse=True)
@@ -279,11 +305,15 @@ def replenish_if_low(preferred_niche: str = "naval_nuclear"):
         if len(photo_urls) < 2:
             continue
 
-        # 2. Title-verified action video -> curated visually-verified sub-niche HD reel fallback
+        # 2. Title-verified 1080p action video -> NASA 1080p MP4 -> curated visually-verified sub-niche HD reel fallback
         vids = search_verified_wikimedia(cand.get("video_search_query", ""), "video", must_words=mws, limit=10)
+        nasa_vid = search_nasa_hd_video(cand.get("video_search_query", "")) if (not vids and niche == "supersonic_aerospace") else ""
         if vids:
             vid_url = vids[0]["url"]
             v_starts = [1.5, 5.5, 9.0, 2.5]
+        elif nasa_vid:
+            vid_url = nasa_vid
+            v_starts = [2.0, 7.0, 12.0, 4.0]
         else:
             pool = VERIFIED_NICHE_VIDEOS.get(niche) or VERIFIED_NICHE_VIDEOS["supersonic_aerospace"]
             vid_url, v_starts = pool[idx_c % len(pool)]

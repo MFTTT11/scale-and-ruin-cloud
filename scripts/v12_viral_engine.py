@@ -39,10 +39,10 @@ for _d in (WORK_DIR, OUT_DIR, MEDIA_CACHE):
 HEADERS = {"User-Agent": "ScaleAndRuinEngine/12.0 (https://www.youtube.com/@ScaleAndRuin)"}
 
 VOICE_PERSONAS = {
-    "andrew_warm": ("en-US-AndrewNeural", "+10%"),
-    "brian_crisp": ("en-US-BrianNeural", "+9%"),
-    "christopher_deep": ("en-US-SteffanNeural", "+10%"),
-    "steffan_bold": ("en-US-SteffanNeural", "+10%"),
+    "andrew_warm": ("en-US-AndrewNeural", "+11%"),
+    "brian_crisp": ("en-US-BrianNeural", "+10%"),
+    "christopher_deep": ("en-US-AndrewNeural", "+11%"),
+    "steffan_bold": ("en-US-BrianNeural", "+10%"),
 }
 
 
@@ -68,6 +68,11 @@ def ffprobe_dur(path: Path) -> float:
 
 
 def fetch_media_asset(url: str, filename: str) -> Path:
+    if url.startswith("local:"):
+        local_p = CLOUD_ROOT / url[len("local:"):]
+        if not local_p.exists():
+            raise RuntimeError(f"Missing bundled V15 studio asset: {local_p}")
+        return local_p
     dest = MEDIA_CACHE / filename
     if dest.exists() and dest.stat().st_size > 15000:
         return dest
@@ -221,34 +226,51 @@ def compact_voiceover_pauses(
     return new_dur, new_words
 
 
-def synth_cinema_sfx_bed(dur: float, out_wav: Path, hits: List[float], risers: List[float], cut_ticks: Optional[List[float]] = None):
-    """Generates clean 48kHz stereo cinema tension pulse + 0.00s impact snap + subtle cut-transition ticks + reveal booms."""
+def synth_cinema_sfx_bed(
+    dur: float,
+    out_wav: Path,
+    hits: List[float],
+    risers: List[float],
+    cut_ticks: Optional[List[float]] = None,
+    audio_mood: str = "cinema_pulse",
+):
+    """V15 Layered Cinema Soundscape: sub-bass impact + themed atmosphere (sonar/jet/pressure) + crisp cut whooshes."""
     sr = 48000
     n = int(round(dur * sr))
     buf = bytearray(n * 4)
     ticks = cut_ticks or []
     for i in range(n):
         t = i / sr
-        pulse = 0.55 + 0.45 * math.sin(2 * math.pi * 1.95 * t)
-        val = 0.082 * pulse * math.sin(2 * math.pi * 56.0 * t) + 0.032 * math.sin(2 * math.pi * 112.0 * t)
+        pulse = 0.55 + 0.45 * math.sin(2 * math.pi * 2.1 * t)
+        val = 0.088 * pulse * math.sin(2 * math.pi * 54.0 * t) + 0.034 * math.sin(2 * math.pi * 108.0 * t)
+
+        # Themed atmospheric texture (subtle, rich, never harsh!)
+        if audio_mood == "deep_sonar":
+            sp = t % 3.6
+            if sp < 0.45:
+                val += 0.095 * math.exp(-sp * 7.0) * math.sin(2 * math.pi * 1318.5 * sp)
+        elif audio_mood == "jet_roar":
+            val += 0.045 * (0.6 + 0.4 * math.sin(2 * math.pi * 0.9 * t)) * math.sin(2 * math.pi * 82.0 * t)
+        elif audio_mood == "space_pulse":
+            val += 0.042 * (0.5 + 0.5 * math.sin(2 * math.pi * 0.55 * t)) * math.sin(2 * math.pi * 164.8 * t)
 
         # 0.00s crisp scroll-stopping whoosh + sub-thump!
         if t < 0.34:
-            env = (1.0 - t / 0.34) ** 1.75
-            sweep_f = 215.0 - 155.0 * (t / 0.34)
-            val += 0.46 * env * math.sin(2 * math.pi * sweep_f * t)
+            env = (1.0 - t / 0.34) ** 1.7
+            sweep_f = 235.0 - 175.0 * (t / 0.34)
+            val += 0.48 * env * math.sin(2 * math.pi * sweep_f * t)
 
         for ht in hits:
             dt = t - ht
-            if 0.0 <= dt < 0.60:
-                env = math.exp(-dt * 6.8)
-                val += 0.52 * env * math.sin(2 * math.pi * (80.0 - 35.0 * dt) * dt)
+            if 0.0 <= dt < 0.62:
+                env = math.exp(-dt * 6.5)
+                val += 0.54 * env * math.sin(2 * math.pi * (82.0 - 38.0 * dt) * dt)
 
         for ct_t in ticks:
             dt = t - ct_t
-            if 0.0 <= dt < 0.11:
-                env = (1.0 - dt / 0.11) ** 2.2
-                val += 0.14 * env * math.sin(2 * math.pi * (280.0 - 140.0 * (dt / 0.11)) * dt)
+            if 0.0 <= dt < 0.12:
+                env = (1.0 - dt / 0.12) ** 2.1
+                val += 0.16 * env * math.sin(2 * math.pi * (310.0 - 165.0 * (dt / 0.12)) * dt)
 
         for rt in risers:
             dt = rt - t
@@ -266,7 +288,14 @@ def synth_cinema_sfx_bed(dur: float, out_wav: Path, hits: List[float], risers: L
         wf.writeframes(buf)
 
 
-def master_v12_audio(vo_wav: Path, dur: float, reveal_t: float, sdir: Path, cut_ticks: Optional[List[float]] = None) -> Path:
+def master_v12_audio(
+    vo_wav: Path,
+    dur: float,
+    reveal_t: float,
+    sdir: Path,
+    cut_ticks: Optional[List[float]] = None,
+    audio_mood: str = "cinema_pulse",
+) -> Path:
     bed_wav = sdir / "bed_48k.wav"
     hits = [0.0, reveal_t]
     risers = [max(1.2, reveal_t - 0.05)]
@@ -274,7 +303,7 @@ def master_v12_audio(vo_wav: Path, dur: float, reveal_t: float, sdir: Path, cut_
     if abs(t_mid - reveal_t) > 1.8:
         hits.append(t_mid)
         risers.append(t_mid)
-    synth_cinema_sfx_bed(dur + 0.1, bed_wav, hits=hits, risers=risers, cut_ticks=cut_ticks)
+    synth_cinema_sfx_bed(dur + 0.1, bed_wav, hits=hits, risers=risers, cut_ticks=cut_ticks, audio_mood=audio_mood)
 
     drop_s = max(0.6, reveal_t - 0.38)
     drop_e = max(drop_s + 0.30, reveal_t - 0.02)
@@ -441,55 +470,93 @@ def _smart_subject_crop_x(im: Image.Image, target_w: int) -> int:
     return max(0, min(w - target_w, int(round(best_x * w / sw))))
 
 
-def render_v12_photo_cut(src_img: Path, dur: float, mode: int, out_mp4: Path):
+def render_v12_photo_cut(src_img: Path, dur: float, mode: int, out_mp4: Path, is_hook_cut: bool = False):
     frames = max(15, int(round(dur * 30)))
     im = Image.open(src_img).convert("RGB")
     w, h = im.size
     ar = w / max(1, h)
     target_ar = 1080 / 1920
 
+    # V15: Overscan 1320x2346 canvas enables buttery-smooth 30fps dolly-zoom & handheld breathing on bespoke 9:16 scenes!
+    ow, oh = 1320, 2346
     if ar >= 1.50:
-        # Wide landscape megastructure photo: cinema full-subject framing on dark blurred ambient backdrop
-        # so the entire oil platform / bridge / aircraft stays 100% visible (ZERO cut-off subject!)
         bg_w = int(h * target_ar)
         bx = _smart_subject_crop_x(im, bg_w)
-        bg = im.crop((bx, 0, bx + bg_w, h)).resize((1260, 2240), Image.Resampling.LANCZOS)
+        bg = im.crop((bx, 0, bx + bg_w, h)).resize((ow, oh), Image.Resampling.LANCZOS)
         bg = bg.filter(ImageFilter.GaussianBlur(radius=34))
         bg = ImageEnhance.Brightness(bg).enhance(0.38)
-        fg_w = 1220
-        fg_h = min(1500, int(round(fg_w / ar)))
+        fg_w = 1260
+        fg_h = min(1550, int(round(fg_w / ar)))
         fg = im.resize((fg_w, fg_h), Image.Resampling.LANCZOS)
         canvas = bg
-        fy = (2240 - fg_h) // 2 - 90
-        canvas.paste(fg, ((1260 - fg_w) // 2, fy))
+        fy = (oh - fg_h) // 2 - 90
+        canvas.paste(fg, ((ow - fg_w) // 2, fy))
         im_out = canvas
     elif ar > target_ar:
-        # Moderate landscape/square: saliency-centered full-bleed vertical crop (never crops subject off-screen!)
         nw = int(h * target_ar)
         sx = _smart_subject_crop_x(im, nw)
-        im_out = im.crop((sx, 0, sx + nw, h)).resize((1260, 2240), Image.Resampling.LANCZOS)
+        im_out = im.crop((sx, 0, sx + nw, h)).resize((ow, oh), Image.Resampling.LANCZOS)
     else:
         nh = int(w / target_ar)
-        im_out = im.crop((0, (h - nh) // 2, w, (h + nh) // 2)).resize((1260, 2240), Image.Resampling.LANCZOS)
+        im_out = im.crop((0, (h - nh) // 2, w, (h + nh) // 2)).resize((ow, oh), Image.Resampling.LANCZOS)
 
     prep_jpg = out_mp4.with_name(f"{out_mp4.stem}_prep.jpg")
-    im_out.save(prep_jpg, quality=93)
+    im_out.save(prep_jpg, quality=94)
 
-    m = mode % 4
-    if m == 0:
-        crop_expr = f"crop=1080:1920:'min(180,180*n/{frames})':'160 - min(40,40*n/{frames})'"
-    elif m == 1:
-        crop_expr = f"crop=1080:1920:'max(0,180-180*n/{frames})':'120 + min(45,45*n/{frames})'"
-    elif m == 2:
-        crop_expr = f"crop=1080:1920:'90':'max(0,300-290*n/{frames})'"
+    if is_hook_cut:
+        # V15 0.00s SCROLL-STOP PUNCH-ZOOM + HANDHELD TENSION DRIFT (feels like a real 3D cinema camera!)
+        vf = (
+            f"zoompan=z='1.18 - 0.14*min(1,on/14) + 0.04*(on/{frames})':"
+            f"x='iw/2-(iw/zoom/2) + 14*sin(on*0.24)':"
+            f"y='ih/2-(ih/zoom/2) + 10*cos(on*0.19)':"
+            f"d={frames}:s=1080x1920:fps=30,"
+            "eq=contrast=1.10:saturation=1.16:brightness='if(lte(n,3),0.06*(4-n)/4,0)',"
+            "unsharp=5:5:0.75:5:5:0.0,setsar=1,setpts=PTS-STARTPTS,format=yuv420p"
+        )
     else:
-        crop_expr = f"crop=1080:1920:'90 + 60*sin(2*PI*n/{max(30, frames*2)})':'min(290,280*n/{frames})'"
+        m = mode % 5
+        if m == 0:
+            # Smooth cinema dolly push-in (1.02x -> 1.15x)
+            vf = (
+                f"zoompan=z='1.02 + 0.13*(on/{frames})':"
+                f"x='iw/2-(iw/zoom/2) + 8*sin(on*0.15)':"
+                f"y='ih/2-(ih/zoom/2)':"
+                f"d={frames}:s=1080x1920:fps=30,"
+                "eq=contrast=1.09:saturation=1.15:brightness='if(lte(n,2),0.045*(3-n)/3,0)',setsar=1,setpts=PTS-STARTPTS,format=yuv420p"
+            )
+        elif m == 1:
+            # Dramatic cinema pull-out reveal (1.16x -> 1.03x)
+            vf = (
+                f"zoompan=z='1.16 - 0.13*(on/{frames})':"
+                f"x='iw/2-(iw/zoom/2)':"
+                f"y='ih/2-(ih/zoom/2) + 8*cos(on*0.16)':"
+                f"d={frames}:s=1080x1920:fps=30,"
+                "eq=contrast=1.09:saturation=1.15:brightness='if(lte(n,2),0.045*(3-n)/3,0)',setsar=1,setpts=PTS-STARTPTS,format=yuv420p"
+            )
+        elif m == 2:
+            # Fast lateral parallax pan left -> right
+            vf = (
+                f"crop=1080:1920:'min(240,240*n/{frames})':'210 - min(60,60*n/{frames})',"
+                "eq=contrast=1.09:saturation=1.15:brightness='if(lte(n,2),0.045*(3-n)/3,0)',setsar=1,fps=30,setpts=PTS-STARTPTS,format=yuv420p"
+            )
+        elif m == 3:
+            # Fast lateral parallax pan right -> left
+            vf = (
+                f"crop=1080:1920:'max(0,240-240*n/{frames})':'150 + min(65,65*n/{frames})',"
+                "eq=contrast=1.09:saturation=1.15:brightness='if(lte(n,2),0.045*(3-n)/3,0)',setsar=1,fps=30,setpts=PTS-STARTPTS,format=yuv420p"
+            )
+        else:
+            # Vertical crane tilt reveal
+            vf = (
+                f"crop=1080:1920:'120 + 45*sin(2*PI*n/{max(30, frames*2)})':'max(0,380-340*n/{frames})',"
+                "eq=contrast=1.09:saturation=1.15:brightness='if(lte(n,2),0.045*(3-n)/3,0)',setsar=1,fps=30,setpts=PTS-STARTPTS,format=yuv420p"
+            )
 
-    # Subtle 2-frame brightness pop on cut entry for crisp modern documentary rhythm
+    in_args = ["-i", str(prep_jpg)] if "zoompan=" in vf else ["-loop", "1", "-i", str(prep_jpg)]
     subprocess.run([
         "ffmpeg", "-y", "-v", "error",
-        "-loop", "1", "-i", str(prep_jpg),
-        "-vf", f"{crop_expr},eq=contrast=1.10:saturation=1.16:brightness='if(lte(n,2),0.045*(3-n)/3,0)',setsar=1,fps=30,setpts=PTS-STARTPTS,format=yuv420p",
+        *in_args,
+        "-vf", vf,
         "-frames:v", str(frames),
         "-r", "30", "-fps_mode", "cfr", "-video_track_timescale", "15360",
         "-c:v", "libx264", "-threads", "2", "-preset", "fast", "-crf", "18", "-an",
@@ -545,29 +612,25 @@ def make_v12_clean_overlays(
     if hook_png and hook_badge:
         hk = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
         dh = ImageDraw.Draw(hk)
-        fh = ImageFont.truetype(str(FONT_BOLD), 48)
-        for sz in range(48, 28, -2):
+        # V15 Ultra-Clean Cinema Shock Typography (NO clunky dark box! Crisp 2-tone stroke text!)
+        fh = ImageFont.truetype(str(FONT_BOLD), 54)
+        for sz in range(54, 30, -2):
             fh = ImageFont.truetype(str(FONT_BOLD), sz)
             if dh.textbbox((0, 0), hook_badge, font=fh)[2] <= 900:
                 break
         bbox = dh.textbbox((0, 0), hook_badge, font=fh)
-        hw, hh = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        hx, hy = (1080 - hw) // 2, 205
-        if hook_mode == "split_contrast_hook":
-            dh.rounded_rectangle([hx - 28, hy - 14, hx + hw + 28, hy + hh + 22], radius=18, fill=(6, 10, 18, 212), outline=(255, 224, 56, 225), width=3)
-            parts = hook_badge.split()
-            if len(parts) >= 2:
-                mid = max(1, len(parts) // 2)
-                p1 = " ".join(parts[:mid]) + " "
-                p2 = " ".join(parts[mid:])
-                w1 = dh.textbbox((0, 0), p1, font=fh)[2]
-                dh.text((hx, hy), p1, font=fh, fill=(255, 255, 255, 255))
-                dh.text((hx + w1, hy), p2, font=fh, fill=(255, 224, 56, 255))
-            else:
-                dh.text((hx, hy), hook_badge, font=fh, fill=(255, 224, 56, 255))
+        hw = bbox[2] - bbox[0]
+        hx, hy = (1080 - hw) // 2, 200
+        parts = hook_badge.split()
+        if len(parts) >= 2:
+            mid = max(1, len(parts) // 2)
+            p1 = " ".join(parts[:mid]) + " "
+            p2 = " ".join(parts[mid:])
+            w1 = dh.textbbox((0, 0), p1, font=fh)[2]
+            dh.text((hx, hy), p1, font=fh, fill=(255, 255, 255, 255), stroke_width=8, stroke_fill=(4, 6, 12, 255))
+            dh.text((hx + w1, hy), p2, font=fh, fill=(255, 224, 56, 255), stroke_width=8, stroke_fill=(4, 6, 12, 255))
         else:
-            dh.text((hx + 4, hy + 4), hook_badge, font=fh, fill=(0, 0, 0, 240))
-            dh.text((hx, hy), hook_badge, font=fh, fill=(255, 224, 56, 255))
+            dh.text((hx, hy), hook_badge, font=fh, fill=(255, 224, 56, 255), stroke_width=8, stroke_fill=(4, 6, 12, 255))
         hk.save(hook_png, "PNG")
 
 
@@ -678,12 +741,16 @@ async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_
     if dur > 56.0:
         raise RuntimeError(f"V13 DURATION GATE: {slug} is {dur:.1f}s (>56s max)")
 
-    shots = auto_expand_v13_fast_shots(episode["shots"], dur)
+    # V15: Never replace curated V15 bespoke multi-scene shot lists! Only expand short legacy <=10-cut lists.
+    if episode.get("v15_studio"):
+        shots = list(episode["shots"])
+    else:
+        shots = auto_expand_v13_fast_shots(episode["shots"], dur)
     sub_dur = dur / len(shots)
-    cut_ticks = [round(sub_dur * k, 2) for k in range(1, min(6, len(shots)))]
+    cut_ticks = [round(sub_dur * k, 2) for k in range(1, min(7, len(shots)))]
 
     reveal_t = find_word_time(words, episode.get("reveal_keyword", "secret"), dur)
-    master_wav = master_v12_audio(vo_wav, dur, reveal_t, sdir, cut_ticks=cut_ticks)
+    master_wav = master_v12_audio(vo_wav, dur, reveal_t, sdir, cut_ticks=cut_ticks, audio_mood=episode.get("audio_mood", "cinema_pulse"))
 
     ass_path = sdir / "captions.ass"
     write_v12_pop_captions(words, ass_path, set(w.upper() for w in episode.get("power_words", [])))
@@ -709,7 +776,7 @@ async def build_v12_short(episode: dict, persona_key: str = "andrew_warm", hook_
         elif kind == "sim":
             render_v12_sim_cut(sim_mp4, float(sh.get("start", 0.0)), sub_dur, c_out)
         else:
-            render_v12_photo_cut(media_map[sh["asset"]], sub_dur, int(sh.get("mode", idx)), c_out)
+            render_v12_photo_cut(media_map[sh["asset"]], sub_dur, int(sh.get("mode", idx)), c_out, is_hook_cut=(idx == 0))
         cuts.append(c_out)
 
     bg_mp4 = sdir / "bg_cfr.mp4"
