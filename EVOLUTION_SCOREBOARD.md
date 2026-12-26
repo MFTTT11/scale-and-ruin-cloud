@@ -1,12 +1,12 @@
 # Scale & Ruin — V12 Cloud Self-Evolution Scoreboard
-> **Updated (UTC):** `2026-12-25T19:07:19+00:00` | **Subs:** `31` | **Views:** `47,733` | **Next DNA:** `andrew_warm` + `minimal_1line_hook` + `supersonic_aerospace`
+> **Updated (UTC):** `2026-12-26T17:52:56+00:00` | **Subs:** `31` | **Views:** `48,094` | **Next DNA:** `brian_crisp` + `minimal_1line_hook` + `supersonic_aerospace`
 
 ## 1. Sub-Niche Bandit Rankings
 | Sub-Niche | Videos | Avg Viral Index |
 |---|---:|---:|
 | `supersonic_aerospace` | 25 | **249.1** |
+| `naval_nuclear` | 9 | **241.2** |
 | `chip_megamachines` | 5 | **233.9** |
-| `naval_nuclear` | 8 | **232.3** |
 | `extreme_civil` | 17 | **198.4** |
 
 ## 2. Top Shorts by Viral Index (`STAY%` × `AVP%` × `Subs`)
@@ -14,16 +14,16 @@
 |---|---:|---:|---:|---:|---:|---|
 | `KNQSXF9r9rE` | 1,204 | **58.7%** | 80.4% | +3 | **324.9** | That White Cloud Around Fighter Jets Isn't the Sound |
 | `1f3UHA4Spo0` | 1,413 | **50.8%** | 101.3% | +2 | **309.8** | Why Rockets Curve SIDEWAYS Seconds After Launch #sho |
-| `81RRGVWtyqg` | 4,140 | **55.4%** | 93.8% | +2 | **303.9** | How Fighter Pilots Survive Ejecting at 600 MPH Witho |
+| `81RRGVWtyqg` | 4,140 | **55.4%** | 93.8% | +2 | **304.1** | How Fighter Pilots Survive Ejecting at 600 MPH Witho |
 | `cCxALZkUiyI` | 1,242 | **60.7%** | 77.3% | +2 | **302.6** | The $380 Million Machine That Runs Every AI on Earth |
 | `QpSAJCDKLM8` | 1,082 | **57.5%** | 81.0% | +1 | **295.2** | Why the World's Fastest Jet Leaks Fuel on Purpose (S |
-| `PAPe5PhV1zI` | 909 | **51.5%** | 64.0% | +2 | **290.6** | The Flattest Object Ever Built by Humans (Carl Zeiss |
+| `PAPe5PhV1zI` | 909 | **51.5%** | 64.0% | +2 | **290.4** | The Flattest Object Ever Built by Humans (Carl Zeiss |
+| `Mwb12jRrmzc` | 3,321 | **56.4%** | 79.8% | +1 | **284.9** | How Flushing One High-Tech Toilet Sank a Real War Su |
 | `XHVOHc1go_I` | 1,232 | **27.0%** | 84.9% | +4 | **282.7** | NVIDIA Makes ZERO Chips — Here's Who Actually Builds |
-| `gIn0nNXzyUk` | 2,264 | **56.5%** | 83.5% | +0 | **276.9** | Why Submarine Propellers Boil Freezing Ocean Water W |
-| `maK--rbDP4g` | 2,413 | **48.7%** | 101.1% | +0 | **276.5** | Why Concorde Stretched 10 Inches Longer at Mach 2 #s |
+| `gIn0nNXzyUk` | 2,266 | **56.5%** | 83.5% | +0 | **276.9** | Why Submarine Propellers Boil Freezing Ocean Water W |
+| `maK--rbDP4g` | 2,414 | **48.7%** | 101.1% | +0 | **276.5** | Why Concorde Stretched 10 Inches Longer at Mach 2 #s |
 | `yiZktg8TgrQ` | 1,670 | **46.2%** | 85.1% | +1 | **274.6** | How a 100,000-Ton Aircraft Carrier Launches Jets in  |
 | `E5dAWFxiH48` | 736 | **53.0%** | 72.5% | +1 | **271.7** | How Engineers Build Tunnels Under the Ocean Without  |
-| `vihsLOeUMJo` | 1,127 | **49.7%** | 78.5% | +1 | **271.0** | How Two B-2 Stealth Pilots Stay Alive Inside One Coc |
+| `vihsLOeUMJo` | 1,131 | **50.2%** | 76.8% | +1 | **270.5** | How Two B-2 Stealth Pilots Stay Alive Inside One Coc |
 | `OYJLae7121o` | 1,049 | **59.2%** | 60.5% | +1 | **270.0** | How Fighter Jets Drink 6,000 Pounds of Fuel a Minute |
 | `0x70qSXajMU` | 1,344 | **46.1%** | 78.1% | +1 | **265.2** | Why Fighter Pilots Go FULL THROTTLE When Landing on  |
-| `sYGuH_byzQA` | 1,910 | **44.6%** | 71.4% | +2 | **264.4** | How Fighter Pilots Survive 9 Gs Without Passing Out  |
