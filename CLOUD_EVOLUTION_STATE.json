@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-12-27T18:17:56+00:00",
+  "updated_utc": "2026-12-28T23:05:42+00:00",
   "channel_summary": {
-    "subscribers": 32,
-    "total_views": 49108,
+    "subscribers": 33,
+    "total_views": 49240,
     "last_choice": {
       "voice_persona": "andrew_warm",
       "hook_mode": "minimal_1line_hook",
@@ -12,28 +12,28 @@
   "dna_arms": {
     "voice_persona": {
       "andrew_warm": {
-        "trials": 10,
-        "avg_viral_index": 254.9
+        "trials": 12,
+        "avg_viral_index": 250.4
       },
       "brian_crisp": {
         "trials": 4,
-        "avg_viral_index": 256.1
+        "avg_viral_index": 255.5
       }
     },
     "hook_mode": {
       "minimal_1line_hook": {
-        "trials": 8,
-        "avg_viral_index": 260.3
+        "trials": 10,
+        "avg_viral_index": 253.9
       }
     },
     "sub_niche": {
       "supersonic_aerospace": {
-        "trials": 24,
-        "avg_viral_index": 247.1
+        "trials": 26,
+        "avg_viral_index": 244.6
       },
       "naval_nuclear": {
         "trials": 10,
-        "avg_viral_index": 249.2
+        "avg_viral_index": 248.8
       },
       "chip_megamachines": {
         "trials": 6,
@@ -221,6 +221,14 @@
       "sub_niche": "supersonic_aerospace",
       "duration_s": 23.52,
       "scheduled_utc": "2026-12-28T19:30:00Z"
+    },
+    "dPT-t4Msg1Y": {
+      "slug": "v12_rocket_nozzle_freezing_fire",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 24.44,
+      "scheduled_utc": "2026-12-29T19:30:00Z"
     }
   }
 }
