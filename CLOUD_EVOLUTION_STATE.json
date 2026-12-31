@@ -1,43 +1,43 @@
 {
-  "updated_utc": "2026-12-30T19:58:51+00:00",
+  "updated_utc": "2026-12-31T20:18:31+00:00",
   "channel_summary": {
     "subscribers": 33,
-    "total_views": 50302,
+    "total_views": 51300,
     "last_choice": {
-      "voice_persona": "brian_crisp",
+      "voice_persona": "andrew_warm",
       "hook_mode": "minimal_1line_hook",
-      "preferred_niche": "naval_nuclear"
+      "preferred_niche": "supersonic_aerospace"
     }
   },
   "dna_arms": {
     "voice_persona": {
       "andrew_warm": {
-        "trials": 12,
-        "avg_viral_index": 251.8
+        "trials": 14,
+        "avg_viral_index": 251.7
       },
       "brian_crisp": {
-        "trials": 4,
-        "avg_viral_index": 255.6
+        "trials": 5,
+        "avg_viral_index": 263.7
       }
     },
     "hook_mode": {
       "minimal_1line_hook": {
-        "trials": 10,
-        "avg_viral_index": 255.6
+        "trials": 13,
+        "avg_viral_index": 257.9
       }
     },
     "sub_niche": {
       "supersonic_aerospace": {
-        "trials": 28,
-        "avg_viral_index": 246.6
+        "trials": 30,
+        "avg_viral_index": 248.3
       },
       "naval_nuclear": {
-        "trials": 9,
-        "avg_viral_index": 246.4
+        "trials": 10,
+        "avg_viral_index": 248.9
       },
       "chip_megamachines": {
         "trials": 6,
-        "avg_viral_index": 232.1
+        "avg_viral_index": 231.9
       },
       "extreme_civil": {
         "trials": 17,
@@ -245,6 +245,14 @@
       "sub_niche": "naval_nuclear",
       "duration_s": 25.51,
       "scheduled_utc": "2026-12-31T19:30:00Z"
+    },
+    "MCQUmOQxNxk": {
+      "slug": "v12_auto_c5_galaxy_kneeling_landing_gear",
+      "voice_persona": "andrew_warm",
+      "hook_mode": "minimal_1line_hook",
+      "sub_niche": "supersonic_aerospace",
+      "duration_s": 25.86,
+      "scheduled_utc": "2027-01-01T19:30:00Z"
     }
   }
 }
