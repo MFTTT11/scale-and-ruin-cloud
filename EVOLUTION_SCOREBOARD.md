@@ -1,12 +1,12 @@
 # Scale & Ruin — V12 Cloud Self-Evolution Scoreboard
-> **Updated (UTC):** `2026-12-31T20:18:31+00:00` | **Subs:** `33` | **Views:** `51,300` | **Next DNA:** `andrew_warm` + `minimal_1line_hook` + `supersonic_aerospace`
+> **Updated (UTC):** `2027-01-01T20:37:33+00:00` | **Subs:** `33` | **Views:** `51,527` | **Next DNA:** `brian_crisp` + `minimal_1line_hook` + `chip_megamachines`
 
 ## 1. Sub-Niche Bandit Rankings
 | Sub-Niche | Videos | Avg Viral Index |
 |---|---:|---:|
+| `supersonic_aerospace` | 29 | **249.7** |
 | `naval_nuclear` | 10 | **248.9** |
-| `supersonic_aerospace` | 30 | **248.3** |
-| `chip_megamachines` | 6 | **231.9** |
+| `chip_megamachines` | 7 | **231.8** |
 | `extreme_civil` | 17 | **198.3** |
 
 ## 2. Top Shorts by Viral Index (`STAY%` × `AVP%` × `Subs`)
@@ -19,11 +19,11 @@
 | `cCxALZkUiyI` | 1,242 | **60.6%** | 77.3% | +2 | **302.4** | The $380 Million Machine That Runs Every AI on Earth |
 | `5u6gB19usWw` | 26 | **50.0%** | 94.6% | +0 | **296.2** | Why Astronauts' Fingernails Literally Peel Off After |
 | `QpSAJCDKLM8` | 1,082 | **57.5%** | 81.0% | +1 | **295.2** | Why the World's Fastest Jet Leaks Fuel on Purpose (S |
-| `PAPe5PhV1zI` | 923 | **51.4%** | 63.9% | +2 | **289.7** | The Flattest Object Ever Built by Humans (Carl Zeiss |
+| `PAPe5PhV1zI` | 926 | **51.2%** | 63.9% | +2 | **289.2** | The Flattest Object Ever Built by Humans (Carl Zeiss |
 | `XHVOHc1go_I` | 1,232 | **27.0%** | 84.9% | +4 | **282.7** | NVIDIA Makes ZERO Chips — Here's Who Actually Builds |
 | `Mwb12jRrmzc` | 3,373 | **57.0%** | 79.7% | +1 | **278.8** | How Flushing One High-Tech Toilet Sank a Real War Su |
-| `O3vAMDg8GXA` | 1,020 | **48.5%** | 79.2% | +2 | **277.3** | Why Every Passenger Airplane Avoids This Empty Hole  |
+| `O3vAMDg8GXA` | 1,021 | **48.5%** | 79.2% | +2 | **277.4** | Why Every Passenger Airplane Avoids This Empty Hole  |
 | `gIn0nNXzyUk` | 2,266 | **56.5%** | 83.5% | +0 | **276.9** | Why Submarine Propellers Boil Freezing Ocean Water W |
-| `maK--rbDP4g` | 2,418 | **48.7%** | 101.1% | +0 | **276.1** | Why Concorde Stretched 10 Inches Longer at Mach 2 #s |
+| `maK--rbDP4g` | 2,420 | **48.7%** | 101.1% | +0 | **276.1** | Why Concorde Stretched 10 Inches Longer at Mach 2 #s |
 | `yiZktg8TgrQ` | 1,670 | **46.2%** | 85.1% | +1 | **274.6** | How a 100,000-Ton Aircraft Carrier Launches Jets in  |
-| `dPT-t4Msg1Y` | 988 | **37.5%** | 143.5% | +0 | **272.5** | Why Rocket Engines Pump Freezing Fuel Through 3,300° |
+| `E5dAWFxiH48` | 737 | **53.0%** | 72.5% | +1 | **271.7** | How Engineers Build Tunnels Under the Ocean Without  |
